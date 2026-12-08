@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Digital Twin — AgroNexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1D4ED8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'gap': '16px',
+        'card': '20px',
+        'page': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[884px] flex" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Desktop Fixed Left Sidebar (240px) -->
+  <aside class="w-[240px] bg-surface border-r border-outline min-h-[884px] hidden lg:flex flex-col justify-between shrink-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <div class="h-16 px-card border-b border-outline flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">AgroNexus</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-xs">B2B Supply Chain DSS</span>
+        </div>
+      </div>
+
+      <nav class="p-md flex flex-col gap-xs" aria-label="Menu Pembeli">
+        <a href="../1a-ringkasan-mobile/RingkasanPengadaanMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Ringkasan</span>
+        </a>
+        <a href="../1b-cari-mitra-mobile/CariMitraMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">handshake</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari Mitra</span>
+        </a>
+        <a href="../1c-pengadaan-po-mobile/PengadaanPOMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Pengadaan &amp; PO</span>
+        </a>
+        <a href="../1d-inventori-surplus-mobile/InventoriSurplusMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Inventori &amp; Surplus</span>
+        </a>
+        <a href="../1e-prediksi-risiko-mobile/PrediksiRisikoMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">trending_up</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Prediksi &amp; Risiko</span>
+        </a>
+        <a href="DigitalTwinMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm bg-primary-container text-on-primary-container font-semibold">
+          <span class="material-symbols-outlined text-[20px]">model_training</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Digital Twin</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-outline">
+      <div class="bg-canvas border border-outline rounded-sm p-md flex items-start justify-between gap-xs">
+        <div>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Koperasi Tani Makmur</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center px-sm py-xs mt-xs bg-primary-container text-on-primary-container rounded-full">Pembeli</span>
+        </div>
+        <a href="../00-landing-mobile/LandingDemoMobile.html" title="Keluar" aria-label="Keluar" class="p-xs text-on-surface-muted hover:text-on-surface rounded-sm hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Desktop Top Header -->
+    <header class="h-16 bg-surface border-b border-outline px-page hidden lg:flex items-center justify-between gap-gap">
+      <div class="flex items-center gap-md">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Portal Pembeli / Digital Twin</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Business Digital Twin</h1>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs bg-primary-container text-on-primary-container rounded-full tabular-nums">1.000 Iterasi Monte Carlo</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <button type="button" class="px-gap py-sm bg-surface hover:bg-surface-subtle text-on-surface border border-outline rounded-sm text-label-lg">Reset Baseline</button>
+        <button type="button" class="px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-lg">Simpan Skenario</button>
+      </div>
+    </header>
+
+    <!-- Mobile Top App Bar -->
+    <header class="h-14 bg-surface border-b border-outline px-gap flex lg:hidden items-center justify-between gap-sm sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../1a-ringkasan-mobile/RingkasanPengadaanMobile.html" aria-label="Menu" class="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-outline text-on-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Digital Twin</h1>
+      </div>
+      <span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-label-sm tabular-nums">1.000 Iterasi</span>
+    </header>
+
+    <main class="flex-1 p-gap lg:p-page pb-24 lg:pb-page flex flex-col gap-gap max-w-7xl w-full mx-auto">
+
+      <!-- Mobile Tab Switcher -->
+      <div class="flex lg:hidden bg-surface border border-outline p-xs rounded-sm">
+        <button id="twin-tab-param" type="button" onclick="switchTwinTab(&#39;param&#39;)" class="flex-1 py-sm rounded-xs bg-primary-container text-on-primary-container font-semibold text-label-md">Parameter</button>
+        <button id="twin-tab-hasil" type="button" onclick="switchTwinTab(&#39;hasil&#39;)" class="flex-1 py-sm rounded-xs text-on-surface-subtle text-label-md">Hasil Simulasi</button>
+      </div>
+
+      <!-- 2-Column Split (Desktop 35% / 65%) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gap items-start">
+
+        <!-- Left Card: Parameter Skenario What-If -->
+        <section id="twin-panel-param" class="lg:col-span-4 bg-surface border border-outline rounded p-card flex flex-col gap-gap">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface border-b border-outline pb-md">Parameter Skenario What-If</h2>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Komoditas &amp; Baseline</span>
+            <select class="px-md py-sm bg-surface text-on-surface border border-outline rounded-sm text-body-sm">
+              <option selected>Beras Medium (Baseline 30 Ton / Rp 350 Jt)</option>
+              <option>Jagung Pipilan (Baseline 40 Ton / Rp 208 Jt)</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Perubahan Harga Bahan Baku</span>
+              <span id="dt-harga" class="text-label-md font-semibold text-on-surface tabular-nums">+15%</span>
+            </div>
+            <input type="range" min="-20" max="50" value="15" oninput="document.getElementById(&#39;dt-harga&#39;).textContent=(this.value&gt;0?&#39;+&#39;:&#39;&#39;)+this.value+&#39;%&#39;" class="accent-primary w-full">
+            <div class="flex justify-between text-label-sm text-on-surface-muted tabular-nums"><span>-20%</span><span>+50%</span></div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Potensi Keterlambatan Pengiriman</span>
+              <span id="dt-delay" class="text-label-md font-semibold text-on-surface tabular-nums">+3 hari</span>
+            </div>
+            <input type="range" min="0" max="10" value="3" oninput="document.getElementById(&#39;dt-delay&#39;).textContent=&#39;+&#39;+this.value+&#39; hari&#39;" class="accent-primary w-full">
+            <div class="flex justify-between text-label-sm text-on-surface-muted tabular-nums"><span>0 hari</span><span>+10 hari</span></div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Intensitas Gangguan Cuaca</span>
+            <select class="px-md py-sm bg-surface text-on-surface border border-outline rounded-sm text-body-sm">
+              <option>Rendah</option>
+              <option selected>Sedang</option>
+              <option>Tinggi</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-subtle">Fluktuasi Permintaan Pasar</span>
+              <span id="dt-demand" class="text-label-md font-semibold text-on-surface tabular-nums">+10%</span>
+            </div>
+            <input type="range" min="-20" max="40" value="10" oninput="document.getElementById(&#39;dt-demand&#39;).textContent=(this.value&gt;0?&#39;+&#39;:&#39;&#39;)+this.value+&#39;%&#39;" class="accent-primary w-full">
+            <div class="flex justify-between text-label-sm text-on-surface-muted tabular-nums"><span>-20%</span><span>+40%</span></div>
+          </div>
+
+          <button type="button" onclick="this.textContent=&#39;Simulasi Selesai (1.000 Iterasi)&#39;" class="w-full py-sm px-gap bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-lg transition-colors duration-state-change">
+            Jalankan Simulasi Monte Carlo
+          </button>
+        </section>
+
+        <!-- Right Panel: Results & Distribution -->
+        <section id="twin-panel-hasil" class="hidden lg:flex lg:col-span-8 flex-col gap-gap">
+          <!-- 3 Comparison Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gap items-stretch">
+            <article class="bg-surface border border-outline rounded p-card flex flex-col justify-between gap-xs h-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Estimasi Biaya Pengadaan</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">Rp 350 Jt → Rp 402,5 Jt</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-error tabular-nums">+Rp 52,5 Jt dari baseline</span>
+            </article>
+            <article class="bg-surface border border-outline rounded p-card flex flex-col justify-between gap-xs h-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Probabilitas Stockout</span>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">4% → 22%</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs bg-warning-container text-on-warning-container rounded-full self-start">Risiko Sedang</span>
+            </article>
+            <article class="bg-surface border border-outline rounded p-card flex flex-col justify-between gap-xs h-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Proyeksi Dampak Margin</span>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-error tabular-nums">-5,8%</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Jika tanpa mitigasi PO</span>
+            </article>
+          </div>
+
+          <!-- Distribution Chart Card -->
+          <article class="bg-surface border border-outline rounded p-card flex flex-col gap-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Distribusi Probabilitas Total Biaya (1.000 Iterasi)</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-error tabular-nums">Batas Anggaran: Rp 385 Jt</span>
+            </div>
+            <div class="w-full overflow-hidden">
+              <svg viewBox="0 0 640 190" class="w-full h-auto" role="img" aria-label="Histogram distribusi probabilitas biaya">
+                <line x1="30" y1="160" x2="620" y2="160" stroke="#E2E8F0" stroke-width="1"></line>
+                <!-- Bars under budget (Forest Green #15803D) -->
+                <rect x="50" y="135" width="36" height="25" rx="3" fill="#CBD5E1"></rect>
+                <rect x="92" y="115" width="36" height="45" rx="3" fill="#CBD5E1"></rect>
+                <rect x="134" y="88" width="36" height="72" rx="3" fill="#15803D"></rect>
+                <rect x="176" y="62" width="36" height="98" rx="3" fill="#15803D"></rect>
+                <rect x="218" y="42" width="36" height="118" rx="3" fill="#15803D"></rect>
+                <rect x="260" y="32" width="36" height="128" rx="3" fill="#15803D"></rect>
+                <rect x="302" y="48" width="36" height="112" rx="3" fill="#15803D"></rect>
+                <!-- Bars above budget (Slate-300 / Red tint) -->
+                <rect x="344" y="68" width="36" height="92" rx="3" fill="#CBD5E1"></rect>
+                <rect x="386" y="92" width="36" height="68" rx="3" fill="#CBD5E1"></rect>
+                <rect x="428" y="118" width="36" height="42" rx="3" fill="#CBD5E1"></rect>
+                <rect x="470" y="136" width="36" height="24" rx="3" fill="#CBD5E1"></rect>
+                <rect x="512" y="148" width="36" height="12" rx="3" fill="#CBD5E1"></rect>
+                <!-- Budget Threshold Line -->
+                <line x1="341" y1="16" x2="341" y2="165" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4"></line>
+                <text x="348" y="28" fill="#B91C1C" font-size="11" font-weight="600" font-family="Inter">Batas Anggaran (Rp 385 Jt)</text>
+                <!-- X-Axis Labels -->
+                <text x="68" y="178" text-anchor="middle" fill="#64748B" font-size="11" font-family="Inter">Rp 340 Jt</text>
+                <text x="278" y="178" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter">Rp 375 Jt</text>
+                <text x="446" y="178" text-anchor="middle" fill="#64748B" font-size="11" font-family="Inter">Rp 405 Jt</text>
+                <text x="530" y="178" text-anchor="middle" fill="#64748B" font-size="11" font-family="Inter">Rp 425 Jt</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Bottom Card: Decision Recommendation -->
+          <article class="bg-surface border border-outline rounded p-card flex flex-col gap-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rekomendasi Keputusan</h2>
+              <a href="../1c-pengadaan-po-mobile/PengadaanPOMobile.html" class="inline-flex items-center justify-center px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-lg">
+                Terapkan Strategi ke Smart Procurement
+              </a>
+            </div>
+            <ul class="flex flex-col gap-sm text-body-md text-on-surface-subtle list-disc pl-5">
+              <li>Kunci kontrak harga tetap (forward contract) untuk 65% volume Beras Medium dengan Koperasi Blitar sebelum kenaikan +15%.</li>
+              <li>Tambah cadangan pengaman (buffer stock) sebesar 4 Ton untuk menekan probabilitas stockout dari 22% kembali di bawah 6%.</li>
+            </ul>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-outline flex lg:hidden items-center justify-around z-30" aria-label="Navigasi Bawah">
+      <a href="../1a-ringkasan-mobile/RingkasanPengadaanMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ringkasan</span>
+      </a>
+      <a href="../1b-cari-mitra-mobile/CariMitraMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">handshake</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mitra</span>
+      </a>
+      <a href="../1c-pengadaan-po-mobile/PengadaanPOMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">PO</span>
+      </a>
+      <a href="DigitalTwinMobile.html" class="flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[20px]">model_training</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Twin</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function switchTwinTab(tab) {
+      const p = document.getElementById('twin-panel-param');
+      const h = document.getElementById('twin-panel-hasil');
+      const bp = document.getElementById('twin-tab-param');
+      const bh = document.getElementById('twin-tab-hasil');
+      if (tab === 'param') {
+        p.classList.remove('hidden'); h.classList.add('hidden');
+        bp.className = 'flex-1 py-sm rounded-xs bg-primary-container text-on-primary-container font-semibold text-label-md';
+        bh.className = 'flex-1 py-sm rounded-xs text-on-surface-subtle text-label-md';
+      } else {
+        h.classList.remove('hidden'); h.classList.add('flex'); p.classList.add('hidden');
+        bh.className = 'flex-1 py-sm rounded-xs bg-primary-container text-on-primary-container font-semibold text-label-md';
+        bp.className = 'flex-1 py-sm rounded-xs text-on-surface-subtle text-label-md';
+      }
+    }
+  </script>
+
+
+</body></html>

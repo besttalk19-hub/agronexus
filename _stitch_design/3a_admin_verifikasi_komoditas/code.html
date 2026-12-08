@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Mitra &amp; Master Komoditas — Admin AgroNexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1D4ED8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'gap': '16px',
+        'card': '20px',
+        'page': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Fixed Left Sidebar (240px) -->
+  <aside class="w-[240px] bg-surface border-r border-outline min-h-[1024px] hidden lg:flex flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-card border-b border-outline flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">AgroNexus</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-xs">B2B Supply Chain DSS</span>
+        </div>
+      </div>
+
+      <nav class="p-md flex flex-col gap-xs" aria-label="Menu Admin">
+        <a href="VerifikasiKomoditas.html" class="flex items-center gap-md px-md py-sm rounded-sm bg-primary-container text-on-primary-container font-semibold">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Verifikasi Mitra</span>
+        </a>
+        <a href="#master-komoditas" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">category</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Master Komoditas</span>
+        </a>
+        <a href="../3b-mock-api-audit/MockApiAudit.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">api</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Kontrol Mock API</span>
+        </a>
+        <a href="../3b-mock-api-audit/MockApiAudit.html#audit-log" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">policy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Log</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-outline">
+      <div class="bg-canvas border border-outline rounded-sm p-md flex items-start justify-between gap-xs">
+        <div>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Pengelola AgroNexus</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center px-sm py-xs mt-xs bg-surface-subtle text-on-surface-subtle rounded-full">Admin</span>
+        </div>
+        <a href="../00-landing/LandingDemo.html" title="Keluar" aria-label="Keluar" class="p-xs text-on-surface-muted hover:text-on-surface rounded-sm hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Desktop Top Header -->
+    <header class="h-16 bg-surface border-b border-outline px-page hidden lg:flex items-center justify-between gap-gap">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Portal Admin / Tata Kelola Mitra &amp; Data</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Verifikasi Mitra &amp; Master Komoditas</h1>
+      </div>
+      <div class="flex items-center gap-md">
+        <button type="button" class="inline-flex items-center gap-xs px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Komoditas</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Top App Bar -->
+    <header class="h-14 bg-surface border-b border-outline px-gap flex lg:hidden items-center justify-between gap-sm sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../00-landing/LandingDemo.html" aria-label="Menu" class="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-outline text-on-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Verifikasi &amp; Komoditas</h1>
+      </div>
+      <button type="button" class="px-md py-xs bg-primary text-on-primary rounded-sm text-label-md">+ Komoditas</button>
+    </header>
+
+    <main class="flex-1 p-gap lg:p-page pb-24 lg:pb-page flex flex-col gap-gap max-w-7xl w-full mx-auto">
+
+      <!-- Section 1: Antrean Verifikasi Organisasi -->
+      <section class="bg-surface border border-outline rounded overflow-hidden">
+        <div class="p-card border-b border-outline flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Antrean Verifikasi Organisasi</h2>
+          <span class="px-md py-xs bg-warning-container text-on-warning-container rounded-full text-label-md tabular-nums">2 Menunggu</span>
+        </div>
+
+        <div class="hidden lg:block w-full">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-surface-subtle border-b border-outline">
+              <tr>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Nama Organisasi</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Tipe</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Wilayah</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Kelengkapan Dokumen</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle text-right"><span data-design-text-token="label-md" class="font-body text-label-md">Tanggal Daftar</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle text-right"><span data-design-text-token="label-md" class="font-body text-label-md">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr class="hover:bg-surface-subtle">
+                <td class="px-md py-md font-medium text-on-surface">Koperasi Agro Mandiri Malang</td>
+                <td class="px-md py-md text-on-surface-subtle">Koperasi</td>
+                <td class="px-md py-md text-on-surface-subtle">Malang, Jawa Timur</td>
+                <td class="px-md py-md"><span class="px-md py-xs bg-primary-container text-on-primary-container rounded-full text-label-md">NIB &amp; Akta Lengkap</span></td>
+                <td class="px-md py-md text-right tabular-nums">06 Des 2026</td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-sm">
+                    <button type="button" onclick="this.textContent=&#39;Disetujui&#39;" class="px-md py-xs bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-md">Setujui</button>
+                    <button type="button" class="px-md py-xs bg-surface hover:bg-error-container text-error border border-error rounded-sm text-label-md">Tolak</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-subtle">
+                <td class="px-md py-md font-medium text-on-surface">PT Pangan Sejahtera Abadi</td>
+                <td class="px-md py-md text-on-surface-subtle">Agroindustri</td>
+                <td class="px-md py-md text-on-surface-subtle">Sidoarjo, Jawa Timur</td>
+                <td class="px-md py-md"><span class="px-md py-xs bg-warning-container text-on-warning-container rounded-full text-label-md">Menunggu NPWP</span></td>
+                <td class="px-md py-md text-right tabular-nums">05 Des 2026</td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-sm">
+                    <button type="button" onclick="this.textContent=&#39;Disetujui&#39;" class="px-md py-xs bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-md">Setujui</button>
+                    <button type="button" class="px-md py-xs bg-surface hover:bg-error-container text-error border border-error rounded-sm text-label-md">Tolak</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline lg:hidden">
+          <div class="p-card flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm">Koperasi Agro Mandiri Malang</span>
+              <span class="px-md py-xs bg-primary-container text-on-primary-container rounded-full text-label-md">Lengkap</span>
+            </div>
+            <p class="text-body-sm text-on-surface-subtle">Koperasi • Malang • Daftar 06 Des 2026</p>
+            <div class="flex gap-sm justify-end">
+              <button type="button" class="px-md py-xs bg-primary text-on-primary rounded-sm text-label-md">Setujui</button>
+              <button type="button" class="px-md py-xs border border-error text-error rounded-sm text-label-md">Tolak</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Master Data Komoditas & Grade -->
+      <section id="master-komoditas" class="bg-surface border border-outline rounded overflow-hidden">
+        <div class="p-card border-b border-outline flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Master Data Komoditas &amp; Grade</h2>
+          <button type="button" class="px-md py-xs bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-md">+ Tambah Komoditas</button>
+        </div>
+
+        <div class="hidden lg:block w-full">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-surface-subtle border-b border-outline">
+              <tr>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Kode</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Nama Komoditas</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Satuan Standar</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Daftar Grade</span></th>
+                <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle text-right"><span data-design-text-token="label-md" class="font-body text-label-md">Harga Referensi</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr class="hover:bg-surface-subtle">
+                <td class="px-md py-md tabular-nums font-medium">KMD-JGG-01</td>
+                <td class="px-md py-md">Jagung Pipilan Kering</td>
+                <td class="px-md py-md text-on-surface-subtle">kg / ton</td>
+                <td class="px-md py-md">Grade A, Grade B+, Grade B</td>
+                <td class="px-md py-md text-right tabular-nums font-medium">Rp 5.200/kg</td>
+              </tr>
+              <tr class="hover:bg-surface-subtle">
+                <td class="px-md py-md tabular-nums font-medium">KMD-BRS-02</td>
+                <td class="px-md py-md">Beras Medium</td>
+                <td class="px-md py-md text-on-surface-subtle">kg / ton</td>
+                <td class="px-md py-md">Grade A, Grade B+, Grade B</td>
+                <td class="px-md py-md text-right tabular-nums font-medium">Rp 11.800/kg</td>
+              </tr>
+              <tr class="hover:bg-surface-subtle">
+                <td class="px-md py-md tabular-nums font-medium">KMD-KDL-03</td>
+                <td class="px-md py-md">Kedelai Lokal</td>
+                <td class="px-md py-md text-on-surface-subtle">kg / ton</td>
+                <td class="px-md py-md">Grade A, Grade B+</td>
+                <td class="px-md py-md text-right tabular-nums font-medium">Rp 10.450/kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline lg:hidden">
+          <div class="p-card flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm">Jagung Pipilan Kering</span>
+              <span class="text-label-md text-on-surface-muted tabular-nums">KMD-JGG-01</span>
+            </div>
+            <p class="text-body-sm text-on-surface-subtle tabular-nums">Grade A, B+, B • Ref: Rp 5.200/kg</p>
+          </div>
+          <div class="p-card flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm">Beras Medium</span>
+              <span class="text-label-md text-on-surface-muted tabular-nums">KMD-BRS-02</span>
+            </div>
+            <p class="text-body-sm text-on-surface-subtle tabular-nums">Grade A, B+, B • Ref: Rp 11.800/kg</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-outline flex lg:hidden items-center justify-around z-30" aria-label="Navigasi Bawah">
+      <a href="VerifikasiKomoditas.html" class="flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[20px]">verified_user</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Verifikasi</span>
+      </a>
+      <a href="#master-komoditas" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">category</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Komoditas</span>
+      </a>
+      <a href="../3b-mock-api-audit/MockApiAudit.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">api</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock API</span>
+      </a>
+      <a href="../3b-mock-api-audit/MockApiAudit.html#audit-log" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">policy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Audit</span>
+      </a>
+    </nav>
+  </div>
+
+
+
+</body></html>

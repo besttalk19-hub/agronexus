@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengadaan &amp; PO — AgroNexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1D4ED8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'gap': '16px',
+        'card': '20px',
+        'page': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Fixed Left Sidebar (240px) -->
+  <aside class="w-[240px] bg-surface border-r border-outline min-h-[1024px] hidden lg:flex flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-16 px-card border-b border-outline flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">AgroNexus</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-xs">B2B Supply Chain DSS</span>
+        </div>
+      </div>
+
+      <nav class="p-md flex flex-col gap-xs" aria-label="Menu Pembeli">
+        <a href="../1a-ringkasan/RingkasanPengadaan.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Ringkasan</span>
+        </a>
+        <a href="../1b-cari-mitra/CariMitra.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">handshake</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari Mitra</span>
+        </a>
+        <a href="PengadaanPO.html" class="flex items-center gap-md px-md py-sm rounded-sm bg-primary-container text-on-primary-container font-semibold">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Pengadaan &amp; PO</span>
+        </a>
+        <a href="../1d-inventori-surplus/InventoriSurplus.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Inventori &amp; Surplus</span>
+        </a>
+        <a href="../1e-prediksi-risiko/PrediksiRisiko.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">trending_up</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Prediksi &amp; Risiko</span>
+        </a>
+        <a href="../1f-digital-twin/DigitalTwin.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">model_training</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Digital Twin</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-outline">
+      <div class="bg-canvas border border-outline rounded-sm p-md flex items-start justify-between gap-xs">
+        <div>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Koperasi Tani Makmur</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center px-sm py-xs mt-xs bg-primary-container text-on-primary-container rounded-full">Pembeli</span>
+        </div>
+        <a href="../00-landing/LandingDemo.html" title="Keluar" aria-label="Keluar" class="p-xs text-on-surface-muted hover:text-on-surface rounded-sm hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Desktop Top Header -->
+    <header class="h-16 bg-surface border-b border-outline px-page hidden lg:flex items-center justify-between gap-gap">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Portal Pembeli / Pengadaan &amp; PO</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Smart Procurement &amp; Pelacakan PO</h1>
+      </div>
+      <div class="flex items-center gap-md">
+        <select aria-label="Filter Komoditas" class="px-md py-sm bg-surface text-on-surface border border-outline rounded-sm text-body-sm">
+          <option>Semua Komoditas</option>
+          <option>Jagung Pipilan</option>
+        </select>
+        <button type="button" class="inline-flex items-center gap-xs px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Buat Draft PO</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Top App Bar -->
+    <header class="h-14 bg-surface border-b border-outline px-gap flex lg:hidden items-center justify-between gap-sm sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../1a-ringkasan/RingkasanPengadaan.html" aria-label="Menu" class="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-outline text-on-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pengadaan &amp; PO</h1>
+      </div>
+      <button type="button" class="inline-flex items-center px-md py-xs bg-primary text-on-primary rounded-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Optimalkan</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-gap lg:p-page pb-24 lg:pb-page flex flex-col gap-gap max-w-7xl w-full mx-auto">
+
+      <!-- Top Section: Smart Procurement (Linear Programming) -->
+      <section class="bg-surface border border-outline rounded p-card flex flex-col gap-gap">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm border-b border-outline pb-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Smart Procurement (Optimasi Linear Programming)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tentukan target volume dan batas anggaran untuk membagi alokasi PO dengan biaya minimum.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs bg-surface-subtle text-on-surface-subtle rounded-full self-start">Solver Aktif</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gap items-end">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Target Kebutuhan</span>
+            <input type="text" value="30 Ton Jagung" class="px-md py-sm bg-surface text-on-surface border border-outline rounded-sm text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Anggaran Maksimal</span>
+            <input type="text" value="Rp 160.000.000" class="px-md py-sm bg-surface text-on-surface border border-outline rounded-sm text-body-md tabular-nums">
+          </label>
+          <button type="button" class="px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-lg transition-colors duration-state-change">
+            Optimalkan Alokasi
+          </button>
+        </div>
+
+        <!-- Output Card -->
+        <div class="bg-canvas border border-outline rounded-sm p-card flex flex-col lg:flex-row lg:items-center justify-between gap-gap">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Rekomendasi Alokasi Biaya Minimum</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium tabular-nums">
+              20 Ton ke Koperasi Blitar (Rp 104 Jt) + 10 Ton ke Poktan Lamongan (Rp 50,5 Jt) = Total Rp 154.500.000
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">
+              Hemat Rp 5.500.000 dari batas anggaran maksimal
+            </p>
+          </div>
+          <button type="button" onclick="this.textContent=&#39;Diterapkan ke Draft PO&#39;" class="px-gap py-sm bg-surface hover:bg-surface-subtle text-on-surface border border-outline rounded-sm text-label-lg shrink-0">
+            Terapkan ke Draft PO
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom Section: PO Tracking & Goods Receipt -->
+      <section class="bg-surface border border-outline rounded p-card flex flex-col gap-gap">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm border-b border-outline pb-md">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pelacakan PO &amp; Penerimaan Barang (Goods Receipt)</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">PO-2026-084 — Koperasi Agribisnis Blitar (15 Ton Jagung Pipilan)</h2>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs bg-primary-container text-on-primary-container rounded-full self-start">Dalam Pengiriman</span>
+        </div>
+
+        <!-- 5-Step Horizontal Stepper -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-sm">
+          <div class="p-sm rounded-sm bg-primary-container border border-primary/20 flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">1. PO Diajukan</span>
+          </div>
+          <div class="p-sm rounded-sm bg-primary-container border border-primary/20 flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">2. Dikonfirmasi</span>
+          </div>
+          <div class="p-sm rounded-sm bg-primary text-on-primary flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">3. Dalam Pengiriman</span>
+          </div>
+          <div class="p-sm rounded-sm bg-surface-subtle border border-outline flex items-center gap-xs text-on-surface-subtle">
+            <span class="material-symbols-outlined text-[16px]">inventory</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">4. Diterima</span>
+          </div>
+          <div class="p-sm rounded-sm bg-surface-subtle border border-outline flex items-center gap-xs text-on-surface-subtle">
+            <span class="material-symbols-outlined text-[16px]">star</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">5. Evaluasi</span>
+          </div>
+        </div>
+
+        <!-- Logistics Info Box -->
+        <div class="bg-canvas border border-outline rounded-sm p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-subtle">local_shipping</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Metode: Armada Koperasi • Plat: <span class="font-semibold tabular-nums">AG 8421 UB</span> • Estimasi Tiba: <span class="font-semibold tabular-nums">10 Des 2026</span>
+            </p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;goods-receipt-form&#39;).classList.toggle(&#39;hidden&#39;)" class="px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-lg shrink-0">
+            Konfirmasi Barang Diterima &amp; Input Mutu
+          </button>
+        </div>
+
+        <!-- Compact Inline Goods Receipt Form -->
+        <form id="goods-receipt-form" class="bg-canvas border border-outline rounded-sm p-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gap items-end">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Berat Aktual Diterima (Kg)</span>
+            <input type="text" value="14.950" class="px-md py-sm bg-surface border border-outline rounded-sm text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Grade Aktual</span>
+            <select class="px-md py-sm bg-surface border border-outline rounded-sm text-body-md">
+              <option selected>Grade A (Kadar Air &lt; 14%)</option>
+              <option>Grade B+</option>
+              <option>Grade B</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Rating Pemasok (1–5)</span>
+            <select class="px-md py-sm bg-surface border border-outline rounded-sm text-body-md tabular-nums">
+              <option selected>5 — Sangat Baik</option>
+              <option>4 — Baik</option>
+              <option>3 — Cukup</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Catatan Penerimaan</span>
+            <input type="text" placeholder="Karung utuh, kualitas sesuai" class="px-md py-sm bg-surface border border-outline rounded-sm text-body-md">
+          </label>
+          <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-xs">
+            <button type="button" onclick="this.textContent=&#39;Penerimaan Barang Tercatat&#39;" class="px-card py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm text-label-lg">
+              Simpan Penerimaan &amp; Tutup PO
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-outline flex lg:hidden items-center justify-around z-30" aria-label="Navigasi Bawah">
+      <a href="../1a-ringkasan/RingkasanPengadaan.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ringkasan</span>
+      </a>
+      <a href="../1b-cari-mitra/CariMitra.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">handshake</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mitra</span>
+      </a>
+      <a href="PengadaanPO.html" class="flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">PO</span>
+      </a>
+      <a href="../1f-digital-twin/DigitalTwin.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">model_training</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Twin</span>
+      </a>
+    </nav>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroNexus — Ekosistem B2B &amp; Sistem Pendukung Keputusan Agribisnis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1D4ED8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'gap': '16px',
+        'card': '20px',
+        'page': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Top Navbar -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gap lg:px-page h-14 lg:h-16 flex items-center justify-between gap-gap">
+      <a href="LandingDemoMobile.html" class="flex items-center gap-sm shrink-0">
+        <span class="w-8 h-8 rounded-sm bg-primary-container text-primary flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface font-bold">AgroNexus</span>
+      </a>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <a href="../0b-login-mobile/LoginMobile.html" class="inline-flex items-center justify-center px-md py-xs bg-surface text-on-surface border border-outline rounded-sm whitespace-nowrap">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Daftar</span>
+        </a>
+        <a href="../0b-login-mobile/LoginMobile.html" class="inline-flex items-center justify-center px-gap py-xs bg-primary hover:bg-primary-hover text-on-primary rounded-sm whitespace-nowrap">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Masuk</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Editorial Hero Section -->
+    <section class="bg-surface border-b border-outline">
+      <div class="px-gap py-page flex flex-col gap-gap">
+        <div class="flex flex-col items-start gap-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md inline-flex items-center px-md py-xs bg-primary-container text-on-primary-container rounded-full">
+            Ekosistem B2B &amp; DSS Agribisnis
+          </span>
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+            Integrasikan Pengadaan Bahan Baku Pertanian dengan Analitik Prediktif &amp; Digital Twin
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle text-pretty">
+            AgroNexus menghubungkan pemasok, koperasi, distributor, dan perusahaan agroindustri dalam satu platform—mengurangi risiko fluktuasi harga, ketidakpastian pasokan, dan kerugian persediaan.
+          </p>
+          <div class="w-full flex flex-col sm:flex-row gap-sm">
+            <a href="../0b-login-mobile/LoginMobile.html" class="w-full inline-flex items-center justify-center gap-sm px-card py-sm bg-primary text-on-primary rounded-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Platform</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#8-fitur-utama" class="w-full inline-flex items-center justify-center px-card py-sm bg-surface text-on-surface border border-outline rounded-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pelajari 8 Fitur</span>
+            </a>
+          </div>
+          <div class="w-full pt-md border-t border-outline flex flex-col gap-xs">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">• 8 Modul Analitik Terpadu</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">• 6 Pendekatan Data Science</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">• End-to-End B2B PO</p>
+          </div>
+        </div>
+
+        <div class="rounded border border-outline overflow-hidden bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYfg4a5IO-mtHuUskpvKWpu1dnyatPbs9tdZz2NBDedkgM4YrtJ9HSn-w8frzmTutNKXpF0lL8gjb6e-8sQHXTkXkSQb9bm6ZrsVDC4B5qXum-gF-eU8g-jIVqhKNs9RPLLffNB5OVGznKOoAfIS80FUPWRUIFpHVxNRFSZhR1XYX0HFgo5aC_kcStBP1Ys_d2pXSniEu4J6rOSw-3cZ4iYhMJfTIDtHW-e69n6mraFqa2STmrKcsn" alt="Koperasi pertanian Indonesia menyortir hasil panen jagung dan gabah" class="w-full aspect-[4/3] object-cover block">
+          <div class="p-sm bg-surface border-t border-outline">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Koperasi &amp; Agroindustri • Rantai Pasok Terukur</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Ecosystem Showcase -->
+    <section class="px-gap py-page flex flex-col gap-gap">
+      <div class="flex flex-col gap-xs">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Menghubungkan Seluruh Rantai Nilai Pertanian</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Dirancang untuk pelaku usaha agribisnis B2B di Indonesia.</p>
+      </div>
+
+      <div class="flex flex-col gap-gap">
+        <article class="bg-surface border border-outline rounded overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOkxaD7cda1B-7OEQnRSEORIiaM1fsf3d3G88U1Ye_LOjIJMxIMBJFmOLyhoD5ecY5RGvCL15Q1DNaUY9vff9uJb1XSkIq8EfWAvlw8JED3KxSiJD3U7-glQhg2tDZJW6iF66ph9U-9VoHIfCWFbnYXh0o5EIBWkXYxOAQlQBp8Vqi3OamqQRAkEuTM5RsK0fIgVueYazuCjIVHYFBMRKQQuskmFz8YwkuhV99cdGGAMe9HII" alt="Petani dan koperasi memeriksa hasil panen" class="w-full aspect-video object-cover block border-b border-outline">
+          <div class="p-card flex flex-col gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pemasok &amp; Koperasi</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Kelola katalog kapasitas, terima PO terstruktur, dan bangun reputasi ketepatan kirim.</p>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline rounded overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFXCcznjfxxC8c8edFufGMEXoc91An6bAvWowfanZFRV3olQYTNZpT-d57rnZ5xfOKnVOZe4gJGD6MEsfRe8Sa6276qG15Rb-ryVSyh21lRxpGMQ7SKbAFjXsysyi-bxOC6kb_vNQaeYx9718YNXBfo38BYDCWTbBmjeRRu5Hji32Z3Jm6LzaDd3zd58QpYX17KUBeH7xXLG4EW9YORhDrUBAGdnmfbPqalczS3fazpyjwEWz1" alt="Gudang logistik pertanian modern" class="w-full aspect-video object-cover block border-b border-outline">
+          <div class="p-card flex flex-col gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Distributor &amp; Agregator</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Pantau ketersediaan stok, serap surplus panen, dan tekan risiko penyusutan.</p>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline rounded overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAS35n-r35XaB2jDdZBp7Meh-B6aqeATM1JCHxcugaPxwgW9Or4zPK5DrpjjP_AajpSmOh2LjU_1j_CzufwPbeopMAezisoTGbCW4PTtNzYf7dE0O0FYpOK6CgOn-XMIcgcm-aEMDrlhOWxgNo0Zr3MlnAczojSI8PJkSR5FJufB_nSOYwlj7GpUS4r6gtF7c9xDCxVtRT9F-xBtEKMTwvvzH7Nk4yX_E0Cxl4VyThibq1djTuQeXAS3Ps" alt="Inspeksi mutu di fasilitas agroindustri" class="w-full aspect-video object-cover block border-b border-outline">
+          <div class="p-card flex flex-col gap-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agroindustri &amp; Manufaktur</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Optimalkan biaya pengadaan dengan Linear Programming dan simulasi Business Digital Twin.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8 Fitur Utama -->
+    <section id="8-fitur-utama" class="bg-surface border-y border-outline px-gap py-page flex flex-col gap-gap">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">8 Fitur Utama AgroNexus</h2>
+      <div class="grid grid-cols-1 gap-md">
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">handshake</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Smart Business Matching</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Rekomendasi mitra berbasis harga, mutu, kapasitas, &amp; kinerja.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">trending_up</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Predictive Intelligence</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Prediksi harga, permintaan, &amp; pasokan berbasis Time Series.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">calculate</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Smart Procurement</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Optimasi alokasi pembelian biaya minimum via Linear Programming.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">inventory_2</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Inventory Intelligence</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Pengendalian Safety Stock, Reorder Point, &amp; risiko susut.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">shield</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Risk Intelligence</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Deteksi gangguan cuaca, harga, &amp; logistik dengan Fuzzy Logic.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">swap_horiz</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Surplus Exchange</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Bursa penyaluran kelebihan stok antarperusahaan.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">model_training</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Business Digital Twin</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Simulasi skenario what-if berbasis Monte Carlo sebelum eksekusi.</p></div>
+        </article>
+        <article class="bg-surface border border-outline rounded p-card flex items-start gap-md">
+          <span class="w-9 h-9 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">bar_chart</span></span>
+          <div><h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Business Intelligence</h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle mt-xs">Dashboard evaluasi KPI pengadaan &amp; kinerja pemasok.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Alur Transaksi B2B + CTA -->
+    <section class="px-gap py-page flex flex-col gap-gap">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Alur Transaksi B2B Terintegrasi</h2>
+      <div class="flex flex-col gap-sm">
+        <div class="bg-surface border border-outline rounded-sm p-md flex items-center gap-sm"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-md font-semibold">1</span><span data-design-text-token="title-sm" class="font-title text-title-sm">Cari Mitra</span></div>
+        <div class="bg-surface border border-outline rounded-sm p-md flex items-center gap-sm"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-md font-semibold">2</span><span data-design-text-token="title-sm" class="font-title text-title-sm">Permintaan Penawaran (RFQ)</span></div>
+        <div class="bg-surface border border-outline rounded-sm p-md flex items-center gap-sm"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-md font-semibold">3</span><span data-design-text-token="title-sm" class="font-title text-title-sm">Purchase Order (PO)</span></div>
+        <div class="bg-surface border border-outline rounded-sm p-md flex items-center gap-sm"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-md font-semibold">4</span><span data-design-text-token="title-sm" class="font-title text-title-sm">Pengiriman &amp; Penerimaan</span></div>
+        <div class="bg-surface border border-outline rounded-sm p-md flex items-center gap-sm"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-md font-semibold">5</span><span data-design-text-token="title-sm" class="font-title text-title-sm">Evaluasi Kinerja</span></div>
+      </div>
+
+      <div class="bg-surface border border-outline rounded p-card flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Siap Mengoptimalkan Rantai Pasok Agribisnis Anda?</h2>
+        <a href="../0b-login-mobile/LoginMobile.html" class="w-full inline-flex items-center justify-center gap-sm px-gap py-sm bg-primary text-on-primary rounded-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Akun Anda</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface border-t border-outline px-gap py-card text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">AgroNexus © 2026 • Kelompok 3 Sistem Pendukung Keputusan Agribisnis</p>
+  </footer>
+
+
+
+</body></html>

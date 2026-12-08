@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi &amp; Risiko — AgroNexus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1D4ED8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'gap': '16px',
+        'card': '20px',
+        'page': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[884px] flex" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Desktop Fixed Left Sidebar (240px) -->
+  <aside class="w-[240px] bg-surface border-r border-outline min-h-[884px] hidden lg:flex flex-col justify-between shrink-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <div class="h-16 px-card border-b border-outline flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-sm bg-primary-container text-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">AgroNexus</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-xs">B2B Supply Chain DSS</span>
+        </div>
+      </div>
+
+      <nav class="p-md flex flex-col gap-xs" aria-label="Menu Pembeli">
+        <a href="../1a-ringkasan-mobile/RingkasanPengadaanMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Ringkasan</span>
+        </a>
+        <a href="../1b-cari-mitra-mobile/CariMitraMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">handshake</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari Mitra</span>
+        </a>
+        <a href="../1c-pengadaan-po-mobile/PengadaanPOMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Pengadaan &amp; PO</span>
+        </a>
+        <a href="../1d-inventori-surplus-mobile/InventoriSurplusMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Inventori &amp; Surplus</span>
+        </a>
+        <a href="PrediksiRisikoMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm bg-primary-container text-on-primary-container font-semibold">
+          <span class="material-symbols-outlined text-[20px]">trending_up</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Prediksi &amp; Risiko</span>
+        </a>
+        <a href="../1f-digital-twin-mobile/DigitalTwinMobile.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">model_training</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Digital Twin</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-outline">
+      <div class="bg-canvas border border-outline rounded-sm p-md flex items-start justify-between gap-xs">
+        <div>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Koperasi Tani Makmur</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center px-sm py-xs mt-xs bg-primary-container text-on-primary-container rounded-full">Pembeli</span>
+        </div>
+        <a href="../00-landing-mobile/LandingDemoMobile.html" title="Keluar" aria-label="Keluar" class="p-xs text-on-surface-muted hover:text-on-surface rounded-sm hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Desktop Top Header -->
+    <header class="h-16 bg-surface border-b border-outline px-page hidden lg:flex items-center justify-between gap-gap">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Portal Pembeli / Prediksi &amp; Risiko</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Predictive &amp; Risk Intelligence</h1>
+      </div>
+      <div class="flex items-center gap-md">
+        <select aria-label="Filter Komoditas" class="px-md py-sm bg-surface text-on-surface border border-outline rounded-sm text-body-sm">
+          <option>Jagung Pipilan</option>
+          <option>Beras Medium</option>
+          <option>Kedelai Lokal</option>
+        </select>
+        <a href="../1f-digital-twin-mobile/DigitalTwinMobile.html" class="inline-flex items-center gap-xs px-gap py-sm bg-primary hover:bg-primary-hover text-on-primary rounded-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Simulasi di Digital Twin</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Mobile Top App Bar -->
+    <header class="h-14 bg-surface border-b border-outline px-gap flex lg:hidden items-center justify-between gap-sm sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../1a-ringkasan-mobile/RingkasanPengadaanMobile.html" aria-label="Menu" class="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-outline text-on-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Prediksi &amp; Risiko</h1>
+      </div>
+      <a href="../1f-digital-twin-mobile/DigitalTwinMobile.html" class="px-md py-xs bg-primary text-on-primary rounded-sm text-label-md">Digital Twin</a>
+    </header>
+
+    <main class="flex-1 p-gap lg:p-page pb-24 lg:pb-page flex flex-col gap-gap max-w-7xl w-full mx-auto">
+
+      <!-- Top Half: Predictive Intelligence (Time Series) -->
+      <section class="bg-surface border border-outline rounded p-card flex flex-col gap-gap">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-sm border-b border-outline pb-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Predictive Intelligence (Time Series 90 Hari)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">60 hari historis + 30 hari proyeksi harga dan permintaan pasar.</p>
+          </div>
+          <div class="bg-surface-subtle border border-outline rounded-sm px-md py-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">
+              Model: SARIMA/Prophet | MAE: Rp 115/kg | RMSE: Rp 148/kg | Baseline: +18% lebih akurat
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full overflow-hidden">
+          <svg viewBox="0 0 760 210" class="w-full h-auto" role="img" aria-label="Grafik prediksi harga 90 hari">
+            <line x1="50" y1="25" x2="740" y2="25" stroke="#E2E8F0" stroke-width="1"></line>
+            <line x1="50" y1="75" x2="740" y2="75" stroke="#E2E8F0" stroke-width="1"></line>
+            <line x1="50" y1="125" x2="740" y2="125" stroke="#E2E8F0" stroke-width="1"></line>
+            <line x1="50" y1="175" x2="740" y2="175" stroke="#E2E8F0" stroke-width="1"></line>
+            <text x="42" y="29" text-anchor="end" fill="#64748B" font-size="11" font-family="Inter">5.800</text>
+            <text x="42" y="79" text-anchor="end" fill="#64748B" font-size="11" font-family="Inter">5.400</text>
+            <text x="42" y="129" text-anchor="end" fill="#64748B" font-size="11" font-family="Inter">5.000</text>
+            <text x="42" y="179" text-anchor="end" fill="#64748B" font-size="11" font-family="Inter">4.600</text>
+            <line x1="510" y1="15" x2="510" y2="175" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"></line>
+            <polygon points="510,92 565,80 620,70 680,58 740,48 740,104 680,108 620,112 565,110 510,92" fill="#DCFCE7" opacity="0.85"></polygon>
+            <polyline fill="none" stroke="#0F172A" stroke-width="2.5" points="50,152 110,145 170,138 230,144 290,128 350,120 410,112 460,104 510,92"></polyline>
+            <polyline fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="6 4" points="510,92 565,95 620,91 680,83 740,76"></polyline>
+            <circle cx="510" cy="92" r="4" fill="#15803D"></circle>
+            <text x="50" y="198" fill="#64748B" font-size="11" font-family="Inter">-60 Hari</text>
+            <text x="280" y="198" fill="#64748B" font-size="11" font-family="Inter">-30 Hari</text>
+            <text x="510" y="198" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter">Hari Ini</text>
+            <text x="740" y="198" text-anchor="end" fill="#15803D" font-size="11" font-family="Inter">+30 Hari</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Bottom Half: Risk Intelligence (Fuzzy Logic + Mock API) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gap items-stretch">
+        <!-- Left: Regional Risk Score -->
+        <article class="lg:col-span-5 bg-surface border border-outline rounded p-card flex flex-col gap-gap">
+          <div class="border-b border-outline pb-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Skor Risiko Rantai Pasok Wilayah</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Agregasi Fuzzy Logic + Mock API BMKG &amp; Pasar</p>
+          </div>
+
+          <div class="flex flex-col gap-gap">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Risiko Cuaca (Mock API BMKG)</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-warning tabular-nums">32 / 100</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-subtle rounded-full overflow-hidden">
+                <div class="h-full bg-warning rounded-full" style="width:32%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Volatilitas Harga</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary tabular-nums">28 / 100</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-subtle rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width:28%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Keterlambatan Logistik</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary tabular-nums">15 / 100</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-subtle rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width:15%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Risk Table per Supplier -->
+        <article class="lg:col-span-7 bg-surface border border-outline rounded overflow-hidden flex flex-col">
+          <div class="p-card border-b border-outline">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Peta Tabel Risiko per Pemasok</h2>
+          </div>
+
+          <div class="hidden lg:block w-full">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-surface-subtle border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Pemasok</span></th>
+                  <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Wilayah</span></th>
+                  <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle text-right"><span data-design-text-token="label-md" class="font-body text-label-md">Skor Fuzzy</span></th>
+                  <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Faktor Pemicu Utama</span></th>
+                  <th scope="col" class="px-md py-md whitespace-nowrap text-on-surface-subtle"><span data-design-text-token="label-md" class="font-body text-label-md">Status Mitigasi</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-md py-md font-medium text-on-surface">Koperasi Agribisnis Blitar</td>
+                  <td class="px-md py-md text-on-surface-subtle">Blitar</td>
+                  <td class="px-md py-md text-right tabular-nums text-primary font-semibold">18</td>
+                  <td class="px-md py-md text-on-surface-subtle">Hujan ringan jalur selatan</td>
+                  <td class="px-md py-md"><span class="px-md py-xs bg-primary-container text-on-primary-container rounded-full text-label-md">Terkendali</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-md py-md font-medium text-on-surface">CV Sumber Pangan Kediri</td>
+                  <td class="px-md py-md text-on-surface-subtle">Kediri</td>
+                  <td class="px-md py-md text-right tabular-nums text-warning font-semibold">46</td>
+                  <td class="px-md py-md text-on-surface-subtle">Curah hujan tinggi Malang–Sby</td>
+                  <td class="px-md py-md"><span class="px-md py-xs bg-warning-container text-on-warning-container rounded-full text-label-md">Pantau Ketat</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-md py-md font-medium text-on-surface">Poktan Sejahtera Lamongan</td>
+                  <td class="px-md py-md text-on-surface-subtle">Lamongan</td>
+                  <td class="px-md py-md text-right tabular-nums text-error font-semibold">68</td>
+                  <td class="px-md py-md text-on-surface-subtle">Kapasitas armada terbatas</td>
+                  <td class="px-md py-md"><span class="px-md py-xs bg-error-container text-on-error-container rounded-full text-label-md">Butuh Cadangan</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-col divide-y divide-outline lg:hidden">
+            <div class="p-card flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">Koperasi Agribisnis Blitar</span>
+                <span class="px-md py-xs bg-primary-container text-on-primary-container rounded-full text-label-md tabular-nums">Skor 18</span>
+              </div>
+              <p class="text-body-sm text-on-surface-subtle">Blitar • Hujan ringan jalur selatan • Terkendali</p>
+            </div>
+            <div class="p-card flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">CV Sumber Pangan Kediri</span>
+                <span class="px-md py-xs bg-warning-container text-on-warning-container rounded-full text-label-md tabular-nums">Skor 46</span>
+              </div>
+              <p class="text-body-sm text-on-surface-subtle">Kediri • Curah hujan tinggi Malang–Sby • Pantau Ketat</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-outline flex lg:hidden items-center justify-around z-30" aria-label="Navigasi Bawah">
+      <a href="../1a-ringkasan-mobile/RingkasanPengadaanMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ringkasan</span>
+      </a>
+      <a href="../1b-cari-mitra-mobile/CariMitraMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">handshake</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mitra</span>
+      </a>
+      <a href="../1c-pengadaan-po-mobile/PengadaanPOMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">PO</span>
+      </a>
+      <a href="../1f-digital-twin-mobile/DigitalTwinMobile.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]">model_training</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Twin</span>
+      </a>
+    </nav>
+  </div>
+
+
+
+</body></html>
