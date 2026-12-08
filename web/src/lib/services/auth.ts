@@ -9,6 +9,7 @@ const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getSessionSecret(): string {
   return (
+    process.env.AUTH_SECRET ||
     process.env.AGRONEXUS_SESSION_SECRET ||
     "agronexus-local-first-demo-secret-2026"
   );

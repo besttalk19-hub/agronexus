@@ -14,6 +14,10 @@ import {
   SEED_WEATHER_FEEDS,
 } from "@/data/seed-data";
 import { evaluateInventoryItem } from "@/lib/engines/inventory-engine";
+import {
+  getSupabaseAdminClient,
+  isSupabaseConfigured,
+} from "@/lib/services/supabase";
 import type {
   AuditEntityType,
   AuditLogEntry,
@@ -122,6 +126,366 @@ const DEFAULT_SYSTEM_ACTOR: ActorContext = {
   orgName: "Pengelola AgroNexus",
 };
 
+const PRODUCTION_HUB_REGIONS = new Set([
+  "blitar",
+  "kediri",
+  "lamongan",
+  "malang",
+  "jember",
+]);
+
+/* ============================================================================
+ * PostgreSQL Row Types & Mappers (snake_case <-> camelCase)
+ * ========================================================================== */
+
+interface DbOrganizationRow {
+  id: string;
+  name: string;
+  type: OrganizationType;
+  region: string;
+  verification_status: VerificationStatus;
+  document_summary: string;
+  registered_at: string;
+  contact_email: string | null;
+  nib_number: string | null;
+  verified_at: string | null;
+  rejection_reason: string | null;
+}
+
+interface DbUserAccountRow {
+  id: string;
+  email: string;
+  password: string;
+  full_name: string;
+  role: UserRole;
+  org_id: string;
+  org_name: string;
+  region: string;
+  created_at: string;
+}
+
+interface DbCommodityRow {
+  id: string;
+  code: string;
+  name: string;
+  unit: string;
+  grades: string[];
+  reference_price_per_kg: number;
+  shelf_life_days: number;
+}
+
+interface DbSupplierCatalogRow {
+  id: string;
+  supplier_id: string;
+  supplier_name: string;
+  region: string;
+  distance_km: number;
+  commodity_id: string;
+  commodity_name: string;
+  grade: string;
+  price_per_kg: number;
+  monthly_capacity_ton: number;
+  available_ton: number;
+  on_time_rate: number;
+  quality_score: number;
+  rating: number;
+}
+
+interface DbPurchaseOrderRow {
+  id: string;
+  po_number: string;
+  buyer_org_id: string;
+  buyer_name: string;
+  supplier_org_id: string;
+  supplier_name: string;
+  commodity_id: string;
+  commodity_name: string;
+  grade: string;
+  volume_ton: number;
+  price_per_kg: number;
+  total_value: number | string;
+  status: PurchaseOrderStatus;
+  created_at: string;
+  target_date: string;
+  shipment: PurchaseOrderShipment | null;
+  goods_receipt: PurchaseOrderGoodsReceipt | null;
+}
+
+interface DbInventoryItemRow {
+  id: string;
+  org_id: string;
+  commodity_id: string;
+  commodity_name: string;
+  current_stock_ton: number;
+  daily_usage_ton: number;
+  lead_time_days: number;
+  safety_stock_ton: number;
+  reorder_point_ton: number;
+  days_until_spoilage: number;
+  status: InventoryStatus;
+  days_of_cover: number | null;
+  updated_at: string;
+}
+
+interface DbSurplusListingRow {
+  id: string;
+  seller_org_id: string;
+  seller_name: string;
+  region: string;
+  commodity_id: string;
+  commodity_name: string;
+  grade: string;
+  volume_ton: number;
+  normal_price_per_kg: number;
+  surplus_price_per_kg: number;
+  valid_until: string;
+  status: SurplusStatus;
+  buyer_org_id: string | null;
+  buyer_name: string | null;
+  claimed_at: string | null;
+}
+
+interface DbPriceHistoryRow {
+  date: string;
+  commodity_id: string;
+  actual_price: number;
+  demand_ton: number;
+  supply_ton: number;
+}
+
+interface DbForecastRow {
+  date: string;
+  commodity_id: string;
+  predicted_price: number;
+  lower_bound: number;
+  upper_bound: number;
+  predicted_demand_ton: number;
+}
+
+interface DbForecastMetricRow {
+  commodity_id: string;
+  model_name: string;
+  mae: number;
+  rmse: number;
+  baseline_improvement_pct: number;
+}
+
+interface DbWeatherFeedRow {
+  region: string;
+  rainfall_mm: number;
+  temperature_c: number;
+  condition: string;
+  weather_risk_score: number;
+  alert_message: string;
+}
+
+interface DbMockSimStateRow {
+  id: number;
+  extreme_weather_active: boolean;
+  price_spike_active: boolean;
+  updated_at: string;
+}
+
+interface DbAuditLogRow {
+  id: string;
+  timestamp: string;
+  actor_id: string;
+  actor_name: string;
+  actor_role: UserRole;
+  action: string;
+  entity_type: AuditEntityType;
+  entity_id: string;
+  summary: string;
+  metadata: Record<string, string | number | boolean | null> | null;
+}
+
+function mapOrganization(row: DbOrganizationRow): Organization {
+  return {
+    id: row.id,
+    name: row.name,
+    type: row.type,
+    region: row.region,
+    verificationStatus: row.verification_status,
+    documentSummary: row.document_summary,
+    registeredAt: row.registered_at,
+    contactEmail: row.contact_email ?? undefined,
+    nibNumber: row.nib_number ?? undefined,
+    verifiedAt: row.verified_at ?? undefined,
+    rejectionReason: row.rejection_reason ?? undefined,
+  };
+}
+
+function mapUserAccount(row: DbUserAccountRow): UserAccount {
+  return {
+    id: row.id,
+    email: row.email,
+    password: row.password,
+    fullName: row.full_name,
+    role: row.role,
+    orgId: row.org_id,
+    orgName: row.org_name,
+    region: row.region,
+    createdAt: row.created_at,
+  };
+}
+
+function mapCommodity(row: DbCommodityRow): Commodity {
+  return {
+    id: row.id,
+    code: row.code,
+    name: row.name,
+    unit: row.unit,
+    grades: Array.isArray(row.grades)
+      ? row.grades
+      : ["Grade A", "Grade B", "Grade C"],
+    referencePricePerKg: Number(row.reference_price_per_kg),
+    shelfLifeDays: Number(row.shelf_life_days),
+  };
+}
+
+function mapSupplierCatalog(row: DbSupplierCatalogRow): SupplierCatalog {
+  return {
+    id: row.id,
+    supplierId: row.supplier_id,
+    supplierName: row.supplier_name,
+    region: row.region,
+    distanceKm: Number(row.distance_km),
+    commodityId: row.commodity_id,
+    commodityName: row.commodity_name,
+    grade: row.grade,
+    pricePerKg: Number(row.price_per_kg),
+    monthlyCapacityTon: Number(row.monthly_capacity_ton),
+    availableTon: Number(row.available_ton),
+    onTimeRate: Number(row.on_time_rate),
+    qualityScore: Number(row.quality_score),
+    rating: Number(row.rating),
+  };
+}
+
+function mapPurchaseOrder(row: DbPurchaseOrderRow): PurchaseOrder {
+  return {
+    id: row.id,
+    poNumber: row.po_number,
+    buyerOrgId: row.buyer_org_id,
+    buyerName: row.buyer_name,
+    supplierOrgId: row.supplier_org_id,
+    supplierName: row.supplier_name,
+    commodityId: row.commodity_id,
+    commodityName: row.commodity_name,
+    grade: row.grade,
+    volumeTon: Number(row.volume_ton),
+    pricePerKg: Number(row.price_per_kg),
+    totalValue: Number(row.total_value),
+    status: row.status,
+    createdAt: row.created_at,
+    targetDate: String(row.target_date).slice(0, 10),
+    shipment: row.shipment ?? undefined,
+    goodsReceipt: row.goods_receipt ?? undefined,
+  };
+}
+
+function mapInventoryItem(row: DbInventoryItemRow): InventoryItem {
+  return {
+    id: row.id,
+    orgId: row.org_id,
+    commodityId: row.commodity_id,
+    commodityName: row.commodity_name,
+    currentStockTon: Number(row.current_stock_ton),
+    dailyUsageTon: Number(row.daily_usage_ton),
+    leadTimeDays: Number(row.lead_time_days),
+    safetyStockTon: Number(row.safety_stock_ton),
+    reorderPointTon: Number(row.reorder_point_ton),
+    daysUntilSpoilage: Number(row.days_until_spoilage),
+    status: row.status,
+    daysOfCover:
+      row.days_of_cover !== null ? Number(row.days_of_cover) : undefined,
+    updatedAt: row.updated_at,
+  };
+}
+
+function mapSurplusListing(row: DbSurplusListingRow): SurplusListing {
+  return {
+    id: row.id,
+    sellerOrgId: row.seller_org_id,
+    sellerName: row.seller_name,
+    region: row.region,
+    commodityId: row.commodity_id,
+    commodityName: row.commodity_name,
+    grade: row.grade,
+    volumeTon: Number(row.volume_ton),
+    normalPricePerKg: Number(row.normal_price_per_kg),
+    surplusPricePerKg: Number(row.surplus_price_per_kg),
+    validUntil: row.valid_until,
+    status: row.status,
+    buyerOrgId: row.buyer_org_id ?? undefined,
+    buyerName: row.buyer_name ?? undefined,
+    claimedAt: row.claimed_at ?? undefined,
+  };
+}
+
+function mapPriceHistory(row: DbPriceHistoryRow): PriceHistoryPoint {
+  return {
+    date: String(row.date).slice(0, 10),
+    commodityId: row.commodity_id,
+    actualPrice: Number(row.actual_price),
+    demandTon: Number(row.demand_ton),
+    supplyTon: Number(row.supply_ton),
+  };
+}
+
+function mapForecast(row: DbForecastRow): ForecastPoint {
+  return {
+    date: String(row.date).slice(0, 10),
+    commodityId: row.commodity_id,
+    predictedPrice: Number(row.predicted_price),
+    lowerBound: Number(row.lower_bound),
+    upperBound: Number(row.upper_bound),
+    predictedDemandTon: Number(row.predicted_demand_ton),
+  };
+}
+
+function mapForecastMetric(row: DbForecastMetricRow): ForecastMetrics {
+  return {
+    commodityId: row.commodity_id,
+    modelName: row.model_name,
+    mae: Number(row.mae),
+    rmse: Number(row.rmse),
+    baselineImprovementPct: Number(row.baseline_improvement_pct),
+  };
+}
+
+function mapWeatherFeed(row: DbWeatherFeedRow): WeatherRiskFeed {
+  return {
+    region: row.region,
+    rainfallMm: Number(row.rainfall_mm),
+    temperatureC: Number(row.temperature_c),
+    condition: row.condition,
+    weatherRiskScore: Number(row.weather_risk_score),
+    alertMessage: row.alert_message,
+  };
+}
+
+function mapAuditLog(row: DbAuditLogRow): AuditLogEntry {
+  return {
+    id: row.id,
+    timestamp: row.timestamp,
+    actorId: row.actor_id,
+    actorName: row.actor_name,
+    actorRole: row.actor_role,
+    action: row.action,
+    entityType: row.entity_type,
+    entityId: row.entity_id,
+    summary: row.summary,
+    metadata: row.metadata ?? undefined,
+  };
+}
+
+function throwOnDbError(error: { message: string } | null, context: string) {
+  if (error) {
+    throw new Error(`Supabase error (${context}): ${error.message}`);
+  }
+}
+
 /* ============================================================================
  * Audit Log Service
  * ========================================================================== */
@@ -134,7 +498,6 @@ export async function appendAuditLog(entry: {
   summary: string;
   metadata?: Record<string, string | number | boolean | null>;
 }): Promise<AuditLogEntry> {
-  const store = getStore();
   const actor = entry.actor ?? DEFAULT_SYSTEM_ACTOR;
   const log: AuditLogEntry = {
     id: makeId("aud"),
@@ -148,6 +511,30 @@ export async function appendAuditLog(entry: {
     summary: entry.summary,
     metadata: entry.metadata,
   };
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("audit_logs")
+      .insert({
+        id: log.id,
+        timestamp: log.timestamp,
+        actor_id: log.actorId,
+        actor_name: log.actorName,
+        actor_role: log.actorRole,
+        action: log.action,
+        entity_type: log.entityType,
+        entity_id: log.entityId,
+        summary: log.summary,
+        metadata: log.metadata ?? null,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(error, "appendAuditLog");
+    return mapAuditLog(data as DbAuditLogRow);
+  }
+
+  const store = getStore();
   store.auditLogs.unshift(log);
   return structuredClone(log);
 }
@@ -157,6 +544,28 @@ export async function listAuditLogs(filters?: {
   actorRole?: UserRole;
   limit?: number;
 }): Promise<AuditLogEntry[]> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let query = sb
+      .from("audit_logs")
+      .select("*")
+      .order("timestamp", { ascending: false });
+
+    if (filters?.entityType) {
+      query = query.eq("entity_type", filters.entityType);
+    }
+    if (filters?.actorRole) {
+      query = query.eq("actor_role", filters.actorRole);
+    }
+    if (filters?.limit && filters.limit > 0) {
+      query = query.limit(filters.limit);
+    }
+
+    const { data, error } = await query;
+    throwOnDbError(error, "listAuditLogs");
+    return ((data ?? []) as DbAuditLogRow[]).map(mapAuditLog);
+  }
+
   const store = getStore();
   let rows = [...store.auditLogs];
   if (filters?.entityType) {
@@ -179,8 +588,23 @@ export async function authenticateUser(
   email: string,
   password: string
 ): Promise<PublicUserAccount | null> {
-  const store = getStore();
   const normalized = email.trim().toLowerCase();
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("user_accounts")
+      .select("*")
+      .ilike("email", normalized)
+      .maybeSingle();
+    throwOnDbError(error, "authenticateUser");
+    if (!data) return null;
+    const account = mapUserAccount(data as DbUserAccountRow);
+    if (account.password !== password) return null;
+    return toPublicUser(account);
+  }
+
+  const store = getStore();
   const matched = store.users.find(
     (u) => u.email.toLowerCase() === normalized && u.password === password
   );
@@ -191,6 +615,18 @@ export async function authenticateUser(
 export async function getUserById(
   userId: string
 ): Promise<PublicUserAccount | null> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("user_accounts")
+      .select("*")
+      .eq("id", userId)
+      .maybeSingle();
+    throwOnDbError(error, "getUserById");
+    if (!data) return null;
+    return toPublicUser(mapUserAccount(data as DbUserAccountRow));
+  }
+
   const store = getStore();
   const matched = store.users.find((u) => u.id === userId);
   return matched ? toPublicUser(matched) : null;
@@ -214,16 +650,7 @@ export async function registerOrganizationAccount(
   user: PublicUserAccount;
   organization: Organization;
 }> {
-  const store = getStore();
   const normalizedEmail = payload.email.trim().toLowerCase();
-
-  const existing = store.users.find(
-    (u) => u.email.toLowerCase() === normalizedEmail
-  );
-  if (existing) {
-    throw new Error("Email sudah terdaftar di ekosistem AgroNexus.");
-  }
-
   const timestamp = nowIso();
   const orgId = makeId("org");
   const userId = makeId("usr");
@@ -251,6 +678,85 @@ export async function registerOrganizationAccount(
     region: organization.region,
     createdAt: timestamp,
   };
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+
+    const { data: existing, error: existingErr } = await sb
+      .from("user_accounts")
+      .select("id")
+      .ilike("email", normalizedEmail)
+      .maybeSingle();
+    throwOnDbError(existingErr, "registerOrganizationAccount.checkEmail");
+    if (existing) {
+      throw new Error("Email sudah terdaftar di ekosistem AgroNexus.");
+    }
+
+    const { data: orgRow, error: orgErr } = await sb
+      .from("organizations")
+      .insert({
+        id: organization.id,
+        name: organization.name,
+        type: organization.type,
+        region: organization.region,
+        verification_status: organization.verificationStatus,
+        document_summary: organization.documentSummary,
+        registered_at: organization.registeredAt,
+        contact_email: organization.contactEmail ?? null,
+        nib_number: organization.nibNumber ?? null,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(orgErr, "registerOrganizationAccount.insertOrg");
+
+    const { data: userRow, error: userErr } = await sb
+      .from("user_accounts")
+      .insert({
+        id: user.id,
+        email: user.email,
+        password: user.password,
+        full_name: user.fullName,
+        role: user.role,
+        org_id: user.orgId,
+        org_name: user.orgName,
+        region: user.region,
+        created_at: user.createdAt,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(userErr, "registerOrganizationAccount.insertUser");
+
+    await appendAuditLog({
+      actor: {
+        id: user.id,
+        name: user.fullName,
+        role: user.role,
+        orgId: organization.id,
+        orgName: organization.name,
+      },
+      action: "REGISTER_ORGANIZATION",
+      entityType: "organization",
+      entityId: organization.id,
+      summary: `Pendaftaran organisasi baru "${organization.name}" (${organization.type}, ${organization.region}) masuk antrean verifikasi Admin.`,
+      metadata: {
+        verificationStatus: "pending",
+        role: user.role,
+      },
+    });
+
+    return {
+      user: toPublicUser(mapUserAccount(userRow as DbUserAccountRow)),
+      organization: mapOrganization(orgRow as DbOrganizationRow),
+    };
+  }
+
+  const store = getStore();
+  const existing = store.users.find(
+    (u) => u.email.toLowerCase() === normalizedEmail
+  );
+  if (existing) {
+    throw new Error("Email sudah terdaftar di ekosistem AgroNexus.");
+  }
 
   store.organizations.unshift(organization);
   store.users.push(user);
@@ -283,6 +789,25 @@ export async function listOrganizations(filters?: {
   verificationStatus?: VerificationStatus;
   type?: OrganizationType;
 }): Promise<Organization[]> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let query = sb
+      .from("organizations")
+      .select("*")
+      .order("registered_at", { ascending: false });
+
+    if (filters?.verificationStatus) {
+      query = query.eq("verification_status", filters.verificationStatus);
+    }
+    if (filters?.type) {
+      query = query.eq("type", filters.type);
+    }
+
+    const { data, error } = await query;
+    throwOnDbError(error, "listOrganizations");
+    return ((data ?? []) as DbOrganizationRow[]).map(mapOrganization);
+  }
+
   const store = getStore();
   let rows = [...store.organizations];
   if (filters?.verificationStatus) {
@@ -302,6 +827,54 @@ export async function reviewOrganizationVerification(
   actor?: ActorContext | null,
   rejectionReason?: string
 ): Promise<Organization> {
+  const verifiedAt = decision === "verified" ? nowIso() : null;
+  const resolvedReason =
+    decision === "rejected"
+      ? rejectionReason?.trim() || "Dokumen legalitas belum memenuhi persyaratan."
+      : null;
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data: existing, error: findErr } = await sb
+      .from("organizations")
+      .select("id")
+      .eq("id", orgId)
+      .maybeSingle();
+    throwOnDbError(findErr, "reviewOrganizationVerification.find");
+    if (!existing) {
+      throw new Error(`Organisasi dengan id "${orgId}" tidak ditemukan.`);
+    }
+
+    const { data, error } = await sb
+      .from("organizations")
+      .update({
+        verification_status: decision,
+        verified_at: verifiedAt,
+        rejection_reason: resolvedReason,
+      })
+      .eq("id", orgId)
+      .select("*")
+      .single();
+    throwOnDbError(error, "reviewOrganizationVerification.update");
+
+    const updated = mapOrganization(data as DbOrganizationRow);
+
+    await appendAuditLog({
+      actor,
+      action:
+        decision === "verified" ? "APPROVE_ORGANIZATION" : "REJECT_ORGANIZATION",
+      entityType: "organization",
+      entityId: updated.id,
+      summary:
+        decision === "verified"
+          ? `Menyetujui verifikasi organisasi "${updated.name}" (${updated.region}).`
+          : `Menolak verifikasi organisasi "${updated.name}": ${updated.rejectionReason}`,
+      metadata: { decision },
+    });
+
+    return updated;
+  }
+
   const store = getStore();
   const org = store.organizations.find((o) => o.id === orgId);
   if (!org) {
@@ -310,11 +883,10 @@ export async function reviewOrganizationVerification(
 
   org.verificationStatus = decision;
   if (decision === "verified") {
-    org.verifiedAt = nowIso();
+    org.verifiedAt = verifiedAt ?? nowIso();
     org.rejectionReason = undefined;
   } else {
-    org.rejectionReason =
-      rejectionReason?.trim() || "Dokumen legalitas belum memenuhi persyaratan.";
+    org.rejectionReason = resolvedReason ?? undefined;
   }
 
   await appendAuditLog({
@@ -338,6 +910,25 @@ export async function reviewOrganizationVerification(
  * ========================================================================== */
 
 export async function getMockSimulationState(): Promise<MockSimulationState> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("mock_simulation_state")
+      .select("*")
+      .eq("id", 1)
+      .maybeSingle();
+    throwOnDbError(error, "getMockSimulationState");
+    if (!data) {
+      return structuredClone(SEED_MOCK_SIMULATION_STATE);
+    }
+    const row = data as DbMockSimStateRow;
+    return {
+      extremeWeatherActive: Boolean(row.extreme_weather_active),
+      priceSpikeActive: Boolean(row.price_spike_active),
+      updatedAt: row.updated_at,
+    };
+  }
+
   return structuredClone(getStore().mockSimulationState);
 }
 
@@ -349,8 +940,51 @@ export async function updateMockSimulationState(
   },
   actor?: ActorContext | null
 ): Promise<MockSimulationState> {
-  const store = getStore();
+  if (isSupabaseConfigured()) {
+    const current = await getMockSimulationState();
+    const nextState: MockSimulationState = patch.reset
+      ? {
+          extremeWeatherActive: false,
+          priceSpikeActive: false,
+          updatedAt: nowIso(),
+        }
+      : {
+          extremeWeatherActive:
+            patch.extremeWeatherActive ?? current.extremeWeatherActive,
+          priceSpikeActive: patch.priceSpikeActive ?? current.priceSpikeActive,
+          updatedAt: nowIso(),
+        };
 
+    const sb = getSupabaseAdminClient();
+    const { error } = await sb.from("mock_simulation_state").upsert(
+      {
+        id: 1,
+        extreme_weather_active: nextState.extremeWeatherActive,
+        price_spike_active: nextState.priceSpikeActive,
+        updated_at: nextState.updatedAt,
+      },
+      { onConflict: "id" }
+    );
+    throwOnDbError(error, "updateMockSimulationState");
+
+    await appendAuditLog({
+      actor,
+      action: patch.reset ? "RESET_MOCK_SIMULATION" : "UPDATE_MOCK_SIMULATION",
+      entityType: "mock_control",
+      entityId: "mock-simulation-state",
+      summary: patch.reset
+        ? "Mereset seluruh simulasi Mock API eksternal ke kondisi normal."
+        : `Memperbarui simulasi Mock API: Cuaca Ekstrem=${nextState.extremeWeatherActive ? "AKTIF" : "Normal"}, Lonjakan Harga +20%=${nextState.priceSpikeActive ? "AKTIF" : "Normal"}.`,
+      metadata: {
+        extremeWeatherActive: nextState.extremeWeatherActive,
+        priceSpikeActive: nextState.priceSpikeActive,
+      },
+    });
+
+    return nextState;
+  }
+
+  const store = getStore();
   if (patch.reset) {
     store.mockSimulationState = {
       extremeWeatherActive: false,
@@ -386,24 +1020,12 @@ export async function updateMockSimulationState(
   return structuredClone(state);
 }
 
-const PRODUCTION_HUB_REGIONS = new Set([
-  "blitar",
-  "kediri",
-  "lamongan",
-  "malang",
-  "jember",
-]);
-
-export async function getWeatherFeeds(
+function applyWeatherSimulation(
+  baseFeeds: WeatherRiskFeed[],
+  sim: MockSimulationState,
   region?: string
-): Promise<{
-  simulation: MockSimulationState;
-  feeds: WeatherRiskFeed[];
-}> {
-  const store = getStore();
-  const sim = store.mockSimulationState;
-
-  const feeds = store.weatherFeeds
+): WeatherRiskFeed[] {
+  return baseFeeds
     .filter((f) =>
       region && region !== "all"
         ? f.region.toLowerCase() === region.toLowerCase()
@@ -433,10 +1055,32 @@ export async function getWeatherFeeds(
           : `SIAGA LOGISTIK: Hujan lebat (${nextRainfall} mm) di ${feed.region} memperlambat proses bongkar muat gudang.`,
       };
     });
+}
 
+export async function getWeatherFeeds(region?: string): Promise<{
+  simulation: MockSimulationState;
+  feeds: WeatherRiskFeed[];
+}> {
+  const sim = await getMockSimulationState();
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("weather_feeds")
+      .select("*")
+      .order("region", { ascending: true });
+    throwOnDbError(error, "getWeatherFeeds");
+    const baseFeeds = ((data ?? []) as DbWeatherFeedRow[]).map(mapWeatherFeed);
+    return {
+      simulation: sim,
+      feeds: applyWeatherSimulation(baseFeeds, sim, region),
+    };
+  }
+
+  const store = getStore();
   return {
-    simulation: structuredClone(sim),
-    feeds,
+    simulation: sim,
+    feeds: applyWeatherSimulation(store.weatherFeeds, sim, region),
   };
 }
 
@@ -446,10 +1090,12 @@ export async function getExternalCommodityPrices(
   simulation: MockSimulationState;
   prices: ExternalCommodityPriceFeed[];
 }> {
-  const store = getStore();
-  const sim = store.mockSimulationState;
+  const [sim, commodities] = await Promise.all([
+    getMockSimulationState(),
+    listCommodities(),
+  ]);
 
-  const prices: ExternalCommodityPriceFeed[] = store.commodities
+  const prices: ExternalCommodityPriceFeed[] = commodities
     .filter((c) => (commodityId ? c.id === commodityId : true))
     .map((commodity) => {
       const multiplier = sim.priceSpikeActive ? 1.2 : 1;
@@ -468,7 +1114,7 @@ export async function getExternalCommodityPrices(
     });
 
   return {
-    simulation: structuredClone(sim),
+    simulation: sim,
     prices,
   };
 }
@@ -478,6 +1124,16 @@ export async function getExternalCommodityPrices(
  * ========================================================================== */
 
 export async function listCommodities(): Promise<Commodity[]> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("commodities")
+      .select("*")
+      .order("code", { ascending: true });
+    throwOnDbError(error, "listCommodities");
+    return ((data ?? []) as DbCommodityRow[]).map(mapCommodity);
+  }
+
   return structuredClone(getStore().commodities);
 }
 
@@ -494,13 +1150,7 @@ export async function createCommodity(
   payload: CreateCommodityPayload,
   actor?: ActorContext | null
 ): Promise<Commodity> {
-  const store = getStore();
   const code = payload.code.trim().toUpperCase();
-
-  if (store.commodities.some((c) => c.code.toUpperCase() === code)) {
-    throw new Error(`Kode komoditas "${code}" sudah digunakan.`);
-  }
-
   const commodity: Commodity = {
     id: makeId("cmd"),
     code,
@@ -513,6 +1163,50 @@ export async function createCommodity(
     referencePricePerKg: Math.round(payload.referencePricePerKg),
     shelfLifeDays: Math.max(1, Math.round(payload.shelfLifeDays)),
   };
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data: dup, error: dupErr } = await sb
+      .from("commodities")
+      .select("id")
+      .ilike("code", code)
+      .maybeSingle();
+    throwOnDbError(dupErr, "createCommodity.checkCode");
+    if (dup) {
+      throw new Error(`Kode komoditas "${code}" sudah digunakan.`);
+    }
+
+    const { data, error } = await sb
+      .from("commodities")
+      .insert({
+        id: commodity.id,
+        code: commodity.code,
+        name: commodity.name,
+        unit: commodity.unit,
+        grades: commodity.grades,
+        reference_price_per_kg: commodity.referencePricePerKg,
+        shelf_life_days: commodity.shelfLifeDays,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(error, "createCommodity.insert");
+
+    const inserted = mapCommodity(data as DbCommodityRow);
+    await appendAuditLog({
+      actor,
+      action: "CREATE_COMMODITY",
+      entityType: "commodity",
+      entityId: inserted.id,
+      summary: `Menambahkan komoditas master baru "${inserted.name}" (${inserted.code}) dengan harga referensi Rp ${inserted.referencePricePerKg.toLocaleString("id-ID")}/${inserted.unit}.`,
+    });
+
+    return inserted;
+  }
+
+  const store = getStore();
+  if (store.commodities.some((c) => c.code.toUpperCase() === code)) {
+    throw new Error(`Kode komoditas "${code}" sudah digunakan.`);
+  }
 
   store.commodities.push(commodity);
 
@@ -537,6 +1231,27 @@ export async function listPurchaseOrders(filters?: {
   supplierOrgId?: string;
   commodityId?: string;
 }): Promise<PurchaseOrder[]> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let query = sb
+      .from("purchase_orders")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (filters?.status) query = query.eq("status", filters.status);
+    if (filters?.buyerOrgId) query = query.eq("buyer_org_id", filters.buyerOrgId);
+    if (filters?.supplierOrgId) {
+      query = query.eq("supplier_org_id", filters.supplierOrgId);
+    }
+    if (filters?.commodityId) {
+      query = query.eq("commodity_id", filters.commodityId);
+    }
+
+    const { data, error } = await query;
+    throwOnDbError(error, "listPurchaseOrders");
+    return ((data ?? []) as DbPurchaseOrderRow[]).map(mapPurchaseOrder);
+  }
+
   const store = getStore();
   let rows = [...store.purchaseOrders];
   if (filters?.status) {
@@ -571,16 +1286,101 @@ export async function createPurchaseOrder(
   payload: CreatePurchaseOrderPayload,
   actor?: ActorContext | null
 ): Promise<PurchaseOrder> {
+  const volumeTon = Math.max(0.1, Number(payload.volumeTon));
+  const pricePerKg = Math.max(100, Math.round(Number(payload.pricePerKg)));
+  const totalValue = Math.round(volumeTon * 1000 * pricePerKg);
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const [orgsRes, cmdRes, countRes] = await Promise.all([
+      sb
+        .from("organizations")
+        .select("id, name")
+        .in("id", [payload.buyerOrgId, payload.supplierOrgId]),
+      sb
+        .from("commodities")
+        .select("id, name")
+        .eq("id", payload.commodityId)
+        .maybeSingle(),
+      sb
+        .from("purchase_orders")
+        .select("id", { count: "exact", head: true }),
+    ]);
+
+    const orgList = (orgsRes.data ?? []) as { id: string; name: string }[];
+    const buyerOrg = orgList.find((o) => o.id === payload.buyerOrgId);
+    const supplierOrg = orgList.find((o) => o.id === payload.supplierOrgId);
+    const commodity = cmdRes.data as { id: string; name: string } | null;
+
+    const baseSeq = 1203 + (countRes.count ?? 0);
+    const suffix = String(Date.now()).slice(-3);
+    const poNumber = `PO-2026-${baseSeq}${suffix.slice(-1)}`;
+
+    const order: PurchaseOrder = {
+      id: makeId("po"),
+      poNumber,
+      buyerOrgId: payload.buyerOrgId,
+      buyerName: payload.buyerName || buyerOrg?.name || "Pembeli AgroNexus",
+      supplierOrgId: payload.supplierOrgId,
+      supplierName: payload.supplierName || supplierOrg?.name || "Pemasok Mitra",
+      commodityId: payload.commodityId,
+      commodityName: payload.commodityName || commodity?.name || payload.commodityId,
+      grade: payload.grade || "Grade A",
+      volumeTon,
+      pricePerKg,
+      totalValue,
+      status: "diajukan",
+      createdAt: nowIso(),
+      targetDate: payload.targetDate,
+    };
+
+    const { data, error } = await sb
+      .from("purchase_orders")
+      .insert({
+        id: order.id,
+        po_number: order.poNumber,
+        buyer_org_id: order.buyerOrgId,
+        buyer_name: order.buyerName,
+        supplier_org_id: order.supplierOrgId,
+        supplier_name: order.supplierName,
+        commodity_id: order.commodityId,
+        commodity_name: order.commodityName,
+        grade: order.grade,
+        volume_ton: order.volumeTon,
+        price_per_kg: order.pricePerKg,
+        total_value: order.totalValue,
+        status: order.status,
+        created_at: order.createdAt,
+        target_date: order.targetDate,
+        shipment: null,
+        goods_receipt: null,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(error, "createPurchaseOrder.insert");
+
+    const inserted = mapPurchaseOrder(data as DbPurchaseOrderRow);
+    await appendAuditLog({
+      actor,
+      action: "CREATE_PURCHASE_ORDER",
+      entityType: "order",
+      entityId: inserted.id,
+      summary: `Mengajukan ${inserted.poNumber} (${inserted.volumeTon} ton ${inserted.commodityName} ${inserted.grade}) ke ${inserted.supplierName}.`,
+      metadata: {
+        poNumber: inserted.poNumber,
+        totalValue: inserted.totalValue,
+      },
+    });
+
+    return inserted;
+  }
+
   const store = getStore();
   const buyerOrg = store.organizations.find((o) => o.id === payload.buyerOrgId);
   const supplierOrg = store.organizations.find(
     (o) => o.id === payload.supplierOrgId
   );
   const commodity = store.commodities.find((c) => c.id === payload.commodityId);
-
-  const volumeTon = Math.max(0.1, Number(payload.volumeTon));
-  const pricePerKg = Math.max(100, Math.round(Number(payload.pricePerKg)));
-  const totalValue = Math.round(volumeTon * 1000 * pricePerKg);
 
   const seq = 1203 + store.purchaseOrders.length;
   const order: PurchaseOrder = {
@@ -632,6 +1432,164 @@ export async function updatePurchaseOrder(
   payload: UpdatePurchaseOrderPayload,
   actor?: ActorContext | null
 ): Promise<PurchaseOrder> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data: existingRow, error: findErr } = await sb
+      .from("purchase_orders")
+      .select("*")
+      .eq("id", payload.id)
+      .maybeSingle();
+    throwOnDbError(findErr, "updatePurchaseOrder.find");
+    if (!existingRow) {
+      throw new Error(
+        `Purchase Order dengan id "${payload.id}" tidak ditemukan.`
+      );
+    }
+
+    const order = mapPurchaseOrder(existingRow as DbPurchaseOrderRow);
+    let logAction = "UPDATE_PURCHASE_ORDER";
+    let logSummary = `Memperbarui ${order.poNumber}.`;
+
+    if (payload.action === "confirm" || payload.status === "dikonfirmasi") {
+      order.status = "dikonfirmasi";
+      logAction = "CONFIRM_PURCHASE_ORDER";
+      logSummary = `${order.supplierName} mengonfirmasi pesanan ${order.poNumber} (${order.volumeTon} ton ${order.commodityName}).`;
+    } else if (
+      payload.action === "update_shipment" ||
+      payload.status === "dikirim"
+    ) {
+      const incoming = payload.shipment;
+      order.shipment = {
+        method: incoming?.method ?? order.shipment?.method ?? "Armada Sendiri",
+        carrierNote:
+          incoming?.carrierNote ??
+          order.shipment?.carrierNote ??
+          "Armada mitra siap berangkat",
+        estimatedArrival:
+          incoming?.estimatedArrival ??
+          order.shipment?.estimatedArrival ??
+          order.targetDate,
+        dispatchedAt:
+          incoming?.dispatchedAt ?? order.shipment?.dispatchedAt ?? nowIso(),
+        actualArrival: incoming?.actualArrival ?? order.shipment?.actualArrival,
+      };
+      order.status = "dikirim";
+      logAction = "UPDATE_SHIPMENT";
+      logSummary = `Pembaruan pengiriman ${order.poNumber} via ${order.shipment.method} (${order.shipment.carrierNote}).`;
+    } else if (
+      payload.action === "confirm_receipt" ||
+      payload.status === "diterima" ||
+      payload.status === "dievaluasi"
+    ) {
+      const receipt = payload.goodsReceipt;
+      const receivedAt = receipt?.receivedAt ?? nowIso();
+
+      if (order.shipment) {
+        order.shipment.actualArrival = order.shipment.actualArrival ?? receivedAt;
+      }
+
+      if (receipt) {
+        order.goodsReceipt = {
+          actualVolumeTon: Number(receipt.actualVolumeTon),
+          actualGrade: receipt.actualGrade || order.grade,
+          rating: Math.min(5, Math.max(1, Number(receipt.rating))),
+          notes: receipt.notes || "Barang diterima sesuai spesifikasi.",
+          receivedAt,
+        };
+      }
+
+      order.status =
+        payload.status === "diterima"
+          ? "diterima"
+          : order.goodsReceipt?.rating
+            ? "dievaluasi"
+            : "diterima";
+
+      // Update buyer inventory & supplier rating in Supabase
+      if (order.goodsReceipt) {
+        const { data: invRow } = await sb
+          .from("inventory_items")
+          .select("*")
+          .eq("org_id", order.buyerOrgId)
+          .eq("commodity_id", order.commodityId)
+          .maybeSingle();
+
+        if (invRow) {
+          const inv = mapInventoryItem(invRow as DbInventoryItemRow);
+          inv.currentStockTon = Number(
+            (inv.currentStockTon + order.goodsReceipt.actualVolumeTon).toFixed(1)
+          );
+          const evaluated = evaluateInventoryItem(inv);
+          await sb
+            .from("inventory_items")
+            .update({
+              current_stock_ton: evaluated.item.currentStockTon,
+              safety_stock_ton: evaluated.safetyStockTon,
+              reorder_point_ton: evaluated.reorderPointTon,
+              days_of_cover: evaluated.daysOfCover,
+              status: evaluated.status,
+              updated_at: receivedAt,
+            })
+            .eq("id", inv.id);
+        }
+
+        const { data: catRow } = await sb
+          .from("supplier_catalogs")
+          .select("id, rating")
+          .eq("supplier_id", order.supplierOrgId)
+          .eq("commodity_id", order.commodityId)
+          .limit(1)
+          .maybeSingle();
+
+        if (catRow) {
+          const nextRating = Number(
+            (
+              (Number(catRow.rating) * 4 + order.goodsReceipt.rating) /
+              5
+            ).toFixed(1)
+          );
+          await sb
+            .from("supplier_catalogs")
+            .update({ rating: nextRating })
+            .eq("id", catRow.id);
+        }
+      }
+
+      logAction = "CONFIRM_GOODS_RECEIPT";
+      logSummary = `Konfirmasi Goods Receipt ${order.poNumber} (${order.goodsReceipt?.actualVolumeTon ?? order.volumeTon} ton, status: ${order.status}${order.goodsReceipt ? `, rating ${order.goodsReceipt.rating}/5` : ""}).`;
+    } else if (payload.status) {
+      order.status = payload.status;
+      logSummary = `Mengubah status ${order.poNumber} menjadi "${payload.status}".`;
+    }
+
+    const { data: updatedRow, error: updErr } = await sb
+      .from("purchase_orders")
+      .update({
+        status: order.status,
+        shipment: order.shipment ?? null,
+        goods_receipt: order.goodsReceipt ?? null,
+      })
+      .eq("id", order.id)
+      .select("*")
+      .single();
+    throwOnDbError(updErr, "updatePurchaseOrder.update");
+
+    const updatedOrder = mapPurchaseOrder(updatedRow as DbPurchaseOrderRow);
+    await appendAuditLog({
+      actor,
+      action: logAction,
+      entityType: "order",
+      entityId: updatedOrder.id,
+      summary: logSummary,
+      metadata: {
+        poNumber: updatedOrder.poNumber,
+        status: updatedOrder.status,
+      },
+    });
+
+    return updatedOrder;
+  }
+
   const store = getStore();
   const order = store.purchaseOrders.find((o) => o.id === payload.id);
   if (!order) {
@@ -660,7 +1618,8 @@ export async function updatePurchaseOrder(
         incoming?.estimatedArrival ??
         order.shipment?.estimatedArrival ??
         order.targetDate,
-      dispatchedAt: incoming?.dispatchedAt ?? order.shipment?.dispatchedAt ?? nowIso(),
+      dispatchedAt:
+        incoming?.dispatchedAt ?? order.shipment?.dispatchedAt ?? nowIso(),
       actualArrival: incoming?.actualArrival ?? order.shipment?.actualArrival,
     };
     order.status = "dikirim";
@@ -696,7 +1655,6 @@ export async function updatePurchaseOrder(
           : "diterima";
     order.status = nextStatus;
 
-    // Reflect received stock in buyer inventory if tracked
     if (order.goodsReceipt) {
       const inv = store.inventoryItems.find(
         (i) =>
@@ -710,7 +1668,6 @@ export async function updatePurchaseOrder(
         Object.assign(inv, evaluated.item, { updatedAt: receivedAt });
       }
 
-      // Gently update supplier catalog rating average
       const matchingCatalog = store.supplierCatalogs.find(
         (c) =>
           c.supplierId === order.supplierOrgId &&
@@ -718,7 +1675,10 @@ export async function updatePurchaseOrder(
       );
       if (matchingCatalog) {
         matchingCatalog.rating = Number(
-          ((matchingCatalog.rating * 4 + order.goodsReceipt.rating) / 5).toFixed(1)
+          (
+            (matchingCatalog.rating * 4 + order.goodsReceipt.rating) /
+            5
+          ).toFixed(1)
         );
       }
     }
@@ -754,6 +1714,26 @@ export async function listSurplusListings(filters?: {
   commodityId?: string;
   region?: string;
 }): Promise<SurplusListing[]> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let query = sb
+      .from("surplus_listings")
+      .select("*")
+      .order("valid_until", { ascending: true });
+
+    if (filters?.status) query = query.eq("status", filters.status);
+    if (filters?.commodityId) {
+      query = query.eq("commodity_id", filters.commodityId);
+    }
+    if (filters?.region && filters.region !== "all") {
+      query = query.ilike("region", filters.region);
+    }
+
+    const { data, error } = await query;
+    throwOnDbError(error, "listSurplusListings");
+    return ((data ?? []) as DbSurplusListingRow[]).map(mapSurplusListing);
+  }
+
   const store = getStore();
   let rows = [...store.surplusListings];
   if (filters?.status) {
@@ -787,6 +1767,75 @@ export async function createSurplusListing(
   payload: CreateSurplusPayload,
   actor?: ActorContext | null
 ): Promise<SurplusListing> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const [sellerRes, cmdRes] = await Promise.all([
+      sb
+        .from("organizations")
+        .select("id, name, region")
+        .eq("id", payload.sellerOrgId)
+        .maybeSingle(),
+      sb
+        .from("commodities")
+        .select("id, name")
+        .eq("id", payload.commodityId)
+        .maybeSingle(),
+    ]);
+
+    const seller = sellerRes.data as {
+      id: string;
+      name: string;
+      region: string;
+    } | null;
+    const commodity = cmdRes.data as { id: string; name: string } | null;
+
+    const listing: SurplusListing = {
+      id: makeId("srp"),
+      sellerOrgId: payload.sellerOrgId,
+      sellerName: payload.sellerName || seller?.name || "Pemasok AgroNexus",
+      region: payload.region || seller?.region || "Jawa Timur",
+      commodityId: payload.commodityId,
+      commodityName: payload.commodityName || commodity?.name || payload.commodityId,
+      grade: payload.grade || "Grade A",
+      volumeTon: Math.max(0.1, Number(payload.volumeTon)),
+      normalPricePerKg: Math.round(Number(payload.normalPricePerKg)),
+      surplusPricePerKg: Math.round(Number(payload.surplusPricePerKg)),
+      validUntil: payload.validUntil,
+      status: "tersedia",
+    };
+
+    const { data, error } = await sb
+      .from("surplus_listings")
+      .insert({
+        id: listing.id,
+        seller_org_id: listing.sellerOrgId,
+        seller_name: listing.sellerName,
+        region: listing.region,
+        commodity_id: listing.commodityId,
+        commodity_name: listing.commodityName,
+        grade: listing.grade,
+        volume_ton: listing.volumeTon,
+        normal_price_per_kg: listing.normalPricePerKg,
+        surplus_price_per_kg: listing.surplusPricePerKg,
+        valid_until: listing.validUntil,
+        status: listing.status,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(error, "createSurplusListing.insert");
+
+    const inserted = mapSurplusListing(data as DbSurplusListingRow);
+    await appendAuditLog({
+      actor,
+      action: "CREATE_SURPLUS_LISTING",
+      entityType: "surplus",
+      entityId: inserted.id,
+      summary: `Mempublikasikan penawaran Bursa Surplus ${inserted.volumeTon} ton ${inserted.commodityName} (${inserted.grade}) pada Rp ${inserted.surplusPricePerKg.toLocaleString("id-ID")}/kg.`,
+    });
+
+    return inserted;
+  }
+
   const store = getStore();
   const seller = store.organizations.find((o) => o.id === payload.sellerOrgId);
   const commodity = store.commodities.find((c) => c.id === payload.commodityId);
@@ -824,6 +1873,82 @@ export async function claimSurplusListing(
   buyer: { buyerOrgId: string; buyerName?: string },
   actor?: ActorContext | null
 ): Promise<{ listing: SurplusListing; purchaseOrder: PurchaseOrder }> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data: row, error: findErr } = await sb
+      .from("surplus_listings")
+      .select("*")
+      .eq("id", listingId)
+      .maybeSingle();
+    throwOnDbError(findErr, "claimSurplusListing.find");
+    if (!row) {
+      throw new Error(`Listing surplus "${listingId}" tidak ditemukan.`);
+    }
+
+    const existing = mapSurplusListing(row as DbSurplusListingRow);
+    if (existing.status !== "tersedia") {
+      throw new Error("Listing surplus ini sudah terjual.");
+    }
+
+    const { data: buyerOrg } = await sb
+      .from("organizations")
+      .select("id, name")
+      .eq("id", buyer.buyerOrgId)
+      .maybeSingle();
+    const buyerName =
+      buyer.buyerName ||
+      (buyerOrg as { name?: string } | null)?.name ||
+      "Pembeli AgroNexus";
+    const claimedAt = nowIso();
+
+    const { data: updatedRow, error: updErr } = await sb
+      .from("surplus_listings")
+      .update({
+        status: "terjual",
+        buyer_org_id: buyer.buyerOrgId,
+        buyer_name: buyerName,
+        claimed_at: claimedAt,
+      })
+      .eq("id", listingId)
+      .select("*")
+      .single();
+    throwOnDbError(updErr, "claimSurplusListing.update");
+
+    const updatedListing = mapSurplusListing(updatedRow as DbSurplusListingRow);
+    const purchaseOrder = await createPurchaseOrder(
+      {
+        buyerOrgId: buyer.buyerOrgId,
+        buyerName,
+        supplierOrgId: updatedListing.sellerOrgId,
+        supplierName: updatedListing.sellerName,
+        commodityId: updatedListing.commodityId,
+        commodityName: updatedListing.commodityName,
+        grade: updatedListing.grade,
+        volumeTon: updatedListing.volumeTon,
+        pricePerKg: updatedListing.surplusPricePerKg,
+        targetDate: updatedListing.validUntil.slice(0, 10),
+      },
+      actor
+    );
+
+    await appendAuditLog({
+      actor,
+      action: "CLAIM_SURPLUS",
+      entityType: "surplus",
+      entityId: updatedListing.id,
+      summary: `${buyerName} mengajukan pembelian Bursa Surplus ${updatedListing.volumeTon} ton ${updatedListing.commodityName} dari ${updatedListing.sellerName} (otomatis dibuat ${purchaseOrder.poNumber}).`,
+      metadata: {
+        poNumber: purchaseOrder.poNumber,
+        surplusPricePerKg: updatedListing.surplusPricePerKg,
+      },
+    });
+
+    return {
+      listing: updatedListing,
+      purchaseOrder,
+    };
+  }
+
   const store = getStore();
   const listing = store.surplusListings.find((s) => s.id === listingId);
   if (!listing) {
@@ -885,11 +2010,28 @@ export async function listInventoryItems(filters?: {
   commodityId?: string;
   status?: InventoryStatus;
 }): Promise<InventoryEvaluationResult[]> {
-  const store = getStore();
-  let evaluations = store.inventoryItems.map((item) =>
-    evaluateInventoryItem(item)
-  );
+  let rawItems: InventoryItem[];
 
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let query = sb
+      .from("inventory_items")
+      .select("*")
+      .order("commodity_name", { ascending: true });
+
+    if (filters?.orgId) query = query.eq("org_id", filters.orgId);
+    if (filters?.commodityId) {
+      query = query.eq("commodity_id", filters.commodityId);
+    }
+
+    const { data, error } = await query;
+    throwOnDbError(error, "listInventoryItems");
+    rawItems = ((data ?? []) as DbInventoryItemRow[]).map(mapInventoryItem);
+  } else {
+    rawItems = getStore().inventoryItems;
+  }
+
+  let evaluations = rawItems.map((item) => evaluateInventoryItem(item));
   if (filters?.orgId) {
     evaluations = evaluations.filter((e) => e.item.orgId === filters.orgId);
   }
@@ -915,6 +2057,75 @@ export async function updateInventoryItem(
   >,
   actor?: ActorContext | null
 ): Promise<InventoryEvaluationResult> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data: existingRow, error: findErr } = await sb
+      .from("inventory_items")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle();
+    throwOnDbError(findErr, "updateInventoryItem.find");
+    if (!existingRow) {
+      throw new Error(`Item inventori "${id}" tidak ditemukan.`);
+    }
+
+    const item = mapInventoryItem(existingRow as DbInventoryItemRow);
+    if (patch.currentStockTon !== undefined) {
+      item.currentStockTon = Math.max(0, Number(patch.currentStockTon));
+    }
+    if (patch.dailyUsageTon !== undefined) {
+      item.dailyUsageTon = Math.max(0.1, Number(patch.dailyUsageTon));
+    }
+    if (patch.leadTimeDays !== undefined) {
+      item.leadTimeDays = Math.max(1, Math.round(Number(patch.leadTimeDays)));
+    }
+    if (patch.daysUntilSpoilage !== undefined) {
+      item.daysUntilSpoilage = Math.max(
+        0,
+        Math.round(Number(patch.daysUntilSpoilage))
+      );
+    }
+
+    const evaluated = evaluateInventoryItem(item);
+    const updatedAt = nowIso();
+
+    const { data: updatedRow, error: updErr } = await sb
+      .from("inventory_items")
+      .update({
+        current_stock_ton: evaluated.item.currentStockTon,
+        daily_usage_ton: evaluated.item.dailyUsageTon,
+        lead_time_days: evaluated.item.leadTimeDays,
+        days_until_spoilage: evaluated.item.daysUntilSpoilage,
+        safety_stock_ton: evaluated.safetyStockTon,
+        reorder_point_ton: evaluated.reorderPointTon,
+        days_of_cover: evaluated.daysOfCover,
+        status: evaluated.status,
+        updated_at: updatedAt,
+      })
+      .eq("id", id)
+      .select("*")
+      .single();
+    throwOnDbError(updErr, "updateInventoryItem.update");
+
+    const mapped = mapInventoryItem(updatedRow as DbInventoryItemRow);
+    await appendAuditLog({
+      actor,
+      action: "UPDATE_INVENTORY",
+      entityType: "inventory",
+      entityId: mapped.id,
+      summary: `Memperbarui stok ${mapped.commodityName}: ${mapped.currentStockTon} ton (Safety Stock ${mapped.safetyStockTon} ton, status: ${mapped.status}).`,
+      metadata: {
+        currentStockTon: mapped.currentStockTon,
+        status: mapped.status,
+      },
+    });
+
+    return {
+      ...evaluated,
+      item: mapped,
+    };
+  }
+
   const store = getStore();
   const item = store.inventoryItems.find((i) => i.id === id);
   if (!item) {
@@ -968,6 +2179,29 @@ export async function listSupplierCatalogs(filters?: {
   region?: string;
   grade?: string;
 }): Promise<SupplierCatalog[]> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let query = sb
+      .from("supplier_catalogs")
+      .select("*")
+      .order("price_per_kg", { ascending: true });
+
+    if (filters?.supplierId) query = query.eq("supplier_id", filters.supplierId);
+    if (filters?.commodityId) {
+      query = query.eq("commodity_id", filters.commodityId);
+    }
+    if (filters?.region && filters.region !== "all") {
+      query = query.ilike("region", filters.region);
+    }
+    if (filters?.grade && filters.grade !== "all") {
+      query = query.ilike("grade", filters.grade);
+    }
+
+    const { data, error } = await query;
+    throwOnDbError(error, "listSupplierCatalogs");
+    return ((data ?? []) as DbSupplierCatalogRow[]).map(mapSupplierCatalog);
+  }
+
   const store = getStore();
   let rows = [...store.supplierCatalogs];
   if (filters?.supplierId) {
@@ -999,6 +2233,65 @@ export async function updateSupplierCatalog(
   >,
   actor?: ActorContext | null
 ): Promise<SupplierCatalog> {
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data: existingRow, error: findErr } = await sb
+      .from("supplier_catalogs")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle();
+    throwOnDbError(findErr, "updateSupplierCatalog.find");
+    if (!existingRow) {
+      throw new Error(`Katalog supplier "${id}" tidak ditemukan.`);
+    }
+
+    const current = mapSupplierCatalog(existingRow as DbSupplierCatalogRow);
+    const nextPrice =
+      patch.pricePerKg !== undefined
+        ? Math.max(100, Math.round(Number(patch.pricePerKg)))
+        : current.pricePerKg;
+    const nextAvail =
+      patch.availableTon !== undefined
+        ? Math.max(0, Number(patch.availableTon))
+        : current.availableTon;
+    const nextCap =
+      patch.monthlyCapacityTon !== undefined
+        ? Math.max(1, Number(patch.monthlyCapacityTon))
+        : current.monthlyCapacityTon;
+    const nextGrade =
+      patch.grade !== undefined && patch.grade.trim()
+        ? patch.grade.trim()
+        : current.grade;
+
+    const { data: updatedRow, error: updErr } = await sb
+      .from("supplier_catalogs")
+      .update({
+        price_per_kg: nextPrice,
+        available_ton: nextAvail,
+        monthly_capacity_ton: nextCap,
+        grade: nextGrade,
+      })
+      .eq("id", id)
+      .select("*")
+      .single();
+    throwOnDbError(updErr, "updateSupplierCatalog.update");
+
+    const updated = mapSupplierCatalog(updatedRow as DbSupplierCatalogRow);
+    await appendAuditLog({
+      actor,
+      action: "UPDATE_CATALOG",
+      entityType: "catalog",
+      entityId: updated.id,
+      summary: `Memperbarui katalog ${updated.commodityName} (${updated.supplierName}): Rp ${updated.pricePerKg.toLocaleString("id-ID")}/kg, tersedia ${updated.availableTon} ton.`,
+      metadata: {
+        pricePerKg: updated.pricePerKg,
+        availableTon: updated.availableTon,
+      },
+    });
+
+    return updated;
+  }
+
   const store = getStore();
   const catalog = store.supplierCatalogs.find((c) => c.id === id);
   if (!catalog) {
@@ -1043,10 +2336,64 @@ export async function getCommodityForecasts(commodityId?: string): Promise<{
   forecasts: ForecastPoint[];
   metrics: ForecastMetrics[];
 }> {
-  const store = getStore();
-  const sim = store.mockSimulationState;
+  const sim = await getMockSimulationState();
   const priceMultiplier = sim.priceSpikeActive ? 1.2 : 1;
 
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    let histQuery = sb
+      .from("price_history")
+      .select("*")
+      .order("date", { ascending: true });
+    let foreQuery = sb
+      .from("forecasts")
+      .select("*")
+      .order("date", { ascending: true });
+    let metQuery = sb.from("forecast_metrics").select("*");
+
+    if (commodityId) {
+      histQuery = histQuery.eq("commodity_id", commodityId);
+      foreQuery = foreQuery.eq("commodity_id", commodityId);
+      metQuery = metQuery.eq("commodity_id", commodityId);
+    }
+
+    const [histRes, foreRes, metRes] = await Promise.all([
+      histQuery,
+      foreQuery,
+      metQuery,
+    ]);
+    throwOnDbError(histRes.error, "getCommodityForecasts.history");
+    throwOnDbError(foreRes.error, "getCommodityForecasts.forecasts");
+    throwOnDbError(metRes.error, "getCommodityForecasts.metrics");
+
+    const history = ((histRes.data ?? []) as DbPriceHistoryRow[]).map(
+      mapPriceHistory
+    );
+    const forecasts = ((foreRes.data ?? []) as DbForecastRow[])
+      .map(mapForecast)
+      .map((f) =>
+        sim.priceSpikeActive
+          ? {
+              ...f,
+              predictedPrice: Math.round(f.predictedPrice * priceMultiplier),
+              lowerBound: Math.round(f.lowerBound * priceMultiplier),
+              upperBound: Math.round(f.upperBound * priceMultiplier),
+            }
+          : f
+      );
+    const metrics = ((metRes.data ?? []) as DbForecastMetricRow[]).map(
+      mapForecastMetric
+    );
+
+    return {
+      simulation: sim,
+      history,
+      forecasts,
+      metrics,
+    };
+  }
+
+  const store = getStore();
   const history = store.priceHistory.filter((h) =>
     commodityId ? h.commodityId === commodityId : true
   );
@@ -1069,7 +2416,7 @@ export async function getCommodityForecasts(commodityId?: string): Promise<{
   );
 
   return {
-    simulation: structuredClone(sim),
+    simulation: sim,
     history: structuredClone(history),
     forecasts,
     metrics: structuredClone(metrics),
