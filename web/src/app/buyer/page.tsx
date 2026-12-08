@@ -603,7 +603,7 @@ export default function BuyerOverviewPage() {
                 <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <ComposedChart
                     data={chartData}
-                    margin={{ top: 10, right: 12, left: 6, bottom: 4 }}
+                    margin={{ top: 24, right: 12, left: 6, bottom: 4 }}
                   >
                     <CartesianGrid
                       stroke="#E2E8F0"

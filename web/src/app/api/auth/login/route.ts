@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { attachSessionCookie } from "@/lib/services/auth";
-import { appendAuditLog, authenticateUser } from "@/lib/services/store";
+import {
+  appendAuditLog,
+  authenticateUser,
+  listOrganizations,
+} from "@/lib/services/store";
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,6 +26,32 @@ export async function POST(request: NextRequest) {
         { error: "Email atau kata sandi tidak sesuai." },
         { status: 401 }
       );
+    }
+
+    // Enforce Admin verification for non-admin organization accounts
+    if (user.role !== "admin") {
+      const organizations = await listOrganizations();
+      const org = organizations.find((o) => o.id === user.orgId);
+
+      if (org?.verificationStatus === "pending") {
+        return NextResponse.json(
+          {
+            error:
+              "Akun organisasi Anda masih menunggu verifikasi Admin AgroNexus.",
+          },
+          { status: 403 }
+        );
+      }
+
+      if (org?.verificationStatus === "rejected") {
+        return NextResponse.json(
+          {
+            error:
+              "Pendaftaran organisasi Anda ditolak. Silakan hubungi Admin AgroNexus.",
+          },
+          { status: 403 }
+        );
+      }
     }
 
     await appendAuditLog({

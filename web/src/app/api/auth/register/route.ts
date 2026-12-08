@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { attachSessionCookie } from "@/lib/services/auth";
 import { registerOrganizationAccount } from "@/lib/services/store";
 import type { OrganizationType, UserRole } from "@/types/agronexus";
 
@@ -65,7 +64,8 @@ export async function POST(request: NextRequest) {
       nibNumber: body.nibNumber,
     });
 
-    const response = NextResponse.json(
+    // Tidak memasang session cookie — mitra baru wajib menunggu persetujuan Admin.
+    return NextResponse.json(
       {
         message:
           "Pendaftaran berhasil. Organisasi Anda telah masuk antrean verifikasi Admin.",
@@ -74,8 +74,6 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-    attachSessionCookie(response, result.user);
-    return response;
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Gagal memproses pendaftaran.";

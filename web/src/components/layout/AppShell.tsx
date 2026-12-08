@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   ArrowLeftRight,
   Building2,
@@ -153,6 +153,40 @@ export interface AppShellProps {
   children: ReactNode;
 }
 
+const SESSION_CACHE_KEY = "agronexus_session_user";
+let memoryCachedSessionUser: PublicUserAccount | null = null;
+
+function readSessionCache(): PublicUserAccount | null {
+  if (memoryCachedSessionUser) return memoryCachedSessionUser;
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PublicUserAccount;
+    if (parsed && parsed.id && parsed.orgName) {
+      memoryCachedSessionUser = parsed;
+      return parsed;
+    }
+  } catch {
+    // Ignore storage read failures
+  }
+  return null;
+}
+
+function writeSessionCache(user: PublicUserAccount | null): void {
+  memoryCachedSessionUser = user;
+  if (typeof window === "undefined") return;
+  try {
+    if (user) {
+      window.sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(user));
+    } else {
+      window.sessionStorage.removeItem(SESSION_CACHE_KEY);
+    }
+  } catch {
+    // Ignore storage write failures
+  }
+}
+
 export function AppShell({
   role,
   title,
@@ -161,8 +195,12 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const pathname = usePathname();
-  const router = useRouter();
-  const [sessionUser, setSessionUser] = useState<PublicUserAccount | null>(null);
+  const [sessionUser, setSessionUser] = useState<PublicUserAccount | null>(
+    () => memoryCachedSessionUser
+  );
+  const [sessionChecked, setSessionChecked] = useState<boolean>(
+    () => memoryCachedSessionUser !== null
+  );
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -173,6 +211,12 @@ export function AppShell({
   useEffect(() => {
     let active = true;
     async function loadSession() {
+      const cached = readSessionCache();
+      if (active && cached) {
+        setSessionUser(cached);
+        setSessionChecked(true);
+      }
+
       try {
         const res = await fetch("/api/auth/me", { cache: "no-store" });
         if (!res.ok) return;
@@ -180,11 +224,18 @@ export function AppShell({
           authenticated?: boolean;
           user?: PublicUserAccount | null;
         };
-        if (active && data.authenticated && data.user) {
+        if (!active) return;
+        if (data.authenticated && data.user) {
+          writeSessionCache(data.user);
           setSessionUser(data.user);
+        } else {
+          writeSessionCache(null);
+          setSessionUser(null);
         }
       } catch {
-        // Fallback to role default labels if offline/unauthenticated
+        // Keep cached or role fallback labels if offline
+      } finally {
+        if (active) setSessionChecked(true);
       }
     }
     loadSession();
@@ -194,13 +245,24 @@ export function AppShell({
   }, []);
 
   async function handleLogout() {
+    if (isLoggingOut) return;
     setIsLoggingOut(true);
+    writeSessionCache(null);
+    setSessionUser(null);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        cache: "no-store",
+      });
+    } catch {
+      // Proceed to login even if network interrupted
     } finally {
       setIsDrawerOpen(false);
-      router.push("/login");
-      router.refresh();
+      setIsLoggingOut(false);
+      if (typeof window !== "undefined") {
+        const loginUrl = new URL("/login", window.location.origin).toString();
+        window.location.assign(loginUrl);
+      }
     }
   }
 
@@ -213,7 +275,8 @@ export function AppShell({
   }
 
   const orgName = sessionUser?.orgName ?? meta.fallbackOrg;
-  const userName = sessionUser?.fullName ?? "Sesi Tamu";
+  const userName =
+    sessionUser?.fullName ?? (sessionChecked ? "Pengguna Demo" : "Memuat sesi...");
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">

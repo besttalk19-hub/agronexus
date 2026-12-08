@@ -41,6 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { SEED_COMMODITIES } from "@/data/seed-data";
 import { runMonteCarloSimulation } from "@/lib/engines/digital-twin-engine";
 import {
   formatCompactIdr,
@@ -80,7 +81,7 @@ interface SavedScenario {
 }
 
 export default function BuyerDigitalTwinPage() {
-  const [commodities, setCommodities] = useState<Commodity[]>([]);
+  const [commodities, setCommodities] = useState<Commodity[]>(SEED_COMMODITIES);
   const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([]);
 
   // Scenario parameters
@@ -110,7 +111,9 @@ export default function BuyerDigitalTwinPage() {
           invRes.json() as Promise<{ items?: InventoryItem[] }>,
         ]);
         if (active) {
-          setCommodities(cmdData.commodities ?? []);
+          if (cmdData.commodities && cmdData.commodities.length > 0) {
+            setCommodities(cmdData.commodities);
+          }
           setInventoryItems(invData.items ?? []);
         }
       } catch {
@@ -191,21 +194,29 @@ export default function BuyerDigitalTwinPage() {
     simulationResult.baseline.totalCostIdr * 1.1
   );
 
-  // Locate closest histogram bin label for ReferenceLine
+  const histogramChartData = useMemo(
+    () =>
+      simulationResult.histogram.map((bin) => ({
+        ...bin,
+        shortLabel: bin.binLabel.replace(/^Rp\s*/i, ""),
+      })),
+    [simulationResult.histogram]
+  );
+
+  // Locate closest histogram bin shortLabel for ReferenceLine
   const budgetReferenceBinLabel = useMemo(() => {
-    const bins = simulationResult.histogram;
-    if (bins.length === 0) return undefined;
-    let closest = bins[0];
-    let minDiff = Math.abs(bins[0].midpointIdr - budgetThresholdIdr);
-    for (const bin of bins) {
+    if (histogramChartData.length === 0) return undefined;
+    let closest = histogramChartData[0];
+    let minDiff = Math.abs(histogramChartData[0].midpointIdr - budgetThresholdIdr);
+    for (const bin of histogramChartData) {
       const diff = Math.abs(bin.midpointIdr - budgetThresholdIdr);
       if (diff < minDiff) {
         minDiff = diff;
         closest = bin;
       }
     }
-    return closest.binLabel;
-  }, [simulationResult.histogram, budgetThresholdIdr]);
+    return closest.shortLabel;
+  }, [histogramChartData, budgetThresholdIdr]);
 
   function handleRunSimulation() {
     setRunCounter((c) => c + 1);
@@ -334,12 +345,18 @@ export default function BuyerDigitalTwinPage() {
               <Label htmlFor="dt-commodity" className="text-xs font-medium">
                 Komoditas &amp; Baseline
               </Label>
-              <Select value={commodityId} onValueChange={setCommodityId}>
+              <Select
+                key={`dt-cmd-${commodities.length}`}
+                value={commodityId}
+                onValueChange={setCommodityId}
+              >
                 <SelectTrigger
                   id="dt-commodity"
                   className="h-10 w-full rounded-sm bg-card border-border text-sm"
                 >
-                  <SelectValue placeholder="Pilih komoditas" />
+                  <SelectValue
+                    placeholder={`${baselineConfig.commodityName} (${baselineConfig.volumeTon} t / ${formatCompactIdr(simulationResult.baseline.totalCostIdr)})`}
+                  />
                 </SelectTrigger>
                 <SelectContent>
                   {commodities.map((c) => {
@@ -645,16 +662,17 @@ export default function BuyerDigitalTwinPage() {
               <div className="h-[260px] w-full">
                 <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <BarChart
-                    data={simulationResult.histogram}
-                    margin={{ top: 18, right: 12, left: 4, bottom: 8 }}
+                    data={histogramChartData}
+                    margin={{ top: 24, right: 12, left: 4, bottom: 8 }}
                   >
                     <CartesianGrid stroke="#E2E8F0" vertical={false} />
                     <XAxis
-                      dataKey="binLabel"
+                      dataKey="shortLabel"
                       tick={{ fill: "#64748B", fontSize: 10 }}
                       tickLine={false}
                       axisLine={{ stroke: "#E2E8F0" }}
-                      interval={1}
+                      interval="preserveStartEnd"
+                      minTickGap={28}
                     />
                     <YAxis
                       tick={{ fill: "#64748B", fontSize: 11 }}
