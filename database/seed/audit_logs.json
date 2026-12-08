@@ -1,0 +1,90 @@
+[
+  {
+    "id": "aud-01",
+    "timestamp": "2026-12-08T09:30:00+07:00",
+    "actorId": "usr-buyer-01",
+    "actorName": "Hendra Wijaya",
+    "actorRole": "buyer",
+    "action": "CREATE_PURCHASE_ORDER",
+    "entityType": "order",
+    "entityId": "po-02",
+    "summary": "Mengajukan PO-2026-1202 (8 ton Cabai Merah Besar Grade A) ke Gapoktan Sejahtera Malang."
+  },
+  {
+    "id": "aud-02",
+    "timestamp": "2026-12-08T08:45:00+07:00",
+    "actorId": "usr-buyer-01",
+    "actorName": "Hendra Wijaya",
+    "actorRole": "buyer",
+    "action": "CREATE_PURCHASE_ORDER",
+    "entityType": "order",
+    "entityId": "po-01",
+    "summary": "Mengajukan PO-2026-1201 (25 ton Jagung Pipilan Kering Grade A) ke Koperasi Agribisnis Blitar."
+  },
+  {
+    "id": "aud-03",
+    "timestamp": "2026-12-08T05:30:00+07:00",
+    "actorId": "usr-supplier-01",
+    "actorName": "Slamet Raharjo",
+    "actorRole": "supplier",
+    "action": "UPDATE_SHIPMENT",
+    "entityType": "order",
+    "entityId": "po-05",
+    "summary": "Memperbarui status PO-2026-1191 menjadi dikirim via Armada Sendiri (AG 8421 KB)."
+  },
+  {
+    "id": "aud-04",
+    "timestamp": "2026-12-07T16:15:00+07:00",
+    "actorId": "usr-supplier-01",
+    "actorName": "Slamet Raharjo",
+    "actorRole": "supplier",
+    "action": "UPDATE_CATALOG",
+    "entityType": "catalog",
+    "entityId": "cat-01",
+    "summary": "Memperbarui stok tersedia Jagung Pipilan Kering Grade A menjadi 82 ton pada Rp 5.050/kg."
+  },
+  {
+    "id": "aud-05",
+    "timestamp": "2026-12-07T10:05:00+07:00",
+    "actorId": "usr-admin-01",
+    "actorName": "Nadia Kusuma",
+    "actorRole": "admin",
+    "action": "QUEUE_ORGANIZATION_VERIFICATION",
+    "entityType": "organization",
+    "entityId": "org-pend-banyuwangi",
+    "summary": "Pendaftaran baru CV Hortikultura Osing Banyuwangi masuk antrean verifikasi Admin."
+  },
+  {
+    "id": "aud-06",
+    "timestamp": "2026-12-06T16:10:00+07:00",
+    "actorId": "usr-buyer-01",
+    "actorName": "Hendra Wijaya",
+    "actorRole": "buyer",
+    "action": "CLAIM_SURPLUS",
+    "entityType": "surplus",
+    "entityId": "srp-04",
+    "summary": "Transaksi Bursa Surplus 7,5 ton Kedelai Lokal Grade A dari UD Sumber Tani Kediri selesai."
+  },
+  {
+    "id": "aud-07",
+    "timestamp": "2026-12-06T15:20:00+07:00",
+    "actorId": "usr-admin-01",
+    "actorName": "Nadia Kusuma",
+    "actorRole": "admin",
+    "action": "QUEUE_ORGANIZATION_VERIFICATION",
+    "entityType": "organization",
+    "entityId": "org-pend-tuban",
+    "summary": "Pendaftaran baru Koperasi Tani Pesisir Tuban masuk antrean verifikasi Admin."
+  },
+  {
+    "id": "aud-08",
+    "timestamp": "2026-12-05T14:00:00+07:00",
+    "actorId": "usr-buyer-01",
+    "actorName": "Hendra Wijaya",
+    "actorRole": "buyer",
+    "action": "CONFIRM_GOODS_RECEIPT",
+    "entityType": "order",
+    "entityId": "po-07",
+    "summary": "Konfirmasi Goods Receipt PO-2026-1182 (27,9 ton Beras Medium Grade A, rating 5,0/5)."
+  }
+]

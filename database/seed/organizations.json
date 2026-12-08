@@ -1,0 +1,120 @@
+[
+  {
+    "id": "org-buyer-makmur",
+    "name": "Koperasi Tani Makmur",
+    "type": "koperasi",
+    "region": "Surabaya",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220108451123, Akta Pendirian Koperasi No. 41/BH/XVI.24, NPWP Aktif, Gudang Kering 450 Ton",
+    "registeredAt": "2026-08-10T09:00:00+07:00",
+    "contactEmail": "koperasi.makmur@agronexus.id",
+    "nibNumber": "0220108451123",
+    "verifiedAt": "2026-08-11T14:20:00+07:00"
+  },
+  {
+    "id": "org-buyer-pangan",
+    "name": "PT Pangan Nusantara Jaya",
+    "type": "agroindustri",
+    "region": "Surabaya",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220209114502, Izin Usaha Industri Pengolahan Pangan, Sertifikat ISO 22000",
+    "registeredAt": "2026-08-14T10:30:00+07:00",
+    "contactEmail": "pengadaan@pangannusantara.co.id",
+    "nibNumber": "0220209114502",
+    "verifiedAt": "2026-08-15T11:45:00+07:00"
+  },
+  {
+    "id": "org-buyer-boga",
+    "name": "CV Boga Agro Sentosa",
+    "type": "manufaktur",
+    "region": "Malang",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220307718821, SIUP Menengah, Sertifikat Halal & BPOM Unit Pengolahan",
+    "registeredAt": "2026-08-22T13:10:00+07:00",
+    "contactEmail": "procurement@bogaagrosentosa.id",
+    "nibNumber": "0220307718821",
+    "verifiedAt": "2026-08-23T16:00:00+07:00"
+  },
+  {
+    "id": "org-sup-blitar",
+    "name": "Koperasi Agribisnis Blitar",
+    "type": "koperasi",
+    "region": "Blitar",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220405519204, Akta Koperasi Pertanian, Sertifikat Prima-3, Kapasitas Silo 320 Ton",
+    "registeredAt": "2026-08-15T08:40:00+07:00",
+    "contactEmail": "supplier.blitar@agronexus.id",
+    "nibNumber": "0220405519204",
+    "verifiedAt": "2026-08-16T10:15:00+07:00"
+  },
+  {
+    "id": "org-sup-kediri",
+    "name": "UD Sumber Tani Kediri",
+    "type": "supplier",
+    "region": "Kediri",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220506631098, Surat Keterangan Domisili Usaha, Fasilitas Pengeringan Jagung & Kedelai",
+    "registeredAt": "2026-08-18T11:20:00+07:00",
+    "contactEmail": "niaga@sumbertanikediri.id",
+    "nibNumber": "0220506631098",
+    "verifiedAt": "2026-08-19T09:50:00+07:00"
+  },
+  {
+    "id": "org-sup-lamongan",
+    "name": "KUD Mitra Panen Lamongan",
+    "type": "koperasi",
+    "region": "Lamongan",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220604127745, Akta KUD, Unit Penggilingan Padi Modern Kapasitas 180 Ton/Bulan",
+    "registeredAt": "2026-08-25T09:45:00+07:00",
+    "contactEmail": "operasional@mitrapanenlamongan.id",
+    "nibNumber": "0220604127745",
+    "verifiedAt": "2026-08-26T15:30:00+07:00"
+  },
+  {
+    "id": "org-sup-jember",
+    "name": "PT Agro Perkebunan Jember",
+    "type": "distributor",
+    "region": "Jember",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220709983410, Izin Distribusi Komoditas Perkebunan, Sertifikat Uji Kadar Air Kopi",
+    "registeredAt": "2026-09-02T14:00:00+07:00",
+    "contactEmail": "sales@agroperkebunanjember.co.id",
+    "nibNumber": "0220709983410",
+    "verifiedAt": "2026-09-03T11:00:00+07:00"
+  },
+  {
+    "id": "org-sup-malang",
+    "name": "Gapoktan Sejahtera Malang",
+    "type": "supplier",
+    "region": "Malang",
+    "verificationStatus": "verified",
+    "documentSummary": "NIB 0220803142655, SK Dinas Pertanian Kab. Malang, Cold Storage Hortikultura 65 Ton",
+    "registeredAt": "2026-09-05T08:15:00+07:00",
+    "contactEmail": "admin@gapoktansejahtera.id",
+    "nibNumber": "0220803142655",
+    "verifiedAt": "2026-09-06T13:40:00+07:00"
+  },
+  {
+    "id": "org-pend-tuban",
+    "name": "Koperasi Tani Pesisir Tuban",
+    "type": "koperasi",
+    "region": "Tuban",
+    "verificationStatus": "pending",
+    "documentSummary": "NIB 0220911240089, Akta Koperasi Tahun 2025, Surat Kepemilikan Gudang 120 Ton (Menunggu Verifikasi)",
+    "registeredAt": "2026-12-06T15:20:00+07:00",
+    "contactEmail": "pengurus@tanipesisirtuban.id",
+    "nibNumber": "0220911240089"
+  },
+  {
+    "id": "org-pend-banyuwangi",
+    "name": "CV Hortikultura Osing Banyuwangi",
+    "type": "supplier",
+    "region": "Banyuwangi",
+    "verificationStatus": "pending",
+    "documentSummary": "NIB 0220911887321, NPWP Badan, Sertifikat Pascapanen Cabai & Kopi (Menunggu Verifikasi)",
+    "registeredAt": "2026-12-07T10:05:00+07:00",
+    "contactEmail": "legal@hortikulturaosing.id",
+    "nibNumber": "0220911887321"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "cmd-jagung",
+    "code": "JPK-01",
+    "name": "Jagung Pipilan Kering",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B",
+      "Grade C"
+    ],
+    "referencePricePerKg": 5200,
+    "shelfLifeDays": 120
+  },
+  {
+    "id": "cmd-beras",
+    "code": "BRM-02",
+    "name": "Beras Medium",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B",
+      "Grade C"
+    ],
+    "referencePricePerKg": 11800,
+    "shelfLifeDays": 180
+  },
+  {
+    "id": "cmd-kedelai",
+    "code": "KDL-03",
+    "name": "Kedelai Lokal",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B",
+      "Grade C"
+    ],
+    "referencePricePerKg": 10400,
+    "shelfLifeDays": 150
+  },
+  {
+    "id": "cmd-cabai",
+    "code": "CMB-04",
+    "name": "Cabai Merah Besar",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B",
+      "Grade C"
+    ],
+    "referencePricePerKg": 32000,
+    "shelfLifeDays": 9
+  },
+  {
+    "id": "cmd-kopi",
+    "code": "KPR-05",
+    "name": "Kopi Robusta Asalan",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B",
+      "Grade C"
+    ],
+    "referencePricePerKg": 48000,
+    "shelfLifeDays": 365
+  }
+]

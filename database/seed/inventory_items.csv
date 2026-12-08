@@ -1,0 +1,6 @@
+id,orgId,commodityId,commodityName,currentStockTon,dailyUsageTon,leadTimeDays,safetyStockTon,reorderPointTon,daysUntilSpoilage,status,daysOfCover,updatedAt
+inv-01,org-buyer-makmur,cmd-jagung,Jagung Pipilan Kering,34,6.5,4,13,39,68,perlu_restock,5.2,2026-12-08T07:30:00+07:00
+inv-02,org-buyer-makmur,cmd-beras,Beras Medium,78,7.2,3,10.8,32.4,112,aman,10.8,2026-12-08T07:30:00+07:00
+inv-03,org-buyer-makmur,cmd-kedelai,Kedelai Lokal,9.5,3.4,5,10.2,27.2,84,perlu_restock,2.8,2026-12-08T07:30:00+07:00
+inv-04,org-buyer-makmur,cmd-cabai,Cabai Merah Besar,3.2,1.8,3,4,9.4,3,kritis_susut,1.8,2026-12-08T07:30:00+07:00
+inv-05,org-buyer-makmur,cmd-kopi,Kopi Robusta Asalan,29,1.6,5,4,12,245,aman,18.1,2026-12-08T07:30:00+07:00

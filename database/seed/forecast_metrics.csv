@@ -1,0 +1,6 @@
+commodityId,modelName,mae,rmse,baselineImprovementPct
+cmd-jagung,SARIMAX + Eksogen Curah Hujan,98,126,24.6
+cmd-beras,Prophet Musiman Panen Raya,145,188,21.8
+cmd-kedelai,SARIMAX + Kurs & Impor,172,224,19.4
+cmd-cabai,Hybrid Gradient Boosting + Weather,1120,1490,31.2
+cmd-kopi,SARIMA + Eksogen Global Robusta,640,825,22.9

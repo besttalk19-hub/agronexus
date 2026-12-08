@@ -1,0 +1,50 @@
+[
+  {
+    "region": "Blitar",
+    "rainfallMm": 34,
+    "temperatureC": 27.4,
+    "condition": "Hujan Sedang",
+    "weatherRiskScore": 46,
+    "alertMessage": "Curah hujan sore meningkat di sentra Blitar Selatan; pantau kadar air jagung saat penjemuran."
+  },
+  {
+    "region": "Kediri",
+    "rainfallMm": 22,
+    "temperatureC": 28.6,
+    "condition": "Berawan — Hujan Ringan",
+    "weatherRiskScore": 32,
+    "alertMessage": "Kondisi relatif kondusif untuk panen dan distribusi kedelai serta jagung."
+  },
+  {
+    "region": "Lamongan",
+    "rainfallMm": 18,
+    "temperatureC": 30.1,
+    "condition": "Cerah Berawan",
+    "weatherRiskScore": 24,
+    "alertMessage": "Jalur pantura dan area penggilingan padi Lamongan beroperasi normal."
+  },
+  {
+    "region": "Malang",
+    "rainfallMm": 48,
+    "temperatureC": 23.8,
+    "condition": "Hujan Lebat Lokal",
+    "weatherRiskScore": 62,
+    "alertMessage": "Waspada kelembapan tinggi pada pascapanen cabai dataran tinggi Malang."
+  },
+  {
+    "region": "Jember",
+    "rainfallMm": 29,
+    "temperatureC": 27.9,
+    "condition": "Hujan Ringan",
+    "weatherRiskScore": 38,
+    "alertMessage": "Pengeringan kopi robusta disarankan menggunakan solar dryer selama 48 jam ke depan."
+  },
+  {
+    "region": "Surabaya",
+    "rainfallMm": 14,
+    "temperatureC": 31.2,
+    "condition": "Cerah Berawan",
+    "weatherRiskScore": 20,
+    "alertMessage": "Akses bongkar muat gudang distribusi dan pelabuhan Surabaya lancar."
+  }
+]

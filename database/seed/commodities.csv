@@ -1,0 +1,6 @@
+id,code,name,unit,grades,referencePricePerKg,shelfLifeDays
+cmd-jagung,JPK-01,Jagung Pipilan Kering,kg,Grade A|Grade B|Grade C,5200,120
+cmd-beras,BRM-02,Beras Medium,kg,Grade A|Grade B|Grade C,11800,180
+cmd-kedelai,KDL-03,Kedelai Lokal,kg,Grade A|Grade B|Grade C,10400,150
+cmd-cabai,CMB-04,Cabai Merah Besar,kg,Grade A|Grade B|Grade C,32000,9
+cmd-kopi,KPR-05,Kopi Robusta Asalan,kg,Grade A|Grade B|Grade C,48000,365

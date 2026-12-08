@@ -1,0 +1,61 @@
+[
+  {
+    "id": "srp-01",
+    "sellerOrgId": "org-sup-malang",
+    "sellerName": "Gapoktan Sejahtera Malang",
+    "region": "Malang",
+    "commodityId": "cmd-cabai",
+    "commodityName": "Cabai Merah Besar",
+    "grade": "Grade A",
+    "volumeTon": 4.5,
+    "normalPricePerKg": 32000,
+    "surplusPricePerKg": 26800,
+    "validUntil": "2026-12-10T18:00:00+07:00",
+    "status": "tersedia"
+  },
+  {
+    "id": "srp-02",
+    "sellerOrgId": "org-sup-blitar",
+    "sellerName": "Koperasi Agribisnis Blitar",
+    "region": "Blitar",
+    "commodityId": "cmd-jagung",
+    "commodityName": "Jagung Pipilan Kering",
+    "grade": "Grade B",
+    "volumeTon": 18,
+    "normalPricePerKg": 5200,
+    "surplusPricePerKg": 4650,
+    "validUntil": "2026-12-14T17:00:00+07:00",
+    "status": "tersedia"
+  },
+  {
+    "id": "srp-03",
+    "sellerOrgId": "org-sup-lamongan",
+    "sellerName": "KUD Mitra Panen Lamongan",
+    "region": "Lamongan",
+    "commodityId": "cmd-beras",
+    "commodityName": "Beras Medium",
+    "grade": "Grade B",
+    "volumeTon": 12,
+    "normalPricePerKg": 11800,
+    "surplusPricePerKg": 10750,
+    "validUntil": "2026-12-16T17:00:00+07:00",
+    "status": "tersedia"
+  },
+  {
+    "id": "srp-04",
+    "sellerOrgId": "org-sup-kediri",
+    "sellerName": "UD Sumber Tani Kediri",
+    "region": "Kediri",
+    "commodityId": "cmd-kedelai",
+    "commodityName": "Kedelai Lokal",
+    "grade": "Grade A",
+    "volumeTon": 7.5,
+    "normalPricePerKg": 10400,
+    "surplusPricePerKg": 9400,
+    "validUntil": "2026-12-07T18:00:00+07:00",
+    "status": "terjual",
+    "buyerOrgId": "org-buyer-pangan",
+    "buyerName": "PT Pangan Nusantara Jaya",
+    "claimedAt": "2026-12-06T16:10:00+07:00"
+  }
+]

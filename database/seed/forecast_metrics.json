@@ -1,0 +1,37 @@
+[
+  {
+    "commodityId": "cmd-jagung",
+    "modelName": "SARIMAX + Eksogen Curah Hujan",
+    "mae": 98,
+    "rmse": 126,
+    "baselineImprovementPct": 24.6
+  },
+  {
+    "commodityId": "cmd-beras",
+    "modelName": "Prophet Musiman Panen Raya",
+    "mae": 145,
+    "rmse": 188,
+    "baselineImprovementPct": 21.8
+  },
+  {
+    "commodityId": "cmd-kedelai",
+    "modelName": "SARIMAX + Kurs & Impor",
+    "mae": 172,
+    "rmse": 224,
+    "baselineImprovementPct": 19.4
+  },
+  {
+    "commodityId": "cmd-cabai",
+    "modelName": "Hybrid Gradient Boosting + Weather",
+    "mae": 1120,
+    "rmse": 1490,
+    "baselineImprovementPct": 31.2
+  },
+  {
+    "commodityId": "cmd-kopi",
+    "modelName": "SARIMA + Eksogen Global Robusta",
+    "mae": 640,
+    "rmse": 825,
+    "baselineImprovementPct": 22.9
+  }
+]

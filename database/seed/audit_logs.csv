@@ -1,0 +1,9 @@
+id,timestamp,actorId,actorName,actorRole,action,entityType,entityId,summary
+aud-01,2026-12-08T09:30:00+07:00,usr-buyer-01,Hendra Wijaya,buyer,CREATE_PURCHASE_ORDER,order,po-02,Mengajukan PO-2026-1202 (8 ton Cabai Merah Besar Grade A) ke Gapoktan Sejahtera Malang.
+aud-02,2026-12-08T08:45:00+07:00,usr-buyer-01,Hendra Wijaya,buyer,CREATE_PURCHASE_ORDER,order,po-01,Mengajukan PO-2026-1201 (25 ton Jagung Pipilan Kering Grade A) ke Koperasi Agribisnis Blitar.
+aud-03,2026-12-08T05:30:00+07:00,usr-supplier-01,Slamet Raharjo,supplier,UPDATE_SHIPMENT,order,po-05,Memperbarui status PO-2026-1191 menjadi dikirim via Armada Sendiri (AG 8421 KB).
+aud-04,2026-12-07T16:15:00+07:00,usr-supplier-01,Slamet Raharjo,supplier,UPDATE_CATALOG,catalog,cat-01,Memperbarui stok tersedia Jagung Pipilan Kering Grade A menjadi 82 ton pada Rp 5.050/kg.
+aud-05,2026-12-07T10:05:00+07:00,usr-admin-01,Nadia Kusuma,admin,QUEUE_ORGANIZATION_VERIFICATION,organization,org-pend-banyuwangi,Pendaftaran baru CV Hortikultura Osing Banyuwangi masuk antrean verifikasi Admin.
+aud-06,2026-12-06T16:10:00+07:00,usr-buyer-01,Hendra Wijaya,buyer,CLAIM_SURPLUS,surplus,srp-04,"Transaksi Bursa Surplus 7,5 ton Kedelai Lokal Grade A dari UD Sumber Tani Kediri selesai."
+aud-07,2026-12-06T15:20:00+07:00,usr-admin-01,Nadia Kusuma,admin,QUEUE_ORGANIZATION_VERIFICATION,organization,org-pend-tuban,Pendaftaran baru Koperasi Tani Pesisir Tuban masuk antrean verifikasi Admin.
+aud-08,2026-12-05T14:00:00+07:00,usr-buyer-01,Hendra Wijaya,buyer,CONFIRM_GOODS_RECEIPT,order,po-07,"Konfirmasi Goods Receipt PO-2026-1182 (27,9 ton Beras Medium Grade A, rating 5,0/5)."

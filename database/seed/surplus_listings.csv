@@ -1,0 +1,5 @@
+id,sellerOrgId,sellerName,region,commodityId,commodityName,grade,volumeTon,normalPricePerKg,surplusPricePerKg,validUntil,status,buyerOrgId,buyerName,claimedAt
+srp-01,org-sup-malang,Gapoktan Sejahtera Malang,Malang,cmd-cabai,Cabai Merah Besar,Grade A,4.5,32000,26800,2026-12-10T18:00:00+07:00,tersedia,,,
+srp-02,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,cmd-jagung,Jagung Pipilan Kering,Grade B,18,5200,4650,2026-12-14T17:00:00+07:00,tersedia,,,
+srp-03,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,cmd-beras,Beras Medium,Grade B,12,11800,10750,2026-12-16T17:00:00+07:00,tersedia,,,
+srp-04,org-sup-kediri,UD Sumber Tani Kediri,Kediri,cmd-kedelai,Kedelai Lokal,Grade A,7.5,10400,9400,2026-12-07T18:00:00+07:00,terjual,org-buyer-pangan,PT Pangan Nusantara Jaya,2026-12-06T16:10:00+07:00

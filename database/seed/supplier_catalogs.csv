@@ -1,0 +1,19 @@
+id,supplierId,supplierName,region,distanceKm,commodityId,commodityName,grade,pricePerKg,monthlyCapacityTon,availableTon,onTimeRate,qualityScore,rating
+cat-01,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-jagung,Jagung Pipilan Kering,Grade A,5050,140,82,96.4,94,4.8
+cat-02,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-jagung,Jagung Pipilan Kering,Grade A,5150,110,64,94.1,91,4.6
+cat-03,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-jagung,Jagung Pipilan Kering,Grade B,4920,95,55,92.8,86,4.5
+cat-04,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-jagung,Jagung Pipilan Kering,Grade A,5280,75,40,95.2,93,4.7
+cat-05,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-beras,Beras Medium,Grade A,11550,180,112,97.2,95,4.9
+cat-06,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-beras,Beras Medium,Grade A,11700,120,70,93.5,90,4.6
+cat-07,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-beras,Beras Medium,Grade B,11380,90,52,95.8,88,4.7
+cat-08,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-beras,Beras Medium,Grade A,11900,135,88,91.4,92,4.5
+cat-09,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-kedelai,Kedelai Lokal,Grade A,10200,80,46,94.8,93,4.7
+cat-10,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-kedelai,Kedelai Lokal,Grade A,10350,65,38,96.1,95,4.8
+cat-11,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-kedelai,Kedelai Lokal,Grade B,9950,70,34,91.9,85,4.4
+cat-12,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-cabai,Cabai Merah Besar,Grade A,31200,45,24,95.6,94,4.8
+cat-13,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-cabai,Cabai Merah Besar,Grade A,31800,52,30,96.8,96,4.9
+cat-14,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-cabai,Cabai Merah Besar,Grade B,29800,38,19,90.5,84,4.4
+cat-15,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-cabai,Cabai Merah Besar,Grade A,32400,40,22,92,91,4.6
+cat-16,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-kopi,Kopi Robusta Asalan,Grade A,46800,70,42,96,96,4.9
+cat-17,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-kopi,Kopi Robusta Asalan,Grade A,47500,55,31,94.7,93,4.7
+cat-18,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-kopi,Kopi Robusta Asalan,Grade B,45900,42,25,95.1,89,4.6
