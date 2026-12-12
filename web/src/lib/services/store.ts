@@ -18,9 +18,14 @@ import {
   getSupabaseAdminClient,
   isSupabaseConfigured,
 } from "@/lib/services/supabase";
+import {
+  generateCommodityTimeSeries,
+  normalizeGradeLabel,
+} from "@/lib/services/time-series-generator";
 import type {
   AuditEntityType,
   AuditLogEntry,
+  BuyerDeliveryPreference,
   Commodity,
   ExternalCommodityPriceFeed,
   ForecastMetrics,
@@ -133,6 +138,30 @@ const PRODUCTION_HUB_REGIONS = new Set([
   "malang",
   "jember",
 ]);
+
+const REGION_DISTANCE_KM: Record<string, number> = {
+  surabaya: 15,
+  sidoarjo: 28,
+  gresik: 24,
+  lamongan: 48,
+  mojokerto: 52,
+  pasuruan: 62,
+  malang: 92,
+  batu: 98,
+  tuban: 104,
+  kediri: 124,
+  blitar: 158,
+  jember: 198,
+  banyuwangi: 285,
+};
+
+function estimateDistanceKm(region: string): number {
+  const key = region.trim().toLowerCase();
+  for (const [name, km] of Object.entries(REGION_DISTANCE_KM)) {
+    if (key.includes(name)) return km;
+  }
+  return 110;
+}
 
 /* ============================================================================
  * PostgreSQL Row Types & Mappers (snake_case <-> camelCase)
@@ -1151,15 +1180,21 @@ export async function createCommodity(
   actor?: ActorContext | null
 ): Promise<Commodity> {
   const code = payload.code.trim().toUpperCase();
+  const normalizedGrades =
+    payload.grades && payload.grades.length > 0
+      ? Array.from(
+          new Set(
+            payload.grades.map((g) => normalizeGradeLabel(g)).filter(Boolean)
+          )
+        )
+      : ["Grade A", "Grade B", "Grade C"];
+
   const commodity: Commodity = {
     id: makeId("cmd"),
     code,
     name: payload.name.trim(),
     unit: payload.unit?.trim() || "kg",
-    grades:
-      payload.grades && payload.grades.length > 0
-        ? payload.grades
-        : ["Grade A", "Grade B", "Grade C"],
+    grades: normalizedGrades,
     referencePricePerKg: Math.round(payload.referencePricePerKg),
     shelfLifeDays: Math.max(1, Math.round(payload.shelfLifeDays)),
   };
@@ -1192,12 +1227,56 @@ export async function createCommodity(
     throwOnDbError(error, "createCommodity.insert");
 
     const inserted = mapCommodity(data as DbCommodityRow);
+    const timeSeries = generateCommodityTimeSeries(inserted);
+
+    const [histRes, foreRes, metRes] = await Promise.all([
+      sb.from("price_history").upsert(
+        timeSeries.priceHistory.map((h) => ({
+          date: h.date,
+          commodity_id: h.commodityId,
+          actual_price: h.actualPrice,
+          demand_ton: h.demandTon,
+          supply_ton: h.supplyTon,
+        })),
+        { onConflict: "date,commodity_id" }
+      ),
+      sb.from("forecasts").upsert(
+        timeSeries.forecasts.map((f) => ({
+          date: f.date,
+          commodity_id: f.commodityId,
+          predicted_price: f.predictedPrice,
+          lower_bound: f.lowerBound,
+          upper_bound: f.upperBound,
+          predicted_demand_ton: f.predictedDemandTon,
+        })),
+        { onConflict: "date,commodity_id" }
+      ),
+      sb.from("forecast_metrics").upsert(
+        {
+          commodity_id: timeSeries.metrics.commodityId,
+          model_name: timeSeries.metrics.modelName,
+          mae: timeSeries.metrics.mae,
+          rmse: timeSeries.metrics.rmse,
+          baseline_improvement_pct: timeSeries.metrics.baselineImprovementPct,
+        },
+        { onConflict: "commodity_id" }
+      ),
+    ]);
+    throwOnDbError(histRes.error, "createCommodity.seedPriceHistory");
+    throwOnDbError(foreRes.error, "createCommodity.seedForecasts");
+    throwOnDbError(metRes.error, "createCommodity.seedForecastMetrics");
+
     await appendAuditLog({
       actor,
       action: "CREATE_COMMODITY",
       entityType: "commodity",
       entityId: inserted.id,
-      summary: `Menambahkan komoditas master baru "${inserted.name}" (${inserted.code}) dengan harga referensi Rp ${inserted.referencePricePerKg.toLocaleString("id-ID")}/${inserted.unit}.`,
+      summary: `Menambahkan komoditas master baru "${inserted.name}" (${inserted.code}) dengan harga referensi Rp ${inserted.referencePricePerKg.toLocaleString("id-ID")}/${inserted.unit} + auto-init 60h histori & 30h proyeksi Time Series.`,
+      metadata: {
+        code: inserted.code,
+        referencePricePerKg: inserted.referencePricePerKg,
+        autoForecastGenerated: true,
+      },
     });
 
     return inserted;
@@ -1209,13 +1288,22 @@ export async function createCommodity(
   }
 
   store.commodities.push(commodity);
+  const timeSeries = generateCommodityTimeSeries(commodity);
+  store.priceHistory.push(...timeSeries.priceHistory);
+  store.forecasts.push(...timeSeries.forecasts);
+  store.forecastMetrics.push(timeSeries.metrics);
 
   await appendAuditLog({
     actor,
     action: "CREATE_COMMODITY",
     entityType: "commodity",
     entityId: commodity.id,
-    summary: `Menambahkan komoditas master baru "${commodity.name}" (${commodity.code}) dengan harga referensi Rp ${commodity.referencePricePerKg.toLocaleString("id-ID")}/${commodity.unit}.`,
+    summary: `Menambahkan komoditas master baru "${commodity.name}" (${commodity.code}) dengan harga referensi Rp ${commodity.referencePricePerKg.toLocaleString("id-ID")}/${commodity.unit} + auto-init 60h histori & 30h proyeksi Time Series.`,
+    metadata: {
+      code: commodity.code,
+      referencePricePerKg: commodity.referencePricePerKg,
+      autoForecastGenerated: true,
+    },
   });
 
   return structuredClone(commodity);
@@ -1280,6 +1368,8 @@ export interface CreatePurchaseOrderPayload {
   volumeTon: number;
   pricePerKg: number;
   targetDate: string;
+  requestedMethod?: BuyerDeliveryPreference;
+  buyerLogisticsNote?: string;
 }
 
 export async function createPurchaseOrder(
@@ -1289,6 +1379,15 @@ export async function createPurchaseOrder(
   const volumeTon = Math.max(0.1, Number(payload.volumeTon));
   const pricePerKg = Math.max(100, Math.round(Number(payload.pricePerKg)));
   const totalValue = Math.round(volumeTon * 1000 * pricePerKg);
+  const normalizedGrade = normalizeGradeLabel(payload.grade || "Grade A");
+  const trimmedLogisticsNote = payload.buyerLogisticsNote?.trim();
+  const initialShipment: PurchaseOrderShipment | undefined =
+    payload.requestedMethod || trimmedLogisticsNote
+      ? {
+          requestedMethod: payload.requestedMethod,
+          buyerLogisticsNote: trimmedLogisticsNote || undefined,
+        }
+      : undefined;
 
   if (isSupabaseConfigured()) {
     const sb = getSupabaseAdminClient();
@@ -1325,13 +1424,14 @@ export async function createPurchaseOrder(
       supplierName: payload.supplierName || supplierOrg?.name || "Pemasok Mitra",
       commodityId: payload.commodityId,
       commodityName: payload.commodityName || commodity?.name || payload.commodityId,
-      grade: payload.grade || "Grade A",
+      grade: normalizedGrade,
       volumeTon,
       pricePerKg,
       totalValue,
       status: "diajukan",
       createdAt: nowIso(),
       targetDate: payload.targetDate,
+      shipment: initialShipment,
     };
 
     const { data, error } = await sb
@@ -1352,7 +1452,7 @@ export async function createPurchaseOrder(
         status: order.status,
         created_at: order.createdAt,
         target_date: order.targetDate,
-        shipment: null,
+        shipment: initialShipment ?? null,
         goods_receipt: null,
       })
       .select("*")
@@ -1365,10 +1465,11 @@ export async function createPurchaseOrder(
       action: "CREATE_PURCHASE_ORDER",
       entityType: "order",
       entityId: inserted.id,
-      summary: `Mengajukan ${inserted.poNumber} (${inserted.volumeTon} ton ${inserted.commodityName} ${inserted.grade}) ke ${inserted.supplierName}.`,
+      summary: `Mengajukan ${inserted.poNumber} (${inserted.volumeTon} ton ${inserted.commodityName} ${inserted.grade}) ke ${inserted.supplierName}${inserted.shipment?.requestedMethod ? ` — preferensi kirim: ${inserted.shipment.requestedMethod}` : ""}.`,
       metadata: {
         poNumber: inserted.poNumber,
         totalValue: inserted.totalValue,
+        requestedMethod: inserted.shipment?.requestedMethod ?? null,
       },
     });
 
@@ -1392,13 +1493,14 @@ export async function createPurchaseOrder(
     supplierName: payload.supplierName || supplierOrg?.name || "Pemasok Mitra",
     commodityId: payload.commodityId,
     commodityName: payload.commodityName || commodity?.name || payload.commodityId,
-    grade: payload.grade || "Grade A",
+    grade: normalizedGrade,
     volumeTon,
     pricePerKg,
     totalValue,
     status: "diajukan",
     createdAt: nowIso(),
     targetDate: payload.targetDate,
+    shipment: initialShipment,
   };
 
   store.purchaseOrders.unshift(order);
@@ -1408,10 +1510,11 @@ export async function createPurchaseOrder(
     action: "CREATE_PURCHASE_ORDER",
     entityType: "order",
     entityId: order.id,
-    summary: `Mengajukan ${order.poNumber} (${order.volumeTon} ton ${order.commodityName} ${order.grade}) ke ${order.supplierName}.`,
+    summary: `Mengajukan ${order.poNumber} (${order.volumeTon} ton ${order.commodityName} ${order.grade}) ke ${order.supplierName}${order.shipment?.requestedMethod ? ` — preferensi kirim: ${order.shipment.requestedMethod}` : ""}.`,
     metadata: {
       poNumber: order.poNumber,
       totalValue: order.totalValue,
+      requestedMethod: order.shipment?.requestedMethod ?? null,
     },
   });
 
@@ -1460,6 +1563,10 @@ export async function updatePurchaseOrder(
     ) {
       const incoming = payload.shipment;
       order.shipment = {
+        requestedMethod:
+          incoming?.requestedMethod ?? order.shipment?.requestedMethod,
+        buyerLogisticsNote:
+          incoming?.buyerLogisticsNote ?? order.shipment?.buyerLogisticsNote,
         method: incoming?.method ?? order.shipment?.method ?? "Armada Sendiri",
         carrierNote:
           incoming?.carrierNote ??
@@ -1609,6 +1716,10 @@ export async function updatePurchaseOrder(
   ) {
     const incoming = payload.shipment;
     order.shipment = {
+      requestedMethod:
+        incoming?.requestedMethod ?? order.shipment?.requestedMethod,
+      buyerLogisticsNote:
+        incoming?.buyerLogisticsNote ?? order.shipment?.buyerLogisticsNote,
       method: incoming?.method ?? order.shipment?.method ?? "Armada Sendiri",
       carrierNote:
         incoming?.carrierNote ??
@@ -2223,6 +2334,179 @@ export async function listSupplierCatalogs(filters?: {
   return structuredClone(rows);
 }
 
+export interface CreateSupplierCatalogPayload {
+  supplierId: string;
+  supplierName?: string;
+  region?: string;
+  distanceKm?: number;
+  commodityId: string;
+  commodityName?: string;
+  grade: string;
+  pricePerKg: number;
+  monthlyCapacityTon: number;
+  availableTon: number;
+  onTimeRate?: number;
+  qualityScore?: number;
+  rating?: number;
+}
+
+export async function createSupplierCatalog(
+  payload: CreateSupplierCatalogPayload,
+  actor?: ActorContext | null
+): Promise<SupplierCatalog> {
+  const normalizedGrade = normalizeGradeLabel(payload.grade || "Grade A");
+  const pricePerKg = Math.max(100, Math.round(Number(payload.pricePerKg)));
+  const monthlyCapacityTon = Math.max(
+    1,
+    Number(payload.monthlyCapacityTon)
+  );
+  const availableTon = Math.max(0, Number(payload.availableTon));
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const [orgRes, cmdRes] = await Promise.all([
+      sb
+        .from("organizations")
+        .select("id, name, region")
+        .eq("id", payload.supplierId)
+        .maybeSingle(),
+      sb
+        .from("commodities")
+        .select("id, name")
+        .eq("id", payload.commodityId)
+        .maybeSingle(),
+    ]);
+
+    throwOnDbError(orgRes.error, "createSupplierCatalog.findOrg");
+    throwOnDbError(cmdRes.error, "createSupplierCatalog.findCommodity");
+
+    const supplierOrg = orgRes.data as {
+      id: string;
+      name: string;
+      region: string;
+    } | null;
+    const commodity = cmdRes.data as { id: string; name: string } | null;
+
+    if (!commodity) {
+      throw new Error(`Komoditas "${payload.commodityId}" tidak ditemukan.`);
+    }
+
+    const region = payload.region?.trim() || supplierOrg?.region || "Jawa Timur";
+    const distanceKm =
+      payload.distanceKm !== undefined && Number(payload.distanceKm) > 0
+        ? Math.round(Number(payload.distanceKm))
+        : estimateDistanceKm(region);
+
+    const catalog: SupplierCatalog = {
+      id: makeId("cat"),
+      supplierId: payload.supplierId,
+      supplierName:
+        payload.supplierName?.trim() || supplierOrg?.name || "Pemasok Mitra",
+      region,
+      distanceKm,
+      commodityId: commodity.id,
+      commodityName: payload.commodityName?.trim() || commodity.name,
+      grade: normalizedGrade,
+      pricePerKg,
+      monthlyCapacityTon,
+      availableTon,
+      onTimeRate: payload.onTimeRate ?? 95,
+      qualityScore: payload.qualityScore ?? 92,
+      rating: payload.rating ?? 4.8,
+    };
+
+    const { data, error } = await sb
+      .from("supplier_catalogs")
+      .insert({
+        id: catalog.id,
+        supplier_id: catalog.supplierId,
+        supplier_name: catalog.supplierName,
+        region: catalog.region,
+        distance_km: catalog.distanceKm,
+        commodity_id: catalog.commodityId,
+        commodity_name: catalog.commodityName,
+        grade: catalog.grade,
+        price_per_kg: catalog.pricePerKg,
+        monthly_capacity_ton: catalog.monthlyCapacityTon,
+        available_ton: catalog.availableTon,
+        on_time_rate: catalog.onTimeRate,
+        quality_score: catalog.qualityScore,
+        rating: catalog.rating,
+      })
+      .select("*")
+      .single();
+    throwOnDbError(error, "createSupplierCatalog.insert");
+
+    const inserted = mapSupplierCatalog(data as DbSupplierCatalogRow);
+    await appendAuditLog({
+      actor,
+      action: "CREATE_CATALOG",
+      entityType: "catalog",
+      entityId: inserted.id,
+      summary: `${inserted.supplierName} menambahkan katalog baru ${inserted.commodityName} (${inserted.grade}) Rp ${inserted.pricePerKg.toLocaleString("id-ID")}/kg, stok ${inserted.availableTon} ton.`,
+      metadata: {
+        commodityId: inserted.commodityId,
+        grade: inserted.grade,
+        pricePerKg: inserted.pricePerKg,
+        availableTon: inserted.availableTon,
+      },
+    });
+
+    return inserted;
+  }
+
+  const store = getStore();
+  const supplierOrg = store.organizations.find(
+    (o) => o.id === payload.supplierId
+  );
+  const commodity = store.commodities.find((c) => c.id === payload.commodityId);
+  if (!commodity) {
+    throw new Error(`Komoditas "${payload.commodityId}" tidak ditemukan.`);
+  }
+
+  const region = payload.region?.trim() || supplierOrg?.region || "Jawa Timur";
+  const distanceKm =
+    payload.distanceKm !== undefined && Number(payload.distanceKm) > 0
+      ? Math.round(Number(payload.distanceKm))
+      : estimateDistanceKm(region);
+
+  const catalog: SupplierCatalog = {
+    id: makeId("cat"),
+    supplierId: payload.supplierId,
+    supplierName:
+      payload.supplierName?.trim() || supplierOrg?.name || "Pemasok Mitra",
+    region,
+    distanceKm,
+    commodityId: commodity.id,
+    commodityName: payload.commodityName?.trim() || commodity.name,
+    grade: normalizedGrade,
+    pricePerKg,
+    monthlyCapacityTon,
+    availableTon,
+    onTimeRate: payload.onTimeRate ?? 95,
+    qualityScore: payload.qualityScore ?? 92,
+    rating: payload.rating ?? 4.8,
+  };
+
+  store.supplierCatalogs.unshift(catalog);
+
+  await appendAuditLog({
+    actor,
+    action: "CREATE_CATALOG",
+    entityType: "catalog",
+    entityId: catalog.id,
+    summary: `${catalog.supplierName} menambahkan katalog baru ${catalog.commodityName} (${catalog.grade}) Rp ${catalog.pricePerKg.toLocaleString("id-ID")}/kg, stok ${catalog.availableTon} ton.`,
+    metadata: {
+      commodityId: catalog.commodityId,
+      grade: catalog.grade,
+      pricePerKg: catalog.pricePerKg,
+      availableTon: catalog.availableTon,
+    },
+  });
+
+  return structuredClone(catalog);
+}
+
 export async function updateSupplierCatalog(
   id: string,
   patch: Partial<
@@ -2260,7 +2544,7 @@ export async function updateSupplierCatalog(
         : current.monthlyCapacityTon;
     const nextGrade =
       patch.grade !== undefined && patch.grade.trim()
-        ? patch.grade.trim()
+        ? normalizeGradeLabel(patch.grade)
         : current.grade;
 
     const { data: updatedRow, error: updErr } = await sb
@@ -2308,7 +2592,7 @@ export async function updateSupplierCatalog(
     catalog.monthlyCapacityTon = Math.max(1, Number(patch.monthlyCapacityTon));
   }
   if (patch.grade !== undefined && patch.grade.trim()) {
-    catalog.grade = patch.grade.trim();
+    catalog.grade = normalizeGradeLabel(patch.grade);
   }
 
   await appendAuditLog({
@@ -2344,11 +2628,13 @@ export async function getCommodityForecasts(commodityId?: string): Promise<{
     let histQuery = sb
       .from("price_history")
       .select("*")
-      .order("date", { ascending: true });
+      .order("date", { ascending: true })
+      .range(0, 2999);
     let foreQuery = sb
       .from("forecasts")
       .select("*")
-      .order("date", { ascending: true });
+      .order("date", { ascending: true })
+      .range(0, 2999);
     let metQuery = sb.from("forecast_metrics").select("*");
 
     if (commodityId) {

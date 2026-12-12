@@ -5,9 +5,14 @@ import type {
 } from "@/types/agronexus";
 
 const GRADE_RANK: Record<string, number> = {
-  "grade a": 3,
+  "grade a": 4,
+  a: 4,
+  "grade b+": 3,
+  "b+": 3,
   "grade b": 2,
+  b: 2,
   "grade c": 1,
+  c: 1,
 };
 
 function getGradeRank(grade: string): number {

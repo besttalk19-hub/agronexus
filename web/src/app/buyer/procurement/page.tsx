@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Loader2,
+  MessageSquare,
   PackageCheck,
   Plus,
   Star,
@@ -43,8 +44,10 @@ import {
   PO_STATUS_META,
 } from "@/lib/format";
 import type {
+  BuyerDeliveryPreference,
   Commodity,
   ProcurementOptimizationResult,
+  PublicUserAccount,
   PurchaseOrder,
   SupplierCatalog,
 } from "@/types/agronexus";
@@ -76,6 +79,9 @@ export default function BuyerProcurementPage() {
   const [optVolumeTon, setOptVolumeTon] = useState<string>("100");
   const [optMaxBudget, setOptMaxBudget] = useState<string>("530000000");
   const [optMinGrade, setOptMinGrade] = useState<string>("Grade A");
+  const [optRequestedMethod, setOptRequestedMethod] =
+    useState<BuyerDeliveryPreference>("Armada Supplier");
+  const [optLogisticsNote, setOptLogisticsNote] = useState<string>("");
   const [optResult, setOptResult] =
     useState<ProcurementOptimizationResult | null>(null);
   const [isApplyingDrafts, setIsApplyingDrafts] = useState(false);
@@ -96,10 +102,22 @@ export default function BuyerProcurementPage() {
 
   const loadData = useCallback(async (preferredPoId?: string | null) => {
     try {
+      const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+      const meData = (await meRes.json()) as {
+        authenticated?: boolean;
+        user?: PublicUserAccount | null;
+      };
+      const buyerOrgId =
+        meData.authenticated && meData.user?.role === "buyer"
+          ? meData.user.orgId
+          : "org-buyer-makmur";
+
       const [cmdRes, catRes, ordRes] = await Promise.all([
         fetch("/api/admin/commodities", { cache: "no-store" }),
         fetch("/api/catalogs", { cache: "no-store" }),
-        fetch("/api/orders", { cache: "no-store" }),
+        fetch(`/api/orders?buyerOrgId=${encodeURIComponent(buyerOrgId)}`, {
+          cache: "no-store",
+        }),
       ]);
       const [cmdData, catData, ordData] = await Promise.all([
         cmdRes.json() as Promise<{ commodities?: Commodity[] }>,
@@ -177,14 +195,20 @@ export default function BuyerProcurementPage() {
   function handleOptCommodityChange(nextId: string) {
     setOptCommodityId(nextId);
     const cmd = commodities.find((c) => c.id === nextId);
-    const defaultTon = DEFAULT_TARGET_TON[nextId] ?? 50;
+    const matchingCatalogs = catalogs.filter((c) => c.commodityId === nextId);
+    const totalAvail = matchingCatalogs.reduce(
+      (acc, item) => acc + item.availableTon,
+      0
+    );
+    const defaultTon =
+      DEFAULT_TARGET_TON[nextId] ??
+      (totalAvail > 0 ? Math.min(20, Math.max(5, Math.floor(totalAvail))) : 20);
     const defaultBudget = cmd
       ? Math.round(defaultTon * 1000 * cmd.referencePricePerKg * 1.04)
       : 300_000_000;
     setOptVolumeTon(String(defaultTon));
     setOptMaxBudget(String(defaultBudget));
 
-    const matchingCatalogs = catalogs.filter((c) => c.commodityId === nextId);
     setOptResult(
       optimizeProcurement(matchingCatalogs, defaultTon, defaultBudget, optMinGrade)
     );
@@ -226,6 +250,8 @@ export default function BuyerProcurementPage() {
             volumeTon: alloc.allocatedTon,
             pricePerKg: alloc.pricePerKg,
             targetDate: "2026-12-18",
+            requestedMethod: optRequestedMethod,
+            buyerLogisticsNote: optLogisticsNote.trim() || undefined,
           }),
         });
         const payload = (await res.json()) as {
@@ -430,6 +456,7 @@ export default function BuyerProcurementPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="Grade A">Grade A</SelectItem>
+                  <SelectItem value="Grade B+">Minimal Grade B+</SelectItem>
                   <SelectItem value="Grade B">Minimal Grade B</SelectItem>
                   <SelectItem value="Grade C">Minimal Grade C</SelectItem>
                 </SelectContent>
@@ -494,6 +521,58 @@ export default function BuyerProcurementPage() {
                     </span>
                   )}
                 </Button>
+              </div>
+
+              {/* Logistics Preference for Generated Draft POs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-sm border border-border bg-card p-3.5">
+                <div className="flex flex-col gap-1.5">
+                  <Label
+                    htmlFor="opt-delivery-pref"
+                    className="text-xs font-medium"
+                  >
+                    Preferensi Pengiriman / Kendaraan (untuk Draft PO)
+                  </Label>
+                  <Select
+                    value={optRequestedMethod}
+                    onValueChange={(v) =>
+                      setOptRequestedMethod(v as BuyerDeliveryPreference)
+                    }
+                  >
+                    <SelectTrigger
+                      id="opt-delivery-pref"
+                      className="h-9 w-full rounded-sm bg-card border-border text-xs"
+                    >
+                      <SelectValue placeholder="Pilih metode" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Armada Supplier">
+                        Armada Supplier
+                      </SelectItem>
+                      <SelectItem value="Diambil Pembeli">
+                        Diambil Pembeli
+                      </SelectItem>
+                      <SelectItem value="Ekspedisi Luar">
+                        Ekspedisi Luar
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label
+                    htmlFor="opt-logistics-note"
+                    className="text-xs font-medium"
+                  >
+                    Catatan Koordinasi Logistik Pembeli (Opsional)
+                  </Label>
+                  <Input
+                    id="opt-logistics-note"
+                    type="text"
+                    value={optLogisticsNote}
+                    onChange={(e) => setOptLogisticsNote(e.target.value)}
+                    placeholder="Alamat gudang tujuan, jam bongkar, atau kontak PIC"
+                    className="h-9 rounded-sm bg-card border-border text-xs"
+                  />
+                </div>
               </div>
 
               {/* 3 Summary Metrics */}
@@ -651,6 +730,16 @@ export default function BuyerProcurementPage() {
               <div className="p-6 text-center text-xs text-muted-foreground">
                 Memuat daftar Purchase Order...
               </div>
+            ) : orders.length === 0 ? (
+              <div className="p-6 text-center flex flex-col items-center gap-2">
+                <p className="text-xs font-medium text-foreground">
+                  Belum ada Purchase Order
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  Buat Draft PO manual atau terapkan hasil optimasi Smart
+                  Procurement di atas.
+                </p>
+              </div>
             ) : (
               <div className="flex flex-col divide-y divide-border max-h-[560px] overflow-y-auto">
                 {orders.map((po) => {
@@ -781,12 +870,44 @@ export default function BuyerProcurementPage() {
                   </div>
                 </div>
 
+                {/* Buyer Delivery Preference Card */}
+                {(selectedPo.shipment?.requestedMethod ||
+                  selectedPo.shipment?.buyerLogisticsNote) && (
+                  <div className="rounded-sm border border-primary/25 bg-primary-container/30 p-3.5 flex flex-col gap-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-primary-container">
+                        <MessageSquare
+                          className="w-3.5 h-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Preferensi Pengiriman Pembeli</span>
+                      </span>
+                      {selectedPo.shipment.requestedMethod && (
+                        <Badge
+                          variant="secondary"
+                          className="rounded-full bg-card border border-primary/25 text-on-primary-container text-[11px]"
+                        >
+                          {selectedPo.shipment.requestedMethod}
+                        </Badge>
+                      )}
+                    </div>
+                    {selectedPo.shipment.buyerLogisticsNote && (
+                      <p className="text-xs text-on-surface-subtle">
+                        Catatan Koordinasi:{" "}
+                        <span className="text-foreground">
+                          {selectedPo.shipment.buyerLogisticsNote}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 {/* Self-Reported Shipment Info */}
                 <div className="rounded-sm border border-border bg-background p-4 flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
                       <Truck className="w-4 h-4 text-primary" aria-hidden="true" />
-                      <span>Informasi Pengiriman Mandiri (Supplier)</span>
+                      <span>Informasi Pengiriman Aktual (Supplier)</span>
                     </span>
                     {selectedPo.status === "dikirim" && (
                       <Button
@@ -802,18 +923,23 @@ export default function BuyerProcurementPage() {
                     )}
                   </div>
 
-                  {selectedPo.shipment ? (
+                  {selectedPo.shipment?.method ||
+                  selectedPo.shipment?.dispatchedAt ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">
                       <div>
                         <p className="text-muted-foreground">Metode Pengiriman</p>
                         <p className="font-medium text-foreground mt-0.5">
-                          {selectedPo.shipment.method}
+                          {selectedPo.shipment.method ?? "Armada Sendiri"}
                         </p>
                       </div>
                       <div>
                         <p className="text-muted-foreground">Estimasi Tiba</p>
                         <p className="font-medium text-foreground tabular-nums mt-0.5">
-                          {formatDateTimeId(selectedPo.shipment.estimatedArrival)}
+                          {selectedPo.shipment.estimatedArrival
+                            ? formatDateTimeId(
+                                selectedPo.shipment.estimatedArrival
+                              )
+                            : formatDateId(selectedPo.targetDate)}
                         </p>
                       </div>
                       <div className="sm:col-span-2">
@@ -821,7 +947,7 @@ export default function BuyerProcurementPage() {
                           Catatan Armada / Resi Ekspedisi
                         </p>
                         <p className="font-medium text-foreground mt-0.5">
-                          {selectedPo.shipment.carrierNote}
+                          {selectedPo.shipment.carrierNote ?? "—"}
                         </p>
                       </div>
                       {selectedPo.shipment.actualArrival && (
@@ -837,8 +963,8 @@ export default function BuyerProcurementPage() {
                     </div>
                   ) : (
                     <p className="text-xs text-muted-foreground">
-                      Belum ada informasi pengiriman dari pemasok. Menunggu
-                      konfirmasi dan jadwal keberangkatan armada.
+                      Belum ada informasi keberangkatan dari pemasok. Menunggu
+                      konfirmasi dan input pelacakan pengiriman oleh pemasok.
                     </p>
                   )}
                 </div>
@@ -898,6 +1024,7 @@ export default function BuyerProcurementPage() {
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="Grade A">Grade A</SelectItem>
+                            <SelectItem value="Grade B+">Grade B+</SelectItem>
                             <SelectItem value="Grade B">Grade B</SelectItem>
                             <SelectItem value="Grade C">Grade C</SelectItem>
                           </SelectContent>
@@ -1015,9 +1142,23 @@ export default function BuyerProcurementPage() {
                 )}
               </>
             ) : (
-              <p className="text-xs text-muted-foreground">
-                Pilih Purchase Order dari daftar untuk melihat rincian.
-              </p>
+              <div className="py-6 text-center flex flex-col items-center gap-2.5">
+                <p className="text-sm font-semibold text-foreground">
+                  Belum ada Purchase Order aktif
+                </p>
+                <p className="text-xs text-muted-foreground max-w-sm">
+                  Ajukan PO pertama Anda dari tombol di bawah atau gunakan
+                  optimasi Smart Procurement untuk membuat alokasi otomatis.
+                </p>
+                <Button
+                  type="button"
+                  onClick={() => setCreateOrderOpen(true)}
+                  className="h-9 px-3.5 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium gap-1.5 mt-1"
+                >
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Buat Draft PO</span>
+                </Button>
+              </div>
             )}
           </article>
         </section>

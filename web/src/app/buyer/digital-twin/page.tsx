@@ -53,6 +53,7 @@ import type {
   Commodity,
   DigitalTwinResult,
   InventoryItem,
+  PublicUserAccount,
 } from "@/types/agronexus";
 
 const DEFAULT_BASELINES: Record<string, { volumeTon: number; pricePerKg: number }> = {
@@ -102,9 +103,21 @@ export default function BuyerDigitalTwinPage() {
     let active = true;
     async function loadBase() {
       try {
+        const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+        const meData = (await meRes.json()) as {
+          authenticated?: boolean;
+          user?: PublicUserAccount | null;
+        };
+        const buyerOrgId =
+          meData.authenticated && meData.user?.role === "buyer"
+            ? meData.user.orgId
+            : "org-buyer-makmur";
+
         const [cmdRes, invRes] = await Promise.all([
           fetch("/api/admin/commodities", { cache: "no-store" }),
-          fetch("/api/inventory", { cache: "no-store" }),
+          fetch(`/api/inventory?orgId=${encodeURIComponent(buyerOrgId)}`, {
+            cache: "no-store",
+          }),
         ]);
         const [cmdData, invData] = await Promise.all([
           cmdRes.json() as Promise<{ commodities?: Commodity[] }>,
@@ -140,7 +153,7 @@ export default function BuyerDigitalTwinPage() {
 
   const baselineConfig = useMemo(() => {
     const preset = DEFAULT_BASELINES[commodityId] ?? {
-      volumeTon: 40,
+      volumeTon: 25,
       pricePerKg: 10000,
     };
     return {
@@ -360,7 +373,7 @@ export default function BuyerDigitalTwinPage() {
                 </SelectTrigger>
                 <SelectContent>
                   {commodities.map((c) => {
-                    const baseVol = DEFAULT_BASELINES[c.id]?.volumeTon ?? 40;
+                    const baseVol = DEFAULT_BASELINES[c.id]?.volumeTon ?? 25;
                     const baseCost = Math.round(
                       baseVol * 1000 * c.referencePricePerKg
                     );

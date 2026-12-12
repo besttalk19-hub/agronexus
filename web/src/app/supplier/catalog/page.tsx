@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Loader2,
   Pencil,
+  Plus,
   Star,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
@@ -46,16 +47,38 @@ import {
   formatNumberId,
   formatPercentId,
 } from "@/lib/format";
+import { normalizeGradeLabel } from "@/lib/services/time-series-generator";
 import type {
+  Commodity,
   PublicUserAccount,
   PurchaseOrder,
   SupplierCatalog,
 } from "@/types/agronexus";
 
+const BASE_GRADE_OPTIONS = ["Grade A", "Grade B+", "Grade B", "Grade C"];
+
 export default function SupplierCatalogPage() {
+  const [supplierOrgId, setSupplierOrgId] = useState<string>("org-sup-blitar");
+  const [supplierOrgName, setSupplierOrgName] = useState<string>(
+    "Koperasi Agribisnis Blitar"
+  );
+  const [supplierRegion, setSupplierRegion] = useState<string>("Blitar");
+
   const [catalogs, setCatalogs] = useState<SupplierCatalog[]>([]);
+  const [commodities, setCommodities] = useState<Commodity[]>([]);
   const [evaluatedOrders, setEvaluatedOrders] = useState<PurchaseOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Add New Catalog Product Dialog State
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const [addCommodityId, setAddCommodityId] = useState<string>("");
+  const [addGrade, setAddGrade] = useState<string>("Grade A");
+  const [addPricePerKg, setAddPricePerKg] = useState<string>("");
+  const [addMonthlyCapacity, setAddMonthlyCapacity] = useState<string>("25");
+  const [addAvailableTon, setAddAvailableTon] = useState<string>("15");
+  const [addRegion, setAddRegion] = useState<string>("");
+  const [addDistanceKm, setAddDistanceKm] = useState<string>("");
+  const [isAdding, setIsAdding] = useState(false);
 
   // Edit Catalog Dialog State
   const [editingCatalog, setEditingCatalog] = useState<SupplierCatalog | null>(
@@ -77,30 +100,41 @@ export default function SupplierCatalogPage() {
         authenticated?: boolean;
         user?: PublicUserAccount | null;
       };
-      const supplierId =
-        meData.authenticated && meData.user?.role === "supplier"
-          ? meData.user.orgId
-          : "org-sup-blitar";
+      const isSupplierSession =
+        meData.authenticated && meData.user?.role === "supplier";
+      const supplierId = isSupplierSession
+        ? meData.user!.orgId
+        : "org-sup-blitar";
+      const orgName = isSupplierSession
+        ? meData.user!.orgName
+        : "Koperasi Agribisnis Blitar";
+      const region = isSupplierSession ? meData.user!.region : "Blitar";
 
-      const [catRes, ordRes] = await Promise.all([
+      setSupplierOrgId(supplierId);
+      setSupplierOrgName(orgName);
+      setSupplierRegion(region);
+
+      const [catRes, ordRes, cmdRes] = await Promise.all([
         fetch(`/api/catalogs?supplierId=${encodeURIComponent(supplierId)}`, {
           cache: "no-store",
         }),
         fetch(`/api/orders?supplierOrgId=${encodeURIComponent(supplierId)}`, {
           cache: "no-store",
         }),
+        fetch("/api/admin/commodities", { cache: "no-store" }),
       ]);
 
-      const [catData, ordData] = await Promise.all([
+      const [catData, ordData, cmdData] = await Promise.all([
         catRes.json() as Promise<{ catalogs?: SupplierCatalog[] }>,
         ordRes.json() as Promise<{ orders?: PurchaseOrder[] }>,
+        cmdRes.json() as Promise<{ commodities?: Commodity[] }>,
       ]);
 
       setCatalogs(catData.catalogs ?? []);
+      setCommodities(cmdData.commodities ?? []);
       setEvaluatedOrders(
         (ordData.orders ?? []).filter(
-          (o) =>
-            o.status === "dievaluasi" || Boolean(o.goodsReceipt)
+          (o) => o.status === "dievaluasi" || Boolean(o.goodsReceipt)
         )
       );
     } finally {
@@ -113,19 +147,149 @@ export default function SupplierCatalogPage() {
   }, [loadData]);
 
   const performanceSummary = useMemo(() => {
-    if (catalogs.length === 0) {
-      return { otdRate: 95.8, qualityScore: 93, avgRating: 4.8 };
+    const rated = evaluatedOrders
+      .map((o) => o.goodsReceipt?.rating)
+      .filter((r): r is number => typeof r === "number");
+
+    if (catalogs.length === 0 && rated.length === 0) {
+      return {
+        hasData: false,
+        otdRate: 0,
+        qualityScore: 0,
+        avgRating: 0,
+      };
     }
-    const otdSum = catalogs.reduce((acc, c) => acc + c.onTimeRate, 0);
-    const qualSum = catalogs.reduce((acc, c) => acc + c.qualityScore, 0);
-    const ratingSum = catalogs.reduce((acc, c) => acc + c.rating, 0);
+
+    const otdRate =
+      catalogs.length > 0
+        ? Math.round(
+            (catalogs.reduce((acc, c) => acc + c.onTimeRate, 0) /
+              catalogs.length) *
+              10
+          ) / 10
+        : 95;
+    const qualityScore =
+      catalogs.length > 0
+        ? Math.round(
+            (catalogs.reduce((acc, c) => acc + c.qualityScore, 0) /
+              catalogs.length) *
+              10
+          ) / 10
+        : 92;
+    const avgRating =
+      rated.length > 0
+        ? Math.round(
+            (rated.reduce((acc, v) => acc + v, 0) / rated.length) * 10
+          ) / 10
+        : Math.round(
+            (catalogs.reduce((acc, c) => acc + c.rating, 0) /
+              Math.max(1, catalogs.length)) *
+              10
+          ) / 10;
 
     return {
-      otdRate: Math.round((otdSum / catalogs.length) * 10) / 10,
-      qualityScore: Math.round((qualSum / catalogs.length) * 10) / 10,
-      avgRating: Math.round((ratingSum / catalogs.length) * 10) / 10,
+      hasData: true,
+      otdRate,
+      qualityScore,
+      avgRating,
     };
-  }, [catalogs]);
+  }, [catalogs, evaluatedOrders]);
+
+  const selectedAddCommodity = useMemo(
+    () => commodities.find((c) => c.id === addCommodityId) ?? commodities[0],
+    [commodities, addCommodityId]
+  );
+
+  const addGradeOptions = useMemo(() => {
+    const cmdGrades = (selectedAddCommodity?.grades ?? []).map(
+      normalizeGradeLabel
+    );
+    return Array.from(new Set([...cmdGrades, ...BASE_GRADE_OPTIONS]));
+  }, [selectedAddCommodity]);
+
+  function openAddDialog() {
+    const defaultCmd = commodities[0];
+    setAddCommodityId(defaultCmd?.id ?? "");
+    const firstGrade = defaultCmd?.grades?.[0]
+      ? normalizeGradeLabel(defaultCmd.grades[0])
+      : "Grade A";
+    setAddGrade(firstGrade);
+    setAddPricePerKg(
+      defaultCmd ? String(defaultCmd.referencePricePerKg) : "10000"
+    );
+    setAddMonthlyCapacity("25");
+    setAddAvailableTon("15");
+    setAddRegion(supplierRegion || "Malang");
+    setAddDistanceKm("");
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    setAddDialogOpen(true);
+  }
+
+  function handleAddCommodityChange(nextId: string) {
+    setAddCommodityId(nextId);
+    const cmd = commodities.find((c) => c.id === nextId);
+    if (cmd) {
+      setAddPricePerKg(String(cmd.referencePricePerKg));
+      if (cmd.grades.length > 0) {
+        setAddGrade(normalizeGradeLabel(cmd.grades[0]));
+      }
+    }
+  }
+
+  async function handleCreateCatalog(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const resolvedCommodityId = addCommodityId || selectedAddCommodity?.id;
+    if (!resolvedCommodityId) {
+      setErrorMsg("Pilih komoditas terlebih dahulu.");
+      return;
+    }
+
+    setIsAdding(true);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+
+    try {
+      const res = await fetch("/api/catalogs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          supplierId: supplierOrgId,
+          supplierName: supplierOrgName,
+          commodityId: resolvedCommodityId,
+          commodityName: selectedAddCommodity?.name,
+          grade: addGrade,
+          pricePerKg: Number(addPricePerKg),
+          monthlyCapacityTon: Number(addMonthlyCapacity),
+          availableTon: Number(addAvailableTon),
+          region: addRegion.trim() || supplierRegion,
+          distanceKm: addDistanceKm.trim()
+            ? Number(addDistanceKm)
+            : undefined,
+        }),
+      });
+      const payload = (await res.json()) as {
+        catalog?: SupplierCatalog;
+        error?: string;
+      };
+      if (!res.ok || !payload.catalog) {
+        setErrorMsg(
+          payload.error || "Gagal menambahkan produk katalog baru."
+        );
+        return;
+      }
+
+      setFeedbackMsg(
+        `Produk katalog "${payload.catalog.commodityName} (${payload.catalog.grade})" berhasil ditambahkan ke ${payload.catalog.supplierName} dan langsung tampil di Smart Business Matching & Smart Procurement Pembeli.`
+      );
+      setAddDialogOpen(false);
+      await loadData();
+    } catch {
+      setErrorMsg("Gagal terhubung ke server katalog.");
+    } finally {
+      setIsAdding(false);
+    }
+  }
 
   function openEditDialog(cat: SupplierCatalog) {
     setEditingCatalog(cat);
@@ -183,13 +347,23 @@ export default function SupplierCatalogPage() {
       title="Katalog Kapasitas & Evaluasi Kinerja"
       subtitle="Portal Supplier • Kelola harga penawaran, stok tersedia, dan pantau penilaian pembeli"
       headerAction={
-        <Link
-          href="/supplier/surplus"
-          className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium whitespace-nowrap"
-        >
-          <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Kelola Surplus Saya</span>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/supplier/surplus"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-sm border border-border bg-card hover:bg-surface-subtle text-foreground text-xs font-medium whitespace-nowrap"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Surplus Saya</span>
+          </Link>
+          <Button
+            type="button"
+            onClick={openAddDialog}
+            className="h-9 px-3.5 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium gap-1.5 whitespace-nowrap"
+          >
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Tambah Produk Katalog</span>
+          </Button>
+        </div>
       }
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-4">
@@ -219,12 +393,23 @@ export default function SupplierCatalogPage() {
                 mesin Smart Business Matching &amp; Smart Procurement Pembeli.
               </p>
             </div>
-            <Badge
-              variant="secondary"
-              className="rounded-full bg-surface-subtle text-on-surface-subtle border-0 text-xs tabular-nums"
-            >
-              {catalogs.length} Komoditas Aktif
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge
+                variant="secondary"
+                className="rounded-full bg-surface-subtle text-on-surface-subtle border-0 text-xs tabular-nums"
+              >
+                {catalogs.length} Komoditas Aktif
+              </Badge>
+              <Button
+                type="button"
+                size="sm"
+                onClick={openAddDialog}
+                className="h-8 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium gap-1"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tambah Produk</span>
+              </Button>
+            </div>
           </div>
 
           {isLoading ? (
@@ -232,8 +417,23 @@ export default function SupplierCatalogPage() {
               Memuat katalog komoditas Anda...
             </div>
           ) : catalogs.length === 0 ? (
-            <div className="p-8 text-center text-xs text-muted-foreground">
-              Belum ada item katalog terdaftar untuk pemasok ini.
+            <div className="p-8 text-center flex flex-col items-center gap-3">
+              <p className="text-sm font-semibold text-foreground">
+                Katalog produk Anda masih kosong
+              </p>
+              <p className="text-xs text-muted-foreground max-w-md">
+                Tambahkan komoditas pertama Anda beserta grade mutu, harga per
+                kg, dan stok tersedia agar organisasi Anda langsung muncul pada
+                pencarian Smart Business Matching Pembeli.
+              </p>
+              <Button
+                type="button"
+                onClick={openAddDialog}
+                className="h-9 px-4 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium gap-1.5"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tambah Produk Katalog</span>
+              </Button>
             </div>
           ) : (
             <>
@@ -419,15 +619,19 @@ export default function SupplierCatalogPage() {
                   On-Time Delivery Rate
                 </span>
                 <span className="font-semibold text-primary tabular-nums">
-                  {formatPercentId(performanceSummary.otdRate, 1)}
+                  {performanceSummary.hasData
+                    ? formatPercentId(performanceSummary.otdRate, 1)
+                    : "—"}
                 </span>
               </div>
               <Progress
-                value={performanceSummary.otdRate}
+                value={performanceSummary.hasData ? performanceSummary.otdRate : 0}
                 className="h-2 bg-surface-subtle"
               />
               <p className="text-[11px] text-muted-foreground">
-                Di atas ambang SLA AgroNexus (90,0%)
+                {performanceSummary.hasData
+                  ? "Di atas ambang SLA AgroNexus (90,0%)"
+                  : "Menunggu riwayat pengiriman pertama"}
               </p>
             </div>
 
@@ -437,11 +641,17 @@ export default function SupplierCatalogPage() {
                   Quality Acceptance Score
                 </span>
                 <span className="font-semibold text-primary tabular-nums">
-                  {formatNumberId(performanceSummary.qualityScore, 1)} / 100
+                  {performanceSummary.hasData
+                    ? `${formatNumberId(performanceSummary.qualityScore, 1)} / 100`
+                    : "—"}
                 </span>
               </div>
               <Progress
-                value={performanceSummary.qualityScore}
+                value={
+                  performanceSummary.hasData
+                    ? performanceSummary.qualityScore
+                    : 0
+                }
                 className="h-2 bg-surface-subtle"
               />
               <p className="text-[11px] text-muted-foreground">
@@ -455,12 +665,16 @@ export default function SupplierCatalogPage() {
               </span>
               <div className="flex items-center gap-2">
                 <span className="text-2xl font-semibold text-foreground tabular-nums">
-                  {formatNumberId(performanceSummary.avgRating, 1)} / 5,0
+                  {performanceSummary.hasData
+                    ? `${formatNumberId(performanceSummary.avgRating, 1)} / 5,0`
+                    : "—"}
                 </span>
-                <Star
-                  className="w-5 h-5 text-warning fill-warning"
-                  aria-hidden="true"
-                />
+                {performanceSummary.hasData && (
+                  <Star
+                    className="w-5 h-5 text-warning fill-warning"
+                    aria-hidden="true"
+                  />
+                )}
               </div>
               <p className="text-[11px] text-muted-foreground">
                 Dari {evaluatedOrders.length} ulasan PO terverifikasi
@@ -578,6 +792,7 @@ export default function SupplierCatalogPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Grade A">Grade A</SelectItem>
+                    <SelectItem value="Grade B+">Grade B+</SelectItem>
                     <SelectItem value="Grade B">Grade B</SelectItem>
                     <SelectItem value="Grade C">Grade C</SelectItem>
                   </SelectContent>
@@ -641,6 +856,196 @@ export default function SupplierCatalogPage() {
                   </>
                 ) : (
                   <span>Simpan Katalog</span>
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      {/* Add New Catalog Product Dialog */}
+      <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
+        <DialogContent className="sm:max-w-[500px] bg-card border-border rounded-lg">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Tambah Produk Katalog Baru
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Produk yang ditambahkan tersimpan ke database dan langsung muncul
+              di pencarian Smart Business Matching serta optimasi Smart
+              Procurement Pembeli.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form
+            onSubmit={handleCreateCatalog}
+            className="flex flex-col gap-3.5"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-cmd" className="text-xs font-medium">
+                  Komoditas Master
+                </Label>
+                <Select
+                  value={addCommodityId || selectedAddCommodity?.id || ""}
+                  onValueChange={handleAddCommodityChange}
+                >
+                  <SelectTrigger
+                    id="add-cat-cmd"
+                    className="h-9 w-full rounded-sm bg-card border-border text-sm"
+                  >
+                    <SelectValue placeholder="Pilih komoditas" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {commodities.map((c) => (
+                      <SelectItem key={c.id} value={c.id}>
+                        {c.name} ({c.code})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-grade" className="text-xs font-medium">
+                  Grade Mutu
+                </Label>
+                <Select value={addGrade} onValueChange={setAddGrade}>
+                  <SelectTrigger
+                    id="add-cat-grade"
+                    className="h-9 w-full rounded-sm bg-card border-border text-sm"
+                  >
+                    <SelectValue placeholder="Pilih grade" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {addGradeOptions.map((g) => (
+                      <SelectItem key={g} value={g}>
+                        {g}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-price" className="text-xs font-medium">
+                  Harga (Rp/kg)
+                </Label>
+                <Input
+                  id="add-cat-price"
+                  type="number"
+                  step="50"
+                  min="500"
+                  required
+                  value={addPricePerKg}
+                  onChange={(e) => setAddPricePerKg(e.target.value)}
+                  placeholder="14000"
+                  className="h-9 rounded-sm bg-card border-border text-sm tabular-nums"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-cap" className="text-xs font-medium">
+                  Kapasitas / Bln (Ton)
+                </Label>
+                <Input
+                  id="add-cat-cap"
+                  type="number"
+                  step="1"
+                  min="1"
+                  required
+                  value={addMonthlyCapacity}
+                  onChange={(e) => setAddMonthlyCapacity(e.target.value)}
+                  className="h-9 rounded-sm bg-card border-border text-sm tabular-nums"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-avail" className="text-xs font-medium">
+                  Stok Tersedia (Ton)
+                </Label>
+                <Input
+                  id="add-cat-avail"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  required
+                  value={addAvailableTon}
+                  onChange={(e) => setAddAvailableTon(e.target.value)}
+                  className="h-9 rounded-sm bg-card border-border text-sm tabular-nums"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-region" className="text-xs font-medium">
+                  Wilayah Sentra
+                </Label>
+                <Input
+                  id="add-cat-region"
+                  type="text"
+                  required
+                  value={addRegion}
+                  onChange={(e) => setAddRegion(e.target.value)}
+                  placeholder="contoh: Malang"
+                  className="h-9 rounded-sm bg-card border-border text-sm"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="add-cat-dist" className="text-xs font-medium">
+                  Jarak ke Hub Surabaya (km, opsional)
+                </Label>
+                <Input
+                  id="add-cat-dist"
+                  type="number"
+                  min="1"
+                  value={addDistanceKm}
+                  onChange={(e) => setAddDistanceKm(e.target.value)}
+                  placeholder="Otomatis dari wilayah"
+                  className="h-9 rounded-sm bg-card border-border text-sm tabular-nums"
+                />
+              </div>
+            </div>
+
+            {selectedAddCommodity && (
+              <div className="rounded-sm border border-border bg-background px-3 py-2 flex items-center justify-between text-xs tabular-nums">
+                <span className="text-muted-foreground">
+                  Referensi Pasar {selectedAddCommodity.name}
+                </span>
+                <span className="font-semibold text-foreground">
+                  {formatIdr(selectedAddCommodity.referencePricePerKg)}/
+                  {selectedAddCommodity.unit}
+                </span>
+              </div>
+            )}
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAddDialogOpen(false)}
+                className="rounded-sm border-border"
+              >
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                disabled={isAdding || commodities.length === 0}
+                className="rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground"
+              >
+                {isAdding ? (
+                  <>
+                    <Loader2
+                      className="w-3.5 h-3.5 animate-spin mr-1.5"
+                      aria-hidden="true"
+                    />
+                    <span>Menyimpan...</span>
+                  </>
+                ) : (
+                  <span>Tambahkan ke Katalog</span>
                 )}
               </Button>
             </DialogFooter>

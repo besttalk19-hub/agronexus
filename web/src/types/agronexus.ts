@@ -76,12 +76,19 @@ export type ShipmentMethod =
   | "Diambil Pembeli"
   | "Ekspedisi Luar";
 
+export type BuyerDeliveryPreference =
+  | "Armada Supplier"
+  | "Diambil Pembeli"
+  | "Ekspedisi Luar";
+
 export interface PurchaseOrderShipment {
-  method: ShipmentMethod;
-  carrierNote: string;
-  estimatedArrival: string;
+  method?: ShipmentMethod;
+  carrierNote?: string;
+  estimatedArrival?: string;
   dispatchedAt?: string;
   actualArrival?: string;
+  requestedMethod?: BuyerDeliveryPreference;
+  buyerLogisticsNote?: string;
 }
 
 export interface PurchaseOrderGoodsReceipt {

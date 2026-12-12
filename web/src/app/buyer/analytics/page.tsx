@@ -479,7 +479,7 @@ export default function BuyerAnalyticsPage() {
                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <ComposedChart
                       data={chartRows}
-                      margin={{ top: 10, right: 10, left: 4, bottom: 4 }}
+                      margin={{ top: 18, right: 10, left: 4, bottom: 4 }}
                     >
                       <CartesianGrid stroke="#E2E8F0" vertical={false} />
                       <XAxis
@@ -595,7 +595,7 @@ export default function BuyerAnalyticsPage() {
                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <ComposedChart
                       data={chartRows}
-                      margin={{ top: 10, right: 8, left: 0, bottom: 4 }}
+                      margin={{ top: 18, right: 8, left: 0, bottom: 4 }}
                     >
                       <CartesianGrid stroke="#E2E8F0" vertical={false} />
                       <XAxis

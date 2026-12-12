@@ -21,7 +21,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatIdr } from "@/lib/format";
-import type { PurchaseOrder, SupplierCatalog } from "@/types/agronexus";
+import type {
+  BuyerDeliveryPreference,
+  PurchaseOrder,
+  SupplierCatalog,
+} from "@/types/agronexus";
 
 export interface CreateOrderDialogProps {
   open: boolean;
@@ -58,6 +62,9 @@ function CreateOrderForm({
     initialVolumeTon && initialVolumeTon > 0 ? String(initialVolumeTon) : "15"
   );
   const [targetDate, setTargetDate] = useState<string>("2026-12-16");
+  const [requestedMethod, setRequestedMethod] =
+    useState<BuyerDeliveryPreference>("Armada Supplier");
+  const [buyerLogisticsNote, setBuyerLogisticsNote] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -97,6 +104,8 @@ function CreateOrderForm({
           volumeTon: numericVolume,
           pricePerKg: activeCatalog.pricePerKg,
           targetDate,
+          requestedMethod,
+          buyerLogisticsNote: buyerLogisticsNote.trim() || undefined,
         }),
       });
 
@@ -221,6 +230,44 @@ function CreateOrderForm({
           </div>
         </div>
 
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="po-delivery-pref" className="text-xs font-medium">
+            Preferensi Pengiriman / Kendaraan
+          </Label>
+          <Select
+            value={requestedMethod}
+            onValueChange={(v) =>
+              setRequestedMethod(v as BuyerDeliveryPreference)
+            }
+          >
+            <SelectTrigger
+              id="po-delivery-pref"
+              className="w-full h-10 rounded-sm bg-card border-border text-sm"
+            >
+              <SelectValue placeholder="Pilih preferensi pengiriman" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Armada Supplier">Armada Supplier</SelectItem>
+              <SelectItem value="Diambil Pembeli">Diambil Pembeli</SelectItem>
+              <SelectItem value="Ekspedisi Luar">Ekspedisi Luar</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="po-logistics-note" className="text-xs font-medium">
+            Catatan Pengiriman &amp; Kontak Koordinasi Pembeli
+          </Label>
+          <Input
+            id="po-logistics-note"
+            type="text"
+            value={buyerLogisticsNote}
+            onChange={(e) => setBuyerLogisticsNote(e.target.value)}
+            placeholder="Alamat gudang tujuan, jadwal bongkar muat, atau no. WA PIC"
+            className="h-10 rounded-sm bg-card border-border text-sm"
+          />
+        </div>
+
         <div className="rounded-sm border border-border bg-surface-subtle px-3.5 py-2.5 flex items-center justify-between">
           <span className="text-xs font-medium text-on-surface-subtle">
             Estimasi Nilai PO
@@ -269,7 +316,7 @@ export function CreateOrderDialog({
 }: CreateOrderDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] bg-card border-border rounded-lg">
+      <DialogContent className="sm:max-w-[520px] bg-card border-border rounded-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-foreground">
             Buat Permintaan Penawaran (RFQ) / Purchase Order

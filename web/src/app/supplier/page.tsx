@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Loader2,
+  MessageSquare,
+  Plus,
   Star,
   Store,
   Truck,
@@ -39,11 +41,30 @@ import {
   PO_STATUS_META,
 } from "@/lib/format";
 import type {
+  BuyerDeliveryPreference,
   PublicUserAccount,
   PurchaseOrder,
   PurchaseOrderStatus,
   ShipmentMethod,
 } from "@/types/agronexus";
+
+function mapPreferenceToShipmentMethod(
+  pref?: BuyerDeliveryPreference
+): ShipmentMethod {
+  if (pref === "Diambil Pembeli") return "Diambil Pembeli";
+  if (pref === "Ekspedisi Luar") return "Ekspedisi Luar";
+  return "Armada Sendiri";
+}
+
+function defaultCarrierNoteForMethod(method: ShipmentMethod): string {
+  if (method === "Diambil Pembeli") {
+    return "Barang siap muat di gudang pemasok sesuai jadwal pengambilan pembeli";
+  }
+  if (method === "Ekspedisi Luar") {
+    return "Pengiriman via ekspedisi kargo mitra (resi menyusul)";
+  }
+  return "Truk Fuso Box AG 8421 KB — Supir Pak Darmanto";
+}
 
 const SUPPLIER_STEPS = [
   { key: "masuk", label: "1. PO Masuk" },
@@ -95,6 +116,22 @@ export default function SupplierOrdersPage() {
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const syncShipmentFormFromPo = useCallback((po: PurchaseOrder | null) => {
+    if (!po) return;
+    const resolvedMethod =
+      po.shipment?.method ??
+      mapPreferenceToShipmentMethod(po.shipment?.requestedMethod);
+    setShipmentMethod(resolvedMethod);
+    setCarrierNote(
+      po.shipment?.carrierNote || defaultCarrierNoteForMethod(resolvedMethod)
+    );
+    setEstimatedArrival(
+      po.shipment?.estimatedArrival
+        ? po.shipment.estimatedArrival.slice(0, 16)
+        : `${po.targetDate}T14:00`
+    );
+  }, []);
+
   const loadOrders = useCallback(
     async (preferredPoId?: string | null) => {
       try {
@@ -120,24 +157,34 @@ export default function SupplierOrdersPage() {
         const fetched = ordersData.orders ?? [];
         setOrders(fetched);
 
+        let nextSelected: PurchaseOrder | null = null;
         setSelectedPoId((prev) => {
           if (preferredPoId && fetched.some((o) => o.id === preferredPoId)) {
+            nextSelected =
+              fetched.find((o) => o.id === preferredPoId) ?? null;
             return preferredPoId;
           }
           if (prev && fetched.some((o) => o.id === prev)) {
+            nextSelected = fetched.find((o) => o.id === prev) ?? null;
             return prev;
           }
           const actionable =
             fetched.find((o) => o.status === "dikonfirmasi") ??
             fetched.find((o) => o.status === "diajukan") ??
-            fetched[0];
+            fetched[0] ??
+            null;
+          nextSelected = actionable;
           return actionable?.id ?? null;
         });
+
+        if (nextSelected) {
+          syncShipmentFormFromPo(nextSelected);
+        }
       } finally {
         setIsLoading(false);
       }
     },
-    []
+    [syncShipmentFormFromPo]
   );
 
   useEffect(() => {
@@ -160,11 +207,17 @@ export default function SupplierOrdersPage() {
     [orders]
   );
 
+  const ratedOrderCount = useMemo(
+    () =>
+      orders.filter((o) => typeof o.goodsReceipt?.rating === "number").length,
+    [orders]
+  );
+
   const avgBuyerRating = useMemo(() => {
     const rated = orders
       .map((o) => o.goodsReceipt?.rating)
       .filter((r): r is number => typeof r === "number");
-    if (rated.length === 0) return 4.8;
+    if (rated.length === 0) return null;
     const sum = rated.reduce((acc, val) => acc + val, 0);
     return Math.round((sum / rated.length) * 10) / 10;
   }, [orders]);
@@ -190,15 +243,7 @@ export default function SupplierOrdersPage() {
     setSelectedPoId(po.id);
     setFeedbackMsg(null);
     setErrorMsg(null);
-    if (po.shipment) {
-      setShipmentMethod(po.shipment.method);
-      setCarrierNote(po.shipment.carrierNote);
-      setEstimatedArrival(po.shipment.estimatedArrival.slice(0, 16));
-    } else {
-      setShipmentMethod("Armada Sendiri");
-      setCarrierNote("Truk Fuso Box AG 8421 KB — Supir Pak Darmanto");
-      setEstimatedArrival(`${po.targetDate}T14:00`);
-    }
+    syncShipmentFormFromPo(po);
   }
 
   async function handleConfirmOrder(po: PurchaseOrder) {
@@ -227,7 +272,7 @@ export default function SupplierOrdersPage() {
       setFeedbackMsg(
         `Pesanan ${payload.order.poNumber} telah dikonfirmasi. Silakan lengkapi info pengiriman mandiri di bawah.`
       );
-      setEstimatedArrival(`${payload.order.targetDate}T14:00`);
+      syncShipmentFormFromPo(payload.order);
       await loadOrders(payload.order.id);
     } catch {
       setErrorMsg("Gagal terhubung ke server saat konfirmasi PO.");
@@ -360,14 +405,24 @@ export default function SupplierOrdersPage() {
             </span>
             <div className="flex items-center justify-between gap-2">
               <p className="text-2xl font-semibold tracking-tight text-foreground tabular-nums inline-flex items-center gap-1.5">
-                <span>{formatNumberId(avgBuyerRating, 1)} / 5,0</span>
-                <Star
-                  className="w-5 h-5 text-warning fill-warning"
-                  aria-hidden="true"
-                />
+                {isLoading ? (
+                  <span>—</span>
+                ) : avgBuyerRating !== null ? (
+                  <>
+                    <span>{formatNumberId(avgBuyerRating, 1)} / 5,0</span>
+                    <Star
+                      className="w-5 h-5 text-warning fill-warning"
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : (
+                  <span>—</span>
+                )}
               </p>
               <span className="text-xs text-primary font-medium">
-                Mitra Terpercaya
+                {ratedOrderCount > 0
+                  ? `${ratedOrderCount} Evaluasi PO`
+                  : "Mitra Baru"}
               </span>
             </div>
           </article>
@@ -437,6 +492,53 @@ export default function SupplierOrdersPage() {
                   );
                 })}
               </div>
+
+              {/* Buyer Delivery Preference & Logistics Coordination Note */}
+              {(selectedPo.shipment?.requestedMethod ||
+                selectedPo.shipment?.buyerLogisticsNote) && (
+                <div className="rounded-sm border border-primary/25 bg-primary-container/30 p-3.5 flex flex-col gap-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-primary-container">
+                      <MessageSquare
+                        className="w-3.5 h-3.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Permintaan Pengiriman dari Pembeli</span>
+                    </span>
+                    {selectedPo.shipment.requestedMethod && (
+                      <Badge
+                        variant="secondary"
+                        className="rounded-full bg-card border border-primary/25 text-on-primary-container text-[11px]"
+                      >
+                        Preferensi: {selectedPo.shipment.requestedMethod}
+                      </Badge>
+                    )}
+                  </div>
+                  {selectedPo.shipment.buyerLogisticsNote ? (
+                    <p className="text-xs text-foreground leading-relaxed">
+                      Catatan Pembeli:{" "}
+                      <span className="text-on-surface-subtle">
+                        {selectedPo.shipment.buyerLogisticsNote}
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="text-xs text-on-surface-subtle">
+                      Pembeli memilih metode{" "}
+                      <strong className="text-foreground">
+                        {selectedPo.shipment.requestedMethod}
+                      </strong>{" "}
+                      tanpa catatan koordinasi tambahan.
+                    </p>
+                  )}
+                  {selectedPo.status === "dikonfirmasi" && (
+                    <p className="text-[11px] text-muted-foreground">
+                      Metode pengiriman di bawah otomatis disesuaikan dengan
+                      permintaan pembeli; Anda tetap dapat mengubahnya dengan
+                      mencatat detail armada/ekspedisi.
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* State-Specific Action Area */}
               {selectedPo.status === "diajukan" && (
@@ -579,7 +681,8 @@ export default function SupplierOrdersPage() {
                 selectedPo.status === "diterima" ||
                 selectedPo.status === "dievaluasi") && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  {selectedPo.shipment && (
+                  {(selectedPo.shipment?.method ||
+                    selectedPo.shipment?.dispatchedAt) && (
                     <div className="rounded-sm border border-border bg-background p-4 flex flex-col gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
                         <Truck
@@ -592,15 +695,17 @@ export default function SupplierOrdersPage() {
                         <div>
                           <p className="text-muted-foreground">Metode</p>
                           <p className="font-medium text-foreground mt-0.5">
-                            {selectedPo.shipment.method}
+                            {selectedPo.shipment.method ?? "Armada Sendiri"}
                           </p>
                         </div>
                         <div>
                           <p className="text-muted-foreground">Estimasi Tiba</p>
                           <p className="font-medium text-foreground tabular-nums mt-0.5">
-                            {formatDateTimeId(
-                              selectedPo.shipment.estimatedArrival
-                            )}
+                            {selectedPo.shipment.estimatedArrival
+                              ? formatDateTimeId(
+                                  selectedPo.shipment.estimatedArrival
+                                )
+                              : formatDateId(selectedPo.targetDate)}
                           </p>
                         </div>
                         <div className="col-span-2">
@@ -608,7 +713,7 @@ export default function SupplierOrdersPage() {
                             Armada / Resi Ekspedisi
                           </p>
                           <p className="font-medium text-foreground mt-0.5">
-                            {selectedPo.shipment.carrierNote}
+                            {selectedPo.shipment.carrierNote ?? "—"}
                           </p>
                         </div>
                         {selectedPo.shipment.actualArrival && (
@@ -678,9 +783,26 @@ export default function SupplierOrdersPage() {
               )}
             </>
           ) : (
-            <p className="text-xs text-muted-foreground">
-              Belum ada pesanan masuk untuk organisasi ({supplierOrgId}).
-            </p>
+            <div className="py-6 text-center flex flex-col items-center gap-2.5">
+              <p className="text-sm font-semibold text-foreground">
+                Belum ada pesanan masuk untuk organisasi Anda
+              </p>
+              <p className="text-xs text-muted-foreground max-w-md">
+                Tambahkan komoditas dan ketersediaan stok di Katalog Produk agar
+                pembeli B2B dapat menemukan organisasi Anda melalui Smart
+                Business Matching dan mengajukan PO.
+              </p>
+              <Link
+                href="/supplier/catalog"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium mt-1"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tambah Produk Katalog Pertama</span>
+              </Link>
+              <span className="text-[11px] text-muted-foreground">
+                ID Organisasi: {supplierOrgId}
+              </span>
+            </div>
           )}
         </section>
 

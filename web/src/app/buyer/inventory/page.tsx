@@ -51,6 +51,7 @@ import type {
   Commodity,
   InventoryEvaluationResult,
   InventoryItem,
+  PublicUserAccount,
   PurchaseOrder,
   SurplusListing,
 } from "@/types/agronexus";
@@ -90,8 +91,20 @@ export default function BuyerInventoryPage() {
 
   const loadData = useCallback(async () => {
     try {
+      const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+      const meData = (await meRes.json()) as {
+        authenticated?: boolean;
+        user?: PublicUserAccount | null;
+      };
+      const buyerOrgId =
+        meData.authenticated && meData.user?.role === "buyer"
+          ? meData.user.orgId
+          : "org-buyer-makmur";
+
       const [invRes, srpRes, cmdRes] = await Promise.all([
-        fetch("/api/inventory", { cache: "no-store" }),
+        fetch(`/api/inventory?orgId=${encodeURIComponent(buyerOrgId)}`, {
+          cache: "no-store",
+        }),
         fetch("/api/surplus", { cache: "no-store" }),
         fetch("/api/admin/commodities", { cache: "no-store" }),
       ]);
@@ -394,186 +407,219 @@ export default function BuyerInventoryPage() {
                 </div>
               </div>
 
-              {/* Desktop Table (>= 768px) */}
-              <div className="hidden md:block">
-                <Table>
-                  <TableHeader className="bg-surface-subtle">
-                    <TableRow className="border-border hover:bg-surface-subtle">
-                      <TableHead className="text-xs font-medium text-on-surface-subtle">
-                        Komoditas
-                      </TableHead>
-                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                        Stok Saat Ini
-                      </TableHead>
-                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                        Safety Stock
-                      </TableHead>
-                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                        Reorder Point
-                      </TableHead>
-                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                        Tahan / Masa Simpan
-                      </TableHead>
-                      <TableHead className="text-xs font-medium text-on-surface-subtle">
-                        Status
-                      </TableHead>
-                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                        Aksi
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
+              {isLoading ? (
+                <div className="p-8 text-center text-xs text-muted-foreground">
+                  Memuat data stok gudang...
+                </div>
+              ) : evaluations.length === 0 ? (
+                <div className="p-8 text-center flex flex-col items-center gap-2.5">
+                  <p className="text-sm font-semibold text-foreground">
+                    Belum ada catatan stok gudang untuk organisasi Anda
+                  </p>
+                  <p className="text-xs text-muted-foreground max-w-md">
+                    Anda tetap dapat menyerap penawaran harga khusus di tab
+                    Bursa Surplus atau mencari pemasok terverifikasi untuk
+                    pengadaan perdana.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
+                    <Link
+                      href="/buyer/matching"
+                      className="inline-flex items-center justify-center h-9 px-3.5 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
+                    >
+                      Cari Mitra Pemasok
+                    </Link>
+                    <Link
+                      href="/buyer/procurement"
+                      className="inline-flex items-center justify-center h-9 px-3.5 rounded-sm border border-border bg-card hover:bg-surface-subtle text-foreground text-xs font-medium"
+                    >
+                      Buka Pengadaan &amp; PO
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {/* Desktop Table (>= 768px) */}
+                  <div className="hidden md:block">
+                    <Table>
+                      <TableHeader className="bg-surface-subtle">
+                        <TableRow className="border-border hover:bg-surface-subtle">
+                          <TableHead className="text-xs font-medium text-on-surface-subtle">
+                            Komoditas
+                          </TableHead>
+                          <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                            Stok Saat Ini
+                          </TableHead>
+                          <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                            Safety Stock
+                          </TableHead>
+                          <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                            Reorder Point
+                          </TableHead>
+                          <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                            Tahan / Masa Simpan
+                          </TableHead>
+                          <TableHead className="text-xs font-medium text-on-surface-subtle">
+                            Status
+                          </TableHead>
+                          <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                            Aksi
+                          </TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {evaluations.map((ev) => {
+                          const statusMeta = INVENTORY_STATUS_META[ev.status];
+                          return (
+                            <TableRow
+                              key={ev.item.id}
+                              className="border-border hover:bg-surface-subtle/60"
+                            >
+                              <TableCell>
+                                <p className="font-medium text-foreground">
+                                  {ev.item.commodityName}
+                                </p>
+                                <p className="text-[11px] text-muted-foreground tabular-nums">
+                                  Pakai {formatNumberId(ev.item.dailyUsageTon, 1)}{" "}
+                                  ton/hr • Lead time {ev.item.leadTimeDays} hr
+                                </p>
+                              </TableCell>
+                              <TableCell className="text-right font-semibold text-foreground tabular-nums">
+                                {formatNumberId(ev.item.currentStockTon, 1)} ton
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatNumberId(ev.safetyStockTon, 1)} ton
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatNumberId(ev.reorderPointTon, 1)} ton
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                <span
+                                  className={
+                                    ev.daysOfCover <= 4
+                                      ? "font-semibold text-destructive"
+                                      : "font-medium text-foreground"
+                                  }
+                                >
+                                  {formatNumberId(ev.daysOfCover, 1)} hr
+                                </span>
+                                <span className="block text-[11px] text-muted-foreground">
+                                  Simpan: {ev.item.daysUntilSpoilage} hr
+                                </span>
+                              </TableCell>
+                              <TableCell>
+                                <Badge
+                                  variant="secondary"
+                                  className={`rounded-full text-[11px] ${statusMeta.badgeClass}`}
+                                >
+                                  {statusMeta.label}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <div className="inline-flex items-center justify-end gap-2">
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => openUpdateStockModal(ev.item)}
+                                    className="h-8 px-2.5 rounded-sm border-border text-xs gap-1"
+                                  >
+                                    <Pencil className="w-3 h-3" aria-hidden="true" />
+                                    <span>Update Stok</span>
+                                  </Button>
+                                  {ev.status !== "aman" && (
+                                    <Link
+                                      href="/buyer/procurement"
+                                      className="inline-flex items-center justify-center h-8 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
+                                    >
+                                      Restock Cepat
+                                    </Link>
+                                  )}
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </div>
+
+                  {/* Mobile Stacked Cards (< 768px) */}
+                  <div className="md:hidden flex flex-col divide-y divide-border">
                     {evaluations.map((ev) => {
                       const statusMeta = INVENTORY_STATUS_META[ev.status];
                       return (
-                        <TableRow
-                          key={ev.item.id}
-                          className="border-border hover:bg-surface-subtle/60"
-                        >
-                          <TableCell>
-                            <p className="font-medium text-foreground">
-                              {ev.item.commodityName}
-                            </p>
-                            <p className="text-[11px] text-muted-foreground tabular-nums">
-                              Pakai {formatNumberId(ev.item.dailyUsageTon, 1)}{" "}
-                              ton/hr • Lead time {ev.item.leadTimeDays} hr
-                            </p>
-                          </TableCell>
-                          <TableCell className="text-right font-semibold text-foreground tabular-nums">
-                            {formatNumberId(ev.item.currentStockTon, 1)} ton
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">
-                            {formatNumberId(ev.safetyStockTon, 1)} ton
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">
-                            {formatNumberId(ev.reorderPointTon, 1)} ton
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">
-                            <span
-                              className={
-                                ev.daysOfCover <= 4
-                                  ? "font-semibold text-destructive"
-                                  : "font-medium text-foreground"
-                              }
-                            >
-                              {formatNumberId(ev.daysOfCover, 1)} hr
-                            </span>
-                            <span className="block text-[11px] text-muted-foreground">
-                              Simpan: {ev.item.daysUntilSpoilage} hr
-                            </span>
-                          </TableCell>
-                          <TableCell>
+                        <div key={ev.item.id} className="p-4 flex flex-col gap-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <p className="text-sm font-semibold text-foreground">
+                                {ev.item.commodityName}
+                              </p>
+                              <p className="text-xs text-muted-foreground tabular-nums mt-0.5">
+                                Pakai {formatNumberId(ev.item.dailyUsageTon, 1)} t/hr
+                                • Simpan {ev.item.daysUntilSpoilage} hari
+                              </p>
+                            </div>
                             <Badge
                               variant="secondary"
-                              className={`rounded-full text-[11px] ${statusMeta.badgeClass}`}
+                              className={`rounded-full text-[11px] shrink-0 ${statusMeta.badgeClass}`}
                             >
                               {statusMeta.label}
                             </Badge>
-                          </TableCell>
-                          <TableCell className="text-right">
-                            <div className="inline-flex items-center justify-end gap-2">
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() => openUpdateStockModal(ev.item)}
-                                className="h-8 px-2.5 rounded-sm border-border text-xs gap-1"
-                              >
-                                <Pencil className="w-3 h-3" aria-hidden="true" />
-                                <span>Update Stok</span>
-                              </Button>
-                              {ev.status !== "aman" && (
-                                <Link
-                                  href="/buyer/procurement"
-                                  className="inline-flex items-center justify-center h-8 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
-                                >
-                                  Restock Cepat
-                                </Link>
-                              )}
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-2 rounded-sm border border-border bg-background p-2.5 text-xs tabular-nums">
+                            <div>
+                              <p className="text-[11px] text-muted-foreground">
+                                Stok Kini
+                              </p>
+                              <p className="font-semibold text-foreground">
+                                {formatNumberId(ev.item.currentStockTon, 1)} t
+                              </p>
                             </div>
-                          </TableCell>
-                        </TableRow>
+                            <div>
+                              <p className="text-[11px] text-muted-foreground">
+                                Safety / ROP
+                              </p>
+                              <p className="font-medium text-foreground">
+                                {formatNumberId(ev.safetyStockTon, 1)} /{" "}
+                                {formatNumberId(ev.reorderPointTon, 1)}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-[11px] text-muted-foreground">
+                                Est. Tahan
+                              </p>
+                              <p className="font-semibold text-foreground">
+                                {formatNumberId(ev.daysOfCover, 1)} hr
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-end gap-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openUpdateStockModal(ev.item)}
+                              className="h-8 px-3 rounded-sm border-border text-xs"
+                            >
+                              Update Stok
+                            </Button>
+                            {ev.status !== "aman" && (
+                              <Link
+                                href="/buyer/procurement"
+                                className="inline-flex items-center justify-center h-8 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
+                              >
+                                Restock Cepat
+                              </Link>
+                            )}
+                          </div>
+                        </div>
                       );
                     })}
-                  </TableBody>
-                </Table>
-              </div>
-
-              {/* Mobile Stacked Cards (< 768px) */}
-              <div className="md:hidden flex flex-col divide-y divide-border">
-                {evaluations.map((ev) => {
-                  const statusMeta = INVENTORY_STATUS_META[ev.status];
-                  return (
-                    <div key={ev.item.id} className="p-4 flex flex-col gap-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-semibold text-foreground">
-                            {ev.item.commodityName}
-                          </p>
-                          <p className="text-xs text-muted-foreground tabular-nums mt-0.5">
-                            Pakai {formatNumberId(ev.item.dailyUsageTon, 1)} t/hr
-                            • Simpan {ev.item.daysUntilSpoilage} hari
-                          </p>
-                        </div>
-                        <Badge
-                          variant="secondary"
-                          className={`rounded-full text-[11px] shrink-0 ${statusMeta.badgeClass}`}
-                        >
-                          {statusMeta.label}
-                        </Badge>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2 rounded-sm border border-border bg-background p-2.5 text-xs tabular-nums">
-                        <div>
-                          <p className="text-[11px] text-muted-foreground">
-                            Stok Kini
-                          </p>
-                          <p className="font-semibold text-foreground">
-                            {formatNumberId(ev.item.currentStockTon, 1)} t
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-[11px] text-muted-foreground">
-                            Safety / ROP
-                          </p>
-                          <p className="font-medium text-foreground">
-                            {formatNumberId(ev.safetyStockTon, 1)} /{" "}
-                            {formatNumberId(ev.reorderPointTon, 1)}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-[11px] text-muted-foreground">
-                            Est. Tahan
-                          </p>
-                          <p className="font-semibold text-foreground">
-                            {formatNumberId(ev.daysOfCover, 1)} hr
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-end gap-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => openUpdateStockModal(ev.item)}
-                          className="h-8 px-3 rounded-sm border-border text-xs"
-                        >
-                          Update Stok
-                        </Button>
-                        {ev.status !== "aman" && (
-                          <Link
-                            href="/buyer/procurement"
-                            className="inline-flex items-center justify-center h-8 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
-                          >
-                            Restock Cepat
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                  </div>
+                </>
+              )}
             </section>
           </TabsContent>
 
@@ -874,6 +920,7 @@ export default function BuyerInventoryPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Grade A">Grade A</SelectItem>
+                    <SelectItem value="Grade B+">Grade B+</SelectItem>
                     <SelectItem value="Grade B">Grade B</SelectItem>
                     <SelectItem value="Grade C">Grade C</SelectItem>
                   </SelectContent>

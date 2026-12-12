@@ -56,6 +56,7 @@ import type {
   ForecastPoint,
   InventoryEvaluationResult,
   PriceHistoryPoint,
+  PublicUserAccount,
   PurchaseOrder,
   SupplierCatalog,
   SurplusListing,
@@ -103,6 +104,16 @@ export default function BuyerOverviewPage() {
 
   const fetchDashboardData = useCallback(async () => {
     try {
+      const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+      const meData = (await meRes.json()) as {
+        authenticated?: boolean;
+        user?: PublicUserAccount | null;
+      };
+      const buyerOrgId =
+        meData.authenticated && meData.user?.role === "buyer"
+          ? meData.user.orgId
+          : "org-buyer-makmur";
+
       const [
         ordersRes,
         forecastsRes,
@@ -112,9 +123,13 @@ export default function BuyerOverviewPage() {
         catalogsRes,
         commoditiesRes,
       ] = await Promise.all([
-        fetch("/api/orders", { cache: "no-store" }),
+        fetch(`/api/orders?buyerOrgId=${encodeURIComponent(buyerOrgId)}`, {
+          cache: "no-store",
+        }),
         fetch("/api/forecasts", { cache: "no-store" }),
-        fetch("/api/inventory", { cache: "no-store" }),
+        fetch(`/api/inventory?orgId=${encodeURIComponent(buyerOrgId)}`, {
+          cache: "no-store",
+        }),
         fetch("/api/external/weather", { cache: "no-store" }),
         fetch("/api/surplus", { cache: "no-store" }),
         fetch("/api/catalogs", { cache: "no-store" }),
@@ -779,127 +794,157 @@ export default function BuyerOverviewPage() {
             </Link>
           </div>
 
-          {/* Desktop Table (>= 768px) */}
-          <div className="hidden md:block">
-            <Table>
-              <TableHeader className="bg-surface-subtle">
-                <TableRow className="border-border hover:bg-surface-subtle">
-                  <TableHead className="text-xs font-medium text-on-surface-subtle">
-                    Nomor PO
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle">
-                    Pemasok
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle">
-                    Komoditas
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                    Volume
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                    Nilai PO
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle">
-                    Target Tiba
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle">
-                    Status
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                    Aksi
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+          {recentOrders.length === 0 ? (
+            <div className="p-8 text-center flex flex-col items-center gap-2.5">
+              <p className="text-sm font-semibold text-foreground">
+                Belum ada Purchase Order untuk organisasi Anda
+              </p>
+              <p className="text-xs text-muted-foreground max-w-md">
+                Cari pemasok terverifikasi melalui Smart Business Matching atau
+                ajukan PO baru langsung dari tombol di bawah.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
+                <Button
+                  type="button"
+                  onClick={() => setCreateOrderOpen(true)}
+                  className="h-9 px-3.5 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Buat RFQ / PO</span>
+                </Button>
+                <Link
+                  href="/buyer/matching"
+                  className="inline-flex items-center justify-center h-9 px-3.5 rounded-sm border border-border bg-card hover:bg-surface-subtle text-foreground text-xs font-medium"
+                >
+                  Cari Mitra Pemasok
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Desktop Table (>= 768px) */}
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader className="bg-surface-subtle">
+                    <TableRow className="border-border hover:bg-surface-subtle">
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Nomor PO
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Pemasok
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Komoditas
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                        Volume
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                        Nilai PO
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Target Tiba
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Status
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                        Aksi
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {recentOrders.map((po) => {
+                      const statusMeta = PO_STATUS_META[po.status];
+                      return (
+                        <TableRow
+                          key={po.id}
+                          className="border-border hover:bg-surface-subtle/60"
+                        >
+                          <TableCell className="font-medium text-foreground tabular-nums">
+                            {po.poNumber}
+                          </TableCell>
+                          <TableCell className="text-foreground">
+                            {po.supplierName}
+                          </TableCell>
+                          <TableCell className="text-on-surface-subtle">
+                            {po.commodityName} ({po.grade})
+                          </TableCell>
+                          <TableCell className="text-right tabular-nums">
+                            {formatNumberId(po.volumeTon, 1)} ton
+                          </TableCell>
+                          <TableCell className="text-right font-medium text-foreground tabular-nums">
+                            {formatIdr(po.totalValue)}
+                          </TableCell>
+                          <TableCell className="text-on-surface-subtle tabular-nums">
+                            {formatDateId(po.targetDate)}
+                          </TableCell>
+                          <TableCell>
+                            <Badge
+                              variant="secondary"
+                              className={`rounded-full text-[11px] ${statusMeta.badgeClass}`}
+                            >
+                              {statusMeta.label}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <Link
+                              href={`/buyer/procurement?poId=${po.id}`}
+                              className="text-xs font-medium text-primary hover:text-primary-hover"
+                            >
+                              Lacak
+                            </Link>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Mobile Stacked Cards (< 768px) */}
+              <div className="md:hidden flex flex-col divide-y divide-border">
                 {recentOrders.map((po) => {
                   const statusMeta = PO_STATUS_META[po.status];
                   return (
-                    <TableRow
-                      key={po.id}
-                      className="border-border hover:bg-surface-subtle/60"
-                    >
-                      <TableCell className="font-medium text-foreground tabular-nums">
-                        {po.poNumber}
-                      </TableCell>
-                      <TableCell className="text-foreground">
-                        {po.supplierName}
-                      </TableCell>
-                      <TableCell className="text-on-surface-subtle">
-                        {po.commodityName} ({po.grade})
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {formatNumberId(po.volumeTon, 1)} ton
-                      </TableCell>
-                      <TableCell className="text-right font-medium text-foreground tabular-nums">
-                        {formatIdr(po.totalValue)}
-                      </TableCell>
-                      <TableCell className="text-on-surface-subtle tabular-nums">
-                        {formatDateId(po.targetDate)}
-                      </TableCell>
-                      <TableCell>
+                    <div key={po.id} className="p-4 flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-foreground tabular-nums">
+                          {po.poNumber}
+                        </span>
                         <Badge
                           variant="secondary"
                           className={`rounded-full text-[11px] ${statusMeta.badgeClass}`}
                         >
                           {statusMeta.label}
                         </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
+                      </div>
+                      <p className="text-xs font-medium text-foreground">
+                        {po.supplierName}
+                      </p>
+                      <p className="text-xs text-on-surface-subtle tabular-nums">
+                        {po.commodityName} ({po.grade}) •{" "}
+                        {formatNumberId(po.volumeTon, 1)} ton • Target{" "}
+                        {formatDateId(po.targetDate)}
+                      </p>
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-sm font-semibold text-foreground tabular-nums">
+                          {formatIdr(po.totalValue)}
+                        </span>
                         <Link
                           href={`/buyer/procurement?poId=${po.id}`}
-                          className="text-xs font-medium text-primary hover:text-primary-hover"
+                          className="text-xs font-medium text-primary hover:text-primary-hover inline-flex items-center gap-1"
                         >
-                          Lacak
+                          <span>Lacak PO</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </Link>
-                      </TableCell>
-                    </TableRow>
+                      </div>
+                    </div>
                   );
                 })}
-              </TableBody>
-            </Table>
-          </div>
-
-          {/* Mobile Stacked Cards (< 768px) */}
-          <div className="md:hidden flex flex-col divide-y divide-border">
-            {recentOrders.map((po) => {
-              const statusMeta = PO_STATUS_META[po.status];
-              return (
-                <div key={po.id} className="p-4 flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-foreground tabular-nums">
-                      {po.poNumber}
-                    </span>
-                    <Badge
-                      variant="secondary"
-                      className={`rounded-full text-[11px] ${statusMeta.badgeClass}`}
-                    >
-                      {statusMeta.label}
-                    </Badge>
-                  </div>
-                  <p className="text-xs font-medium text-foreground">
-                    {po.supplierName}
-                  </p>
-                  <p className="text-xs text-on-surface-subtle tabular-nums">
-                    {po.commodityName} ({po.grade}) •{" "}
-                    {formatNumberId(po.volumeTon, 1)} ton • Target{" "}
-                    {formatDateId(po.targetDate)}
-                  </p>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-sm font-semibold text-foreground tabular-nums">
-                      {formatIdr(po.totalValue)}
-                    </span>
-                    <Link
-                      href={`/buyer/procurement?poId=${po.id}`}
-                      className="text-xs font-medium text-primary hover:text-primary-hover inline-flex items-center gap-1"
-                    >
-                      <span>Lacak PO</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+              </div>
+            </>
+          )}
         </section>
       </div>
 

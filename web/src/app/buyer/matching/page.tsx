@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/table";
 import { rankSuppliers } from "@/lib/engines/matching-engine";
 import { formatIdr, formatNumberId, formatPercentId } from "@/lib/format";
+import { normalizeGradeLabel } from "@/lib/services/time-series-generator";
 import type {
   Commodity,
   RankedSupplierResult,
@@ -47,10 +48,15 @@ import type {
 } from "@/types/agronexus";
 
 const GRADE_ORDER: Record<string, number> = {
-  "Grade A": 3,
+  "Grade A": 4,
+  "Grade B+": 3,
   "Grade B": 2,
   "Grade C": 1,
 };
+
+function getGradeRank(grade: string): number {
+  return GRADE_ORDER[normalizeGradeLabel(grade)] ?? 0;
+}
 
 export default function BuyerMatchingPage() {
   const [catalogs, setCatalogs] = useState<SupplierCatalog[]>([]);
@@ -59,7 +65,7 @@ export default function BuyerMatchingPage() {
 
   // Filters
   const [commodityId, setCommodityId] = useState<string>("cmd-jagung");
-  const [targetVolumeTon, setTargetVolumeTon] = useState<string>("20");
+  const [targetVolumeTon, setTargetVolumeTon] = useState<string>("");
   const [region, setRegion] = useState<string>("all");
   const [minGrade, setMinGrade] = useState<string>("all");
 
@@ -127,10 +133,10 @@ export default function BuyerMatchingPage() {
 
   const rankedSuppliers = useMemo<RankedSupplierResult[]>(() => {
     const minVolume = Math.max(0, Number(targetVolumeTon) || 0);
-    const minGradeRank = minGrade === "all" ? 0 : (GRADE_ORDER[minGrade] ?? 0);
+    const minGradeRank = minGrade === "all" ? 0 : getGradeRank(minGrade);
 
     const preFiltered = catalogs.filter((item) => {
-      if (minGradeRank > 0 && (GRADE_ORDER[item.grade] ?? 0) < minGradeRank) {
+      if (minGradeRank > 0 && getGradeRank(item.grade) < minGradeRank) {
         return false;
       }
       return true;
@@ -263,7 +269,7 @@ export default function BuyerMatchingPage() {
                 step="5"
                 value={targetVolumeTon}
                 onChange={(e) => setTargetVolumeTon(e.target.value)}
-                placeholder="contoh: 20"
+                placeholder="Semua stok (opsional)"
                 className="h-10 rounded-sm bg-card border-border text-sm tabular-nums"
               />
             </div>
@@ -304,6 +310,7 @@ export default function BuyerMatchingPage() {
                 <SelectContent>
                   <SelectItem value="all">Semua Grade</SelectItem>
                   <SelectItem value="Grade A">Grade A</SelectItem>
+                  <SelectItem value="Grade B+">Minimal Grade B+</SelectItem>
                   <SelectItem value="Grade B">Minimal Grade B</SelectItem>
                   <SelectItem value="Grade C">Minimal Grade C</SelectItem>
                 </SelectContent>

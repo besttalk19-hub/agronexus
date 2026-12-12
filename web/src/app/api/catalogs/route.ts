@@ -1,6 +1,7 @@
 import { connection, NextResponse, type NextRequest } from "next/server";
 import { getActorFromSession } from "@/lib/services/auth";
 import {
+  createSupplierCatalog,
   listSupplierCatalogs,
   updateSupplierCatalog,
 } from "@/lib/services/store";
@@ -24,6 +25,72 @@ export async function GET(request: NextRequest) {
     { total: catalogs.length, catalogs },
     { status: 200 }
   );
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = (await request.json()) as {
+      supplierId?: string;
+      supplierName?: string;
+      region?: string;
+      distanceKm?: number;
+      commodityId?: string;
+      commodityName?: string;
+      grade?: string;
+      pricePerKg?: number;
+      monthlyCapacityTon?: number;
+      availableTon?: number;
+    };
+
+    const actor = await getActorFromSession();
+    const supplierId = body.supplierId || actor?.orgId || "org-sup-blitar";
+
+    if (
+      !body.commodityId ||
+      body.pricePerKg === undefined ||
+      body.monthlyCapacityTon === undefined ||
+      body.availableTon === undefined
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Field commodityId, pricePerKg, monthlyCapacityTon, dan availableTon wajib diisi.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const catalog = await createSupplierCatalog(
+      {
+        supplierId,
+        supplierName: body.supplierName || actor?.orgName,
+        region: body.region,
+        distanceKm:
+          body.distanceKm !== undefined ? Number(body.distanceKm) : undefined,
+        commodityId: body.commodityId,
+        commodityName: body.commodityName,
+        grade: body.grade || "Grade A",
+        pricePerKg: Number(body.pricePerKg),
+        monthlyCapacityTon: Number(body.monthlyCapacityTon),
+        availableTon: Number(body.availableTon),
+      },
+      actor
+    );
+
+    return NextResponse.json(
+      {
+        message: `Produk katalog ${catalog.commodityName} (${catalog.grade}) berhasil ditambahkan.`,
+        catalog,
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Gagal menambahkan produk katalog supplier.";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
 }
 
 export async function PATCH(request: NextRequest) {

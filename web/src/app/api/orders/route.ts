@@ -6,7 +6,10 @@ import {
   updatePurchaseOrder,
   type UpdatePurchaseOrderPayload,
 } from "@/lib/services/store";
-import type { PurchaseOrderStatus } from "@/types/agronexus";
+import type {
+  BuyerDeliveryPreference,
+  PurchaseOrderStatus,
+} from "@/types/agronexus";
 
 const VALID_STATUSES: PurchaseOrderStatus[] = [
   "diajukan",
@@ -52,6 +55,8 @@ export async function POST(request: NextRequest) {
       volumeTon?: number;
       pricePerKg?: number;
       targetDate?: string;
+      requestedMethod?: BuyerDeliveryPreference;
+      buyerLogisticsNote?: string;
     };
 
     const actor = await getActorFromSession();
@@ -85,6 +90,8 @@ export async function POST(request: NextRequest) {
         volumeTon: Number(body.volumeTon),
         pricePerKg: Number(body.pricePerKg),
         targetDate: body.targetDate,
+        requestedMethod: body.requestedMethod,
+        buyerLogisticsNote: body.buyerLogisticsNote,
       },
       actor
     );

@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatDateId, formatIdr, formatNumberId } from "@/lib/format";
+import { normalizeGradeLabel } from "@/lib/services/time-series-generator";
 import type {
   Commodity,
   PublicUserAccount,
@@ -122,6 +123,15 @@ export default function SupplierSurplusPage() {
     () => commodities.find((c) => c.id === commodityId),
     [commodities, commodityId]
   );
+
+  const gradeOptions = useMemo(() => {
+    const cmdGrades = (selectedCommodity?.grades ?? []).map(
+      normalizeGradeLabel
+    );
+    return Array.from(
+      new Set([...cmdGrades, "Grade A", "Grade B+", "Grade B", "Grade C"])
+    );
+  }, [selectedCommodity]);
 
   const normalPricePreview = selectedCommodity?.referencePricePerKg ?? 5200;
   const numericSurplusPrice = Number(surplusPricePerKg) || 0;
@@ -479,9 +489,11 @@ export default function SupplierSurplusPage() {
                     <SelectValue placeholder="Pilih grade" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Grade A">Grade A</SelectItem>
-                    <SelectItem value="Grade B">Grade B</SelectItem>
-                    <SelectItem value="Grade C">Grade C</SelectItem>
+                    {gradeOptions.map((g) => (
+                      <SelectItem key={g} value={g}>
+                        {g}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
