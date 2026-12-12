@@ -45,6 +45,9 @@ export interface Commodity {
   grades: string[];
   referencePricePerKg: number;
   shelfLifeDays: number;
+  historyCount?: number;
+  forecastCount?: number;
+  hasForecast?: boolean;
 }
 
 export interface SupplierCatalog {

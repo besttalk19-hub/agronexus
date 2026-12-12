@@ -185,6 +185,58 @@
       ],
       "referencePricePerKg": 48000,
       "shelfLifeDays": 365
+    },
+    {
+      "id": "cmd-bawang-merah",
+      "code": "BWM",
+      "name": "Bawang Merah",
+      "unit": "kg",
+      "grades": [
+        "Grade A",
+        "Grade B+",
+        "Grade B"
+      ],
+      "referencePricePerKg": 28500,
+      "shelfLifeDays": 30
+    },
+    {
+      "id": "cmd-tomat",
+      "code": "TMT",
+      "name": "Tomat Segar",
+      "unit": "kg",
+      "grades": [
+        "Grade A",
+        "Grade B+",
+        "Grade B"
+      ],
+      "referencePricePerKg": 12000,
+      "shelfLifeDays": 10
+    },
+    {
+      "id": "cmd-kentang",
+      "code": "KNT",
+      "name": "Kentang Batu",
+      "unit": "kg",
+      "grades": [
+        "Grade A",
+        "Grade B+",
+        "Grade B"
+      ],
+      "referencePricePerKg": 16500,
+      "shelfLifeDays": 45
+    },
+    {
+      "id": "cmd-jeruk",
+      "code": "JRK",
+      "name": "Jeruk Manis Malang",
+      "unit": "kg",
+      "grades": [
+        "Grade A",
+        "Grade B+",
+        "Grade B"
+      ],
+      "referencePricePerKg": 14500,
+      "shelfLifeDays": 14
     }
   ],
   "supplierCatalogs": [
@@ -475,6 +527,198 @@
       "onTimeRate": 95.1,
       "qualityScore": 89,
       "rating": 4.6
+    },
+    {
+      "id": "cat-19",
+      "supplierId": "org-sup-kediri",
+      "supplierName": "UD Sumber Tani Kediri",
+      "region": "Kediri",
+      "distanceKm": 124,
+      "commodityId": "cmd-bawang-merah",
+      "commodityName": "Bawang Merah",
+      "grade": "Grade A",
+      "pricePerKg": 28200,
+      "monthlyCapacityTon": 36,
+      "availableTon": 20,
+      "onTimeRate": 94.6,
+      "qualityScore": 93,
+      "rating": 4.7
+    },
+    {
+      "id": "cat-20",
+      "supplierId": "org-sup-blitar",
+      "supplierName": "Koperasi Agribisnis Blitar",
+      "region": "Blitar",
+      "distanceKm": 158,
+      "commodityId": "cmd-bawang-merah",
+      "commodityName": "Bawang Merah",
+      "grade": "Grade A",
+      "pricePerKg": 28800,
+      "monthlyCapacityTon": 30,
+      "availableTon": 16,
+      "onTimeRate": 96.2,
+      "qualityScore": 95,
+      "rating": 4.8
+    },
+    {
+      "id": "cat-21",
+      "supplierId": "org-sup-lamongan",
+      "supplierName": "KUD Mitra Panen Lamongan",
+      "region": "Lamongan",
+      "distanceKm": 48,
+      "commodityId": "cmd-bawang-merah",
+      "commodityName": "Bawang Merah",
+      "grade": "Grade B+",
+      "pricePerKg": 27400,
+      "monthlyCapacityTon": 26,
+      "availableTon": 14,
+      "onTimeRate": 93.4,
+      "qualityScore": 90,
+      "rating": 4.6
+    },
+    {
+      "id": "cat-22",
+      "supplierId": "org-sup-malang",
+      "supplierName": "Gapoktan Sejahtera Malang",
+      "region": "Malang",
+      "distanceKm": 92,
+      "commodityId": "cmd-tomat",
+      "commodityName": "Tomat Segar",
+      "grade": "Grade A",
+      "pricePerKg": 11800,
+      "monthlyCapacityTon": 42,
+      "availableTon": 22,
+      "onTimeRate": 96.5,
+      "qualityScore": 95,
+      "rating": 4.9
+    },
+    {
+      "id": "cat-23",
+      "supplierId": "org-sup-blitar",
+      "supplierName": "Koperasi Agribisnis Blitar",
+      "region": "Blitar",
+      "distanceKm": 158,
+      "commodityId": "cmd-tomat",
+      "commodityName": "Tomat Segar",
+      "grade": "Grade B+",
+      "pricePerKg": 11400,
+      "monthlyCapacityTon": 28,
+      "availableTon": 15,
+      "onTimeRate": 95,
+      "qualityScore": 91,
+      "rating": 4.7
+    },
+    {
+      "id": "cat-24",
+      "supplierId": "org-sup-kediri",
+      "supplierName": "UD Sumber Tani Kediri",
+      "region": "Kediri",
+      "distanceKm": 124,
+      "commodityId": "cmd-tomat",
+      "commodityName": "Tomat Segar",
+      "grade": "Grade A",
+      "pricePerKg": 12250,
+      "monthlyCapacityTon": 24,
+      "availableTon": 11,
+      "onTimeRate": 93.8,
+      "qualityScore": 92,
+      "rating": 4.6
+    },
+    {
+      "id": "cat-25",
+      "supplierId": "org-sup-malang",
+      "supplierName": "Gapoktan Sejahtera Malang",
+      "region": "Malang",
+      "distanceKm": 92,
+      "commodityId": "cmd-kentang",
+      "commodityName": "Kentang Batu",
+      "grade": "Grade A",
+      "pricePerKg": 16200,
+      "monthlyCapacityTon": 45,
+      "availableTon": 25,
+      "onTimeRate": 96.8,
+      "qualityScore": 96,
+      "rating": 4.9
+    },
+    {
+      "id": "cat-26",
+      "supplierId": "org-sup-jember",
+      "supplierName": "PT Agro Perkebunan Jember",
+      "region": "Jember",
+      "distanceKm": 198,
+      "commodityId": "cmd-kentang",
+      "commodityName": "Kentang Batu",
+      "grade": "Grade A",
+      "pricePerKg": 16800,
+      "monthlyCapacityTon": 32,
+      "availableTon": 18,
+      "onTimeRate": 94.2,
+      "qualityScore": 93,
+      "rating": 4.7
+    },
+    {
+      "id": "cat-27",
+      "supplierId": "org-sup-blitar",
+      "supplierName": "Koperasi Agribisnis Blitar",
+      "region": "Blitar",
+      "distanceKm": 158,
+      "commodityId": "cmd-kentang",
+      "commodityName": "Kentang Batu",
+      "grade": "Grade B+",
+      "pricePerKg": 15750,
+      "monthlyCapacityTon": 22,
+      "availableTon": 12,
+      "onTimeRate": 95.4,
+      "qualityScore": 90,
+      "rating": 4.6
+    },
+    {
+      "id": "cat-28",
+      "supplierId": "org-sup-malang",
+      "supplierName": "Gapoktan Sejahtera Malang",
+      "region": "Malang",
+      "distanceKm": 92,
+      "commodityId": "cmd-jeruk",
+      "commodityName": "Jeruk Manis Malang",
+      "grade": "Grade A",
+      "pricePerKg": 14200,
+      "monthlyCapacityTon": 40,
+      "availableTon": 24,
+      "onTimeRate": 96.6,
+      "qualityScore": 96,
+      "rating": 4.9
+    },
+    {
+      "id": "cat-29",
+      "supplierId": "org-sup-jember",
+      "supplierName": "PT Agro Perkebunan Jember",
+      "region": "Jember",
+      "distanceKm": 198,
+      "commodityId": "cmd-jeruk",
+      "commodityName": "Jeruk Manis Malang",
+      "grade": "Grade B+",
+      "pricePerKg": 13850,
+      "monthlyCapacityTon": 30,
+      "availableTon": 16,
+      "onTimeRate": 93.5,
+      "qualityScore": 91,
+      "rating": 4.6
+    },
+    {
+      "id": "cat-30",
+      "supplierId": "org-sup-kediri",
+      "supplierName": "UD Sumber Tani Kediri",
+      "region": "Kediri",
+      "distanceKm": 124,
+      "commodityId": "cmd-jeruk",
+      "commodityName": "Jeruk Manis Malang",
+      "grade": "Grade A",
+      "pricePerKg": 14700,
+      "monthlyCapacityTon": 20,
+      "availableTon": 10,
+      "onTimeRate": 94.4,
+      "qualityScore": 92,
+      "rating": 4.7
     }
   ],
   "purchaseOrders": [
@@ -2955,6 +3199,1686 @@
       "actualPrice": 47400,
       "demandTon": 64.8,
       "supplyTon": 72.2
+    },
+    {
+      "date": "2026-10-10",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28500,
+      "demandTon": 77.8,
+      "supplyTon": 67.5
+    },
+    {
+      "date": "2026-10-11",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28400,
+      "demandTon": 80.5,
+      "supplyTon": 70.3
+    },
+    {
+      "date": "2026-10-12",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28000,
+      "demandTon": 76.2,
+      "supplyTon": 64.7
+    },
+    {
+      "date": "2026-10-13",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27500,
+      "demandTon": 75.4,
+      "supplyTon": 63.9
+    },
+    {
+      "date": "2026-10-14",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27000,
+      "demandTon": 76.8,
+      "supplyTon": 66.3
+    },
+    {
+      "date": "2026-10-15",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26900,
+      "demandTon": 71.8,
+      "supplyTon": 66.1
+    },
+    {
+      "date": "2026-10-16",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26900,
+      "demandTon": 70.1,
+      "supplyTon": 63.1
+    },
+    {
+      "date": "2026-10-17",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26500,
+      "demandTon": 69.8,
+      "supplyTon": 66.2
+    },
+    {
+      "date": "2026-10-18",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26500,
+      "demandTon": 70.1,
+      "supplyTon": 65.8
+    },
+    {
+      "date": "2026-10-19",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26900,
+      "demandTon": 66.5,
+      "supplyTon": 69.5
+    },
+    {
+      "date": "2026-10-20",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26700,
+      "demandTon": 66,
+      "supplyTon": 68.6
+    },
+    {
+      "date": "2026-10-21",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27100,
+      "demandTon": 66.5,
+      "supplyTon": 70.7
+    },
+    {
+      "date": "2026-10-22",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26600,
+      "demandTon": 71.1,
+      "supplyTon": 70.9
+    },
+    {
+      "date": "2026-10-23",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26400,
+      "demandTon": 72.6,
+      "supplyTon": 72.8
+    },
+    {
+      "date": "2026-10-24",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26500,
+      "demandTon": 74.3,
+      "supplyTon": 76.3
+    },
+    {
+      "date": "2026-10-25",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26900,
+      "demandTon": 73.1,
+      "supplyTon": 74.4
+    },
+    {
+      "date": "2026-10-26",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26100,
+      "demandTon": 76.2,
+      "supplyTon": 74.8
+    },
+    {
+      "date": "2026-10-27",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26500,
+      "demandTon": 79.2,
+      "supplyTon": 75.4
+    },
+    {
+      "date": "2026-10-28",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26700,
+      "demandTon": 77.6,
+      "supplyTon": 78.6
+    },
+    {
+      "date": "2026-10-29",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26700,
+      "demandTon": 78.8,
+      "supplyTon": 77.7
+    },
+    {
+      "date": "2026-10-30",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27100,
+      "demandTon": 81.5,
+      "supplyTon": 75.1
+    },
+    {
+      "date": "2026-10-31",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27500,
+      "demandTon": 77.2,
+      "supplyTon": 72.7
+    },
+    {
+      "date": "2026-11-01",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28000,
+      "demandTon": 78.2,
+      "supplyTon": 73.7
+    },
+    {
+      "date": "2026-11-02",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28000,
+      "demandTon": 74.6,
+      "supplyTon": 69.7
+    },
+    {
+      "date": "2026-11-03",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28700,
+      "demandTon": 73.2,
+      "supplyTon": 68.9
+    },
+    {
+      "date": "2026-11-04",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29100,
+      "demandTon": 73.5,
+      "supplyTon": 70.5
+    },
+    {
+      "date": "2026-11-05",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29400,
+      "demandTon": 70.7,
+      "supplyTon": 65.6
+    },
+    {
+      "date": "2026-11-06",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28900,
+      "demandTon": 71.4,
+      "supplyTon": 65.7
+    },
+    {
+      "date": "2026-11-07",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28700,
+      "demandTon": 67.5,
+      "supplyTon": 65.5
+    },
+    {
+      "date": "2026-11-08",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29200,
+      "demandTon": 69.4,
+      "supplyTon": 64.3
+    },
+    {
+      "date": "2026-11-09",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28800,
+      "demandTon": 67.9,
+      "supplyTon": 65.7
+    },
+    {
+      "date": "2026-11-10",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28200,
+      "demandTon": 70.6,
+      "supplyTon": 66.2
+    },
+    {
+      "date": "2026-11-11",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28200,
+      "demandTon": 68.9,
+      "supplyTon": 63.6
+    },
+    {
+      "date": "2026-11-12",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27900,
+      "demandTon": 72.8,
+      "supplyTon": 64.9
+    },
+    {
+      "date": "2026-11-13",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27300,
+      "demandTon": 74.7,
+      "supplyTon": 66.5
+    },
+    {
+      "date": "2026-11-14",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27500,
+      "demandTon": 73.3,
+      "supplyTon": 69.7
+    },
+    {
+      "date": "2026-11-15",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27700,
+      "demandTon": 75.1,
+      "supplyTon": 71.7
+    },
+    {
+      "date": "2026-11-16",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27800,
+      "demandTon": 80.2,
+      "supplyTon": 70.9
+    },
+    {
+      "date": "2026-11-17",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27700,
+      "demandTon": 79.1,
+      "supplyTon": 76.8
+    },
+    {
+      "date": "2026-11-18",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27600,
+      "demandTon": 79.7,
+      "supplyTon": 75.2
+    },
+    {
+      "date": "2026-11-19",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28000,
+      "demandTon": 81.1,
+      "supplyTon": 76.8
+    },
+    {
+      "date": "2026-11-20",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27200,
+      "demandTon": 80.2,
+      "supplyTon": 77.6
+    },
+    {
+      "date": "2026-11-21",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27600,
+      "demandTon": 80.2,
+      "supplyTon": 77.6
+    },
+    {
+      "date": "2026-11-22",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27100,
+      "demandTon": 75.1,
+      "supplyTon": 78.1
+    },
+    {
+      "date": "2026-11-23",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27200,
+      "demandTon": 73.2,
+      "supplyTon": 77.3
+    },
+    {
+      "date": "2026-11-24",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 26900,
+      "demandTon": 72.6,
+      "supplyTon": 73.8
+    },
+    {
+      "date": "2026-11-25",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27000,
+      "demandTon": 69.9,
+      "supplyTon": 70.9
+    },
+    {
+      "date": "2026-11-26",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27400,
+      "demandTon": 69.4,
+      "supplyTon": 74
+    },
+    {
+      "date": "2026-11-27",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28000,
+      "demandTon": 67.9,
+      "supplyTon": 68.3
+    },
+    {
+      "date": "2026-11-28",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 27900,
+      "demandTon": 67.2,
+      "supplyTon": 66.9
+    },
+    {
+      "date": "2026-11-29",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28700,
+      "demandTon": 70.3,
+      "supplyTon": 67.5
+    },
+    {
+      "date": "2026-11-30",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28800,
+      "demandTon": 68.9,
+      "supplyTon": 66.9
+    },
+    {
+      "date": "2026-12-01",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29600,
+      "demandTon": 69.7,
+      "supplyTon": 65.2
+    },
+    {
+      "date": "2026-12-02",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29400,
+      "demandTon": 72.3,
+      "supplyTon": 62.9
+    },
+    {
+      "date": "2026-12-03",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 30000,
+      "demandTon": 71,
+      "supplyTon": 64.2
+    },
+    {
+      "date": "2026-12-04",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29700,
+      "demandTon": 76.3,
+      "supplyTon": 64.1
+    },
+    {
+      "date": "2026-12-05",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 30100,
+      "demandTon": 78.1,
+      "supplyTon": 63.5
+    },
+    {
+      "date": "2026-12-06",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29300,
+      "demandTon": 78.2,
+      "supplyTon": 69.2
+    },
+    {
+      "date": "2026-12-07",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 29600,
+      "demandTon": 81,
+      "supplyTon": 70.8
+    },
+    {
+      "date": "2026-12-08",
+      "commodityId": "cmd-bawang-merah",
+      "actualPrice": 28800,
+      "demandTon": 80,
+      "supplyTon": 71.3
+    },
+    {
+      "date": "2026-10-10",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11500,
+      "demandTon": 91.8,
+      "supplyTon": 79.8
+    },
+    {
+      "date": "2026-10-11",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11250,
+      "demandTon": 89.6,
+      "supplyTon": 73.9
+    },
+    {
+      "date": "2026-10-12",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11150,
+      "demandTon": 86.4,
+      "supplyTon": 73.3
+    },
+    {
+      "date": "2026-10-13",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11000,
+      "demandTon": 84.1,
+      "supplyTon": 72.5
+    },
+    {
+      "date": "2026-10-14",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 10750,
+      "demandTon": 83,
+      "supplyTon": 77
+    },
+    {
+      "date": "2026-10-15",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 10900,
+      "demandTon": 79.8,
+      "supplyTon": 79.7
+    },
+    {
+      "date": "2026-10-16",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 10600,
+      "demandTon": 80.1,
+      "supplyTon": 77.3
+    },
+    {
+      "date": "2026-10-17",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 10650,
+      "demandTon": 80.4,
+      "supplyTon": 78.6
+    },
+    {
+      "date": "2026-10-18",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 10900,
+      "demandTon": 77.8,
+      "supplyTon": 80.8
+    },
+    {
+      "date": "2026-10-19",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11000,
+      "demandTon": 81,
+      "supplyTon": 82.3
+    },
+    {
+      "date": "2026-10-20",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 10950,
+      "demandTon": 81.9,
+      "supplyTon": 88.7
+    },
+    {
+      "date": "2026-10-21",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11200,
+      "demandTon": 83.3,
+      "supplyTon": 86.8
+    },
+    {
+      "date": "2026-10-22",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11100,
+      "demandTon": 87,
+      "supplyTon": 92
+    },
+    {
+      "date": "2026-10-23",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11100,
+      "demandTon": 88.7,
+      "supplyTon": 92.4
+    },
+    {
+      "date": "2026-10-24",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11300,
+      "demandTon": 91.5,
+      "supplyTon": 88.4
+    },
+    {
+      "date": "2026-10-25",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11200,
+      "demandTon": 90.3,
+      "supplyTon": 87.7
+    },
+    {
+      "date": "2026-10-26",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11050,
+      "demandTon": 91.6,
+      "supplyTon": 92.2
+    },
+    {
+      "date": "2026-10-27",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11300,
+      "demandTon": 94.9,
+      "supplyTon": 87.7
+    },
+    {
+      "date": "2026-10-28",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11500,
+      "demandTon": 94.3,
+      "supplyTon": 85.2
+    },
+    {
+      "date": "2026-10-29",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11450,
+      "demandTon": 91.9,
+      "supplyTon": 84.9
+    },
+    {
+      "date": "2026-10-30",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11700,
+      "demandTon": 87.7,
+      "supplyTon": 84.8
+    },
+    {
+      "date": "2026-10-31",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11900,
+      "demandTon": 88.7,
+      "supplyTon": 83.2
+    },
+    {
+      "date": "2026-11-01",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12150,
+      "demandTon": 86.3,
+      "supplyTon": 78.2
+    },
+    {
+      "date": "2026-11-02",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12100,
+      "demandTon": 85.6,
+      "supplyTon": 78.9
+    },
+    {
+      "date": "2026-11-03",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12200,
+      "demandTon": 79.3,
+      "supplyTon": 74.7
+    },
+    {
+      "date": "2026-11-04",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12200,
+      "demandTon": 77.8,
+      "supplyTon": 78.2
+    },
+    {
+      "date": "2026-11-05",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12100,
+      "demandTon": 78,
+      "supplyTon": 72.6
+    },
+    {
+      "date": "2026-11-06",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12000,
+      "demandTon": 78.1,
+      "supplyTon": 73.6
+    },
+    {
+      "date": "2026-11-07",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11850,
+      "demandTon": 77.2,
+      "supplyTon": 79.4
+    },
+    {
+      "date": "2026-11-08",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11550,
+      "demandTon": 79.9,
+      "supplyTon": 74.5
+    },
+    {
+      "date": "2026-11-09",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11450,
+      "demandTon": 80.7,
+      "supplyTon": 76.7
+    },
+    {
+      "date": "2026-11-10",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11500,
+      "demandTon": 84.1,
+      "supplyTon": 82.8
+    },
+    {
+      "date": "2026-11-11",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11350,
+      "demandTon": 85.6,
+      "supplyTon": 81.2
+    },
+    {
+      "date": "2026-11-12",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11200,
+      "demandTon": 91.1,
+      "supplyTon": 86
+    },
+    {
+      "date": "2026-11-13",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11100,
+      "demandTon": 88.9,
+      "supplyTon": 85.2
+    },
+    {
+      "date": "2026-11-14",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11350,
+      "demandTon": 93.8,
+      "supplyTon": 85.8
+    },
+    {
+      "date": "2026-11-15",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11300,
+      "demandTon": 94.4,
+      "supplyTon": 86.3
+    },
+    {
+      "date": "2026-11-16",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11200,
+      "demandTon": 91.5,
+      "supplyTon": 91.3
+    },
+    {
+      "date": "2026-11-17",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11400,
+      "demandTon": 94.7,
+      "supplyTon": 93
+    },
+    {
+      "date": "2026-11-18",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11350,
+      "demandTon": 90.4,
+      "supplyTon": 89.9
+    },
+    {
+      "date": "2026-11-19",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11400,
+      "demandTon": 91.6,
+      "supplyTon": 92.5
+    },
+    {
+      "date": "2026-11-20",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11500,
+      "demandTon": 85.8,
+      "supplyTon": 89.1
+    },
+    {
+      "date": "2026-11-21",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11600,
+      "demandTon": 86,
+      "supplyTon": 89.6
+    },
+    {
+      "date": "2026-11-22",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11700,
+      "demandTon": 84.8,
+      "supplyTon": 87.5
+    },
+    {
+      "date": "2026-11-23",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11450,
+      "demandTon": 81.3,
+      "supplyTon": 84.1
+    },
+    {
+      "date": "2026-11-24",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11500,
+      "demandTon": 82.1,
+      "supplyTon": 79.8
+    },
+    {
+      "date": "2026-11-25",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11850,
+      "demandTon": 79.1,
+      "supplyTon": 79
+    },
+    {
+      "date": "2026-11-26",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12000,
+      "demandTon": 79.5,
+      "supplyTon": 78
+    },
+    {
+      "date": "2026-11-27",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12100,
+      "demandTon": 78,
+      "supplyTon": 75
+    },
+    {
+      "date": "2026-11-28",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12150,
+      "demandTon": 83,
+      "supplyTon": 78.7
+    },
+    {
+      "date": "2026-11-29",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12350,
+      "demandTon": 84.9,
+      "supplyTon": 72.9
+    },
+    {
+      "date": "2026-11-30",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12700,
+      "demandTon": 85.7,
+      "supplyTon": 77.5
+    },
+    {
+      "date": "2026-12-01",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12550,
+      "demandTon": 85.1,
+      "supplyTon": 78.7
+    },
+    {
+      "date": "2026-12-02",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12500,
+      "demandTon": 90.9,
+      "supplyTon": 79.6
+    },
+    {
+      "date": "2026-12-03",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12600,
+      "demandTon": 91.6,
+      "supplyTon": 80.1
+    },
+    {
+      "date": "2026-12-04",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12550,
+      "demandTon": 91.5,
+      "supplyTon": 79.1
+    },
+    {
+      "date": "2026-12-05",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 12450,
+      "demandTon": 94.5,
+      "supplyTon": 86.1
+    },
+    {
+      "date": "2026-12-06",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11900,
+      "demandTon": 93.6,
+      "supplyTon": 87.7
+    },
+    {
+      "date": "2026-12-07",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11850,
+      "demandTon": 91,
+      "supplyTon": 88.3
+    },
+    {
+      "date": "2026-12-08",
+      "commodityId": "cmd-tomat",
+      "actualPrice": 11650,
+      "demandTon": 92.8,
+      "supplyTon": 86.3
+    },
+    {
+      "date": "2026-10-10",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 94.5,
+      "supplyTon": 101.7
+    },
+    {
+      "date": "2026-10-11",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16350,
+      "demandTon": 96.7,
+      "supplyTon": 104
+    },
+    {
+      "date": "2026-10-12",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 98.3,
+      "supplyTon": 96.8
+    },
+    {
+      "date": "2026-10-13",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16200,
+      "demandTon": 100.2,
+      "supplyTon": 97.2
+    },
+    {
+      "date": "2026-10-14",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 100.1,
+      "supplyTon": 95.7
+    },
+    {
+      "date": "2026-10-15",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 100.7,
+      "supplyTon": 92.1
+    },
+    {
+      "date": "2026-10-16",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 98.5,
+      "supplyTon": 87.9
+    },
+    {
+      "date": "2026-10-17",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16050,
+      "demandTon": 94,
+      "supplyTon": 85.6
+    },
+    {
+      "date": "2026-10-18",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16050,
+      "demandTon": 90.5,
+      "supplyTon": 90.5
+    },
+    {
+      "date": "2026-10-19",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 91.2,
+      "supplyTon": 87.3
+    },
+    {
+      "date": "2026-10-20",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16200,
+      "demandTon": 90.3,
+      "supplyTon": 90
+    },
+    {
+      "date": "2026-10-21",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 85.5,
+      "supplyTon": 90.5
+    },
+    {
+      "date": "2026-10-22",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16200,
+      "demandTon": 84.5,
+      "supplyTon": 87.4
+    },
+    {
+      "date": "2026-10-23",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16000,
+      "demandTon": 83.5,
+      "supplyTon": 87.6
+    },
+    {
+      "date": "2026-10-24",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 82.3,
+      "supplyTon": 88.9
+    },
+    {
+      "date": "2026-10-25",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15950,
+      "demandTon": 88,
+      "supplyTon": 90.9
+    },
+    {
+      "date": "2026-10-26",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16000,
+      "demandTon": 85.8,
+      "supplyTon": 98.5
+    },
+    {
+      "date": "2026-10-27",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15850,
+      "demandTon": 92.2,
+      "supplyTon": 101.3
+    },
+    {
+      "date": "2026-10-28",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15700,
+      "demandTon": 90.2,
+      "supplyTon": 99.6
+    },
+    {
+      "date": "2026-10-29",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15600,
+      "demandTon": 96.1,
+      "supplyTon": 103.6
+    },
+    {
+      "date": "2026-10-30",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15650,
+      "demandTon": 95.7,
+      "supplyTon": 104.3
+    },
+    {
+      "date": "2026-10-31",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15600,
+      "demandTon": 98.2,
+      "supplyTon": 100.4
+    },
+    {
+      "date": "2026-11-01",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15800,
+      "demandTon": 100.4,
+      "supplyTon": 102.9
+    },
+    {
+      "date": "2026-11-02",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15900,
+      "demandTon": 101.4,
+      "supplyTon": 99.9
+    },
+    {
+      "date": "2026-11-03",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16000,
+      "demandTon": 96.9,
+      "supplyTon": 104.8
+    },
+    {
+      "date": "2026-11-04",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 96,
+      "supplyTon": 102.4
+    },
+    {
+      "date": "2026-11-05",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16500,
+      "demandTon": 94.4,
+      "supplyTon": 97.2
+    },
+    {
+      "date": "2026-11-06",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16400,
+      "demandTon": 93.3,
+      "supplyTon": 93.4
+    },
+    {
+      "date": "2026-11-07",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16700,
+      "demandTon": 94.5,
+      "supplyTon": 96.8
+    },
+    {
+      "date": "2026-11-08",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16700,
+      "demandTon": 89.1,
+      "supplyTon": 92.9
+    },
+    {
+      "date": "2026-11-09",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16500,
+      "demandTon": 89.1,
+      "supplyTon": 92.1
+    },
+    {
+      "date": "2026-11-10",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16650,
+      "demandTon": 85.5,
+      "supplyTon": 87.8
+    },
+    {
+      "date": "2026-11-11",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16400,
+      "demandTon": 86.5,
+      "supplyTon": 89.8
+    },
+    {
+      "date": "2026-11-12",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16500,
+      "demandTon": 86.6,
+      "supplyTon": 83.7
+    },
+    {
+      "date": "2026-11-13",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16500,
+      "demandTon": 84.3,
+      "supplyTon": 85.2
+    },
+    {
+      "date": "2026-11-14",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16500,
+      "demandTon": 84.2,
+      "supplyTon": 86.9
+    },
+    {
+      "date": "2026-11-15",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 86.6,
+      "supplyTon": 86.2
+    },
+    {
+      "date": "2026-11-16",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16450,
+      "demandTon": 90.5,
+      "supplyTon": 90.4
+    },
+    {
+      "date": "2026-11-17",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16350,
+      "demandTon": 93.9,
+      "supplyTon": 94.1
+    },
+    {
+      "date": "2026-11-18",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16450,
+      "demandTon": 94.3,
+      "supplyTon": 95.3
+    },
+    {
+      "date": "2026-11-19",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16400,
+      "demandTon": 95.8,
+      "supplyTon": 94.3
+    },
+    {
+      "date": "2026-11-20",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16450,
+      "demandTon": 100.4,
+      "supplyTon": 99.8
+    },
+    {
+      "date": "2026-11-21",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16350,
+      "demandTon": 100.7,
+      "supplyTon": 103.4
+    },
+    {
+      "date": "2026-11-22",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 97,
+      "supplyTon": 100.5
+    },
+    {
+      "date": "2026-11-23",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16100,
+      "demandTon": 98.9,
+      "supplyTon": 102.2
+    },
+    {
+      "date": "2026-11-24",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16150,
+      "demandTon": 96.6,
+      "supplyTon": 100.5
+    },
+    {
+      "date": "2026-11-25",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16050,
+      "demandTon": 96.3,
+      "supplyTon": 103.9
+    },
+    {
+      "date": "2026-11-26",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15900,
+      "demandTon": 92.4,
+      "supplyTon": 99.6
+    },
+    {
+      "date": "2026-11-27",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16000,
+      "demandTon": 90.9,
+      "supplyTon": 100.6
+    },
+    {
+      "date": "2026-11-28",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15950,
+      "demandTon": 89.1,
+      "supplyTon": 97.4
+    },
+    {
+      "date": "2026-11-29",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 15950,
+      "demandTon": 86.6,
+      "supplyTon": 97.6
+    },
+    {
+      "date": "2026-11-30",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 85.7,
+      "supplyTon": 99.7
+    },
+    {
+      "date": "2026-12-01",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16300,
+      "demandTon": 83.9,
+      "supplyTon": 95.9
+    },
+    {
+      "date": "2026-12-02",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16400,
+      "demandTon": 82.7,
+      "supplyTon": 95.1
+    },
+    {
+      "date": "2026-12-03",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16750,
+      "demandTon": 85.5,
+      "supplyTon": 91
+    },
+    {
+      "date": "2026-12-04",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16700,
+      "demandTon": 88,
+      "supplyTon": 88.2
+    },
+    {
+      "date": "2026-12-05",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16850,
+      "demandTon": 87.2,
+      "supplyTon": 84.1
+    },
+    {
+      "date": "2026-12-06",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16800,
+      "demandTon": 90.2,
+      "supplyTon": 88.5
+    },
+    {
+      "date": "2026-12-07",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16900,
+      "demandTon": 90,
+      "supplyTon": 83.5
+    },
+    {
+      "date": "2026-12-08",
+      "commodityId": "cmd-kentang",
+      "actualPrice": 16850,
+      "demandTon": 93.6,
+      "supplyTon": 83.5
+    },
+    {
+      "date": "2026-10-10",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14500,
+      "demandTon": 71.2,
+      "supplyTon": 66.4
+    },
+    {
+      "date": "2026-10-11",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14300,
+      "demandTon": 73.6,
+      "supplyTon": 63.9
+    },
+    {
+      "date": "2026-10-12",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14100,
+      "demandTon": 69.4,
+      "supplyTon": 66.2
+    },
+    {
+      "date": "2026-10-13",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14000,
+      "demandTon": 68.2,
+      "supplyTon": 62.3
+    },
+    {
+      "date": "2026-10-14",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13850,
+      "demandTon": 68.8,
+      "supplyTon": 64.8
+    },
+    {
+      "date": "2026-10-15",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13850,
+      "demandTon": 67.3,
+      "supplyTon": 63.6
+    },
+    {
+      "date": "2026-10-16",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13700,
+      "demandTon": 63.6,
+      "supplyTon": 65.2
+    },
+    {
+      "date": "2026-10-17",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13600,
+      "demandTon": 64.4,
+      "supplyTon": 65
+    },
+    {
+      "date": "2026-10-18",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13800,
+      "demandTon": 62.7,
+      "supplyTon": 68.1
+    },
+    {
+      "date": "2026-10-19",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13650,
+      "demandTon": 64.3,
+      "supplyTon": 65.7
+    },
+    {
+      "date": "2026-10-20",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13800,
+      "demandTon": 62.9,
+      "supplyTon": 71.3
+    },
+    {
+      "date": "2026-10-21",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13950,
+      "demandTon": 64.1,
+      "supplyTon": 72
+    },
+    {
+      "date": "2026-10-22",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13750,
+      "demandTon": 64.2,
+      "supplyTon": 72
+    },
+    {
+      "date": "2026-10-23",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13750,
+      "demandTon": 65.9,
+      "supplyTon": 70.9
+    },
+    {
+      "date": "2026-10-24",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13700,
+      "demandTon": 69.1,
+      "supplyTon": 76.7
+    },
+    {
+      "date": "2026-10-25",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13900,
+      "demandTon": 68.6,
+      "supplyTon": 73.3
+    },
+    {
+      "date": "2026-10-26",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13850,
+      "demandTon": 69.8,
+      "supplyTon": 78.7
+    },
+    {
+      "date": "2026-10-27",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13800,
+      "demandTon": 71,
+      "supplyTon": 78.5
+    },
+    {
+      "date": "2026-10-28",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13900,
+      "demandTon": 74.1,
+      "supplyTon": 77.3
+    },
+    {
+      "date": "2026-10-29",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13800,
+      "demandTon": 74,
+      "supplyTon": 76
+    },
+    {
+      "date": "2026-10-30",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14050,
+      "demandTon": 72.4,
+      "supplyTon": 73.3
+    },
+    {
+      "date": "2026-10-31",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14000,
+      "demandTon": 70.8,
+      "supplyTon": 71.4
+    },
+    {
+      "date": "2026-11-01",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14300,
+      "demandTon": 71.3,
+      "supplyTon": 69.8
+    },
+    {
+      "date": "2026-11-02",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14450,
+      "demandTon": 68.1,
+      "supplyTon": 71.7
+    },
+    {
+      "date": "2026-11-03",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14650,
+      "demandTon": 67,
+      "supplyTon": 68.8
+    },
+    {
+      "date": "2026-11-04",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14700,
+      "demandTon": 67.6,
+      "supplyTon": 65.5
+    },
+    {
+      "date": "2026-11-05",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14750,
+      "demandTon": 63.6,
+      "supplyTon": 67
+    },
+    {
+      "date": "2026-11-06",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14800,
+      "demandTon": 63.4,
+      "supplyTon": 65.5
+    },
+    {
+      "date": "2026-11-07",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14650,
+      "demandTon": 63.1,
+      "supplyTon": 65.1
+    },
+    {
+      "date": "2026-11-08",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14550,
+      "demandTon": 62.3,
+      "supplyTon": 62.3
+    },
+    {
+      "date": "2026-11-09",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14400,
+      "demandTon": 63.6,
+      "supplyTon": 65.5
+    },
+    {
+      "date": "2026-11-10",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14250,
+      "demandTon": 64.4,
+      "supplyTon": 62.9
+    },
+    {
+      "date": "2026-11-11",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14150,
+      "demandTon": 63.2,
+      "supplyTon": 67.8
+    },
+    {
+      "date": "2026-11-12",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14150,
+      "demandTon": 64.8,
+      "supplyTon": 68.3
+    },
+    {
+      "date": "2026-11-13",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14050,
+      "demandTon": 66.6,
+      "supplyTon": 70.6
+    },
+    {
+      "date": "2026-11-14",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14100,
+      "demandTon": 69.4,
+      "supplyTon": 70.1
+    },
+    {
+      "date": "2026-11-15",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14050,
+      "demandTon": 71.1,
+      "supplyTon": 73.6
+    },
+    {
+      "date": "2026-11-16",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13950,
+      "demandTon": 70.6,
+      "supplyTon": 76.2
+    },
+    {
+      "date": "2026-11-17",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14150,
+      "demandTon": 74.6,
+      "supplyTon": 76.3
+    },
+    {
+      "date": "2026-11-18",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14150,
+      "demandTon": 72.8,
+      "supplyTon": 76.8
+    },
+    {
+      "date": "2026-11-19",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14050,
+      "demandTon": 73.1,
+      "supplyTon": 73.5
+    },
+    {
+      "date": "2026-11-20",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14150,
+      "demandTon": 72.5,
+      "supplyTon": 75.9
+    },
+    {
+      "date": "2026-11-21",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14000,
+      "demandTon": 71.3,
+      "supplyTon": 77.6
+    },
+    {
+      "date": "2026-11-22",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13900,
+      "demandTon": 70.4,
+      "supplyTon": 75
+    },
+    {
+      "date": "2026-11-23",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13950,
+      "demandTon": 68.8,
+      "supplyTon": 72.6
+    },
+    {
+      "date": "2026-11-24",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14100,
+      "demandTon": 65.5,
+      "supplyTon": 72.7
+    },
+    {
+      "date": "2026-11-25",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 13950,
+      "demandTon": 62.9,
+      "supplyTon": 73.2
+    },
+    {
+      "date": "2026-11-26",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14100,
+      "demandTon": 65.1,
+      "supplyTon": 71
+    },
+    {
+      "date": "2026-11-27",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14300,
+      "demandTon": 61.4,
+      "supplyTon": 68.9
+    },
+    {
+      "date": "2026-11-28",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14400,
+      "demandTon": 61.4,
+      "supplyTon": 67.9
+    },
+    {
+      "date": "2026-11-29",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14700,
+      "demandTon": 63.1,
+      "supplyTon": 65.2
+    },
+    {
+      "date": "2026-11-30",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14650,
+      "demandTon": 64.4,
+      "supplyTon": 65.3
+    },
+    {
+      "date": "2026-12-01",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14800,
+      "demandTon": 65,
+      "supplyTon": 64.7
+    },
+    {
+      "date": "2026-12-02",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 15100,
+      "demandTon": 65.1,
+      "supplyTon": 63.9
+    },
+    {
+      "date": "2026-12-03",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 15050,
+      "demandTon": 67.8,
+      "supplyTon": 61.5
+    },
+    {
+      "date": "2026-12-04",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14900,
+      "demandTon": 69.1,
+      "supplyTon": 66.1
+    },
+    {
+      "date": "2026-12-05",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14800,
+      "demandTon": 69.5,
+      "supplyTon": 66
+    },
+    {
+      "date": "2026-12-06",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14850,
+      "demandTon": 73.9,
+      "supplyTon": 64.8
+    },
+    {
+      "date": "2026-12-07",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14800,
+      "demandTon": 74.8,
+      "supplyTon": 66.7
+    },
+    {
+      "date": "2026-12-08",
+      "commodityId": "cmd-jeruk",
+      "actualPrice": 14650,
+      "demandTon": 74.3,
+      "supplyTon": 69
     }
   ],
   "forecasts": [
@@ -4157,6 +6081,966 @@
       "lowerBound": 46200,
       "upperBound": 50200,
       "predictedDemandTon": 66.8
+    },
+    {
+      "date": "2026-12-09",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28900,
+      "lowerBound": 27800,
+      "upperBound": 30000,
+      "predictedDemandTon": 78.8
+    },
+    {
+      "date": "2026-12-10",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28800,
+      "lowerBound": 27600,
+      "upperBound": 30000,
+      "predictedDemandTon": 78
+    },
+    {
+      "date": "2026-12-11",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27400,
+      "upperBound": 30000,
+      "predictedDemandTon": 76.9
+    },
+    {
+      "date": "2026-12-12",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27300,
+      "upperBound": 30100,
+      "predictedDemandTon": 75.5
+    },
+    {
+      "date": "2026-12-13",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27300,
+      "upperBound": 30100,
+      "predictedDemandTon": 74
+    },
+    {
+      "date": "2026-12-14",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27200,
+      "upperBound": 30200,
+      "predictedDemandTon": 72.6
+    },
+    {
+      "date": "2026-12-15",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27100,
+      "upperBound": 30300,
+      "predictedDemandTon": 71.4
+    },
+    {
+      "date": "2026-12-16",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27000,
+      "upperBound": 30400,
+      "predictedDemandTon": 70.5
+    },
+    {
+      "date": "2026-12-17",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 27000,
+      "upperBound": 30400,
+      "predictedDemandTon": 70.1
+    },
+    {
+      "date": "2026-12-18",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 26900,
+      "upperBound": 30500,
+      "predictedDemandTon": 70.2
+    },
+    {
+      "date": "2026-12-19",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 26800,
+      "upperBound": 30600,
+      "predictedDemandTon": 70.8
+    },
+    {
+      "date": "2026-12-20",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28600,
+      "lowerBound": 26700,
+      "upperBound": 30500,
+      "predictedDemandTon": 71.8
+    },
+    {
+      "date": "2026-12-21",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28600,
+      "lowerBound": 26600,
+      "upperBound": 30600,
+      "predictedDemandTon": 73.3
+    },
+    {
+      "date": "2026-12-22",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28600,
+      "lowerBound": 26500,
+      "upperBound": 30700,
+      "predictedDemandTon": 74.9
+    },
+    {
+      "date": "2026-12-23",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28700,
+      "lowerBound": 26500,
+      "upperBound": 30900,
+      "predictedDemandTon": 76.7
+    },
+    {
+      "date": "2026-12-24",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 28800,
+      "lowerBound": 26500,
+      "upperBound": 31100,
+      "predictedDemandTon": 78.4
+    },
+    {
+      "date": "2026-12-25",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29000,
+      "lowerBound": 26600,
+      "upperBound": 31400,
+      "predictedDemandTon": 79.8
+    },
+    {
+      "date": "2026-12-26",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29200,
+      "lowerBound": 26800,
+      "upperBound": 31600,
+      "predictedDemandTon": 80.9
+    },
+    {
+      "date": "2026-12-27",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29500,
+      "lowerBound": 27000,
+      "upperBound": 32000,
+      "predictedDemandTon": 81.6
+    },
+    {
+      "date": "2026-12-28",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29800,
+      "lowerBound": 27200,
+      "upperBound": 32400,
+      "predictedDemandTon": 81.8
+    },
+    {
+      "date": "2026-12-29",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30100,
+      "lowerBound": 27300,
+      "upperBound": 32900,
+      "predictedDemandTon": 81.5
+    },
+    {
+      "date": "2026-12-30",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30300,
+      "lowerBound": 27500,
+      "upperBound": 33100,
+      "predictedDemandTon": 80.7
+    },
+    {
+      "date": "2026-12-31",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30400,
+      "lowerBound": 27500,
+      "upperBound": 33300,
+      "predictedDemandTon": 79.5
+    },
+    {
+      "date": "2027-01-01",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30400,
+      "lowerBound": 27400,
+      "upperBound": 33400,
+      "predictedDemandTon": 78.1
+    },
+    {
+      "date": "2027-01-02",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30400,
+      "lowerBound": 27300,
+      "upperBound": 33500,
+      "predictedDemandTon": 76.7
+    },
+    {
+      "date": "2027-01-03",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30300,
+      "lowerBound": 27100,
+      "upperBound": 33500,
+      "predictedDemandTon": 75.2
+    },
+    {
+      "date": "2027-01-04",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 30100,
+      "lowerBound": 26900,
+      "upperBound": 33300,
+      "predictedDemandTon": 74
+    },
+    {
+      "date": "2027-01-05",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29900,
+      "lowerBound": 26600,
+      "upperBound": 33200,
+      "predictedDemandTon": 73.2
+    },
+    {
+      "date": "2027-01-06",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29800,
+      "lowerBound": 26500,
+      "upperBound": 33100,
+      "predictedDemandTon": 72.8
+    },
+    {
+      "date": "2027-01-07",
+      "commodityId": "cmd-bawang-merah",
+      "predictedPrice": 29600,
+      "lowerBound": 26200,
+      "upperBound": 33000,
+      "predictedDemandTon": 72.9
+    },
+    {
+      "date": "2026-12-09",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11450,
+      "lowerBound": 10950,
+      "upperBound": 11950,
+      "predictedDemandTon": 87.5
+    },
+    {
+      "date": "2026-12-10",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11400,
+      "lowerBound": 10850,
+      "upperBound": 11950,
+      "predictedDemandTon": 85.8
+    },
+    {
+      "date": "2026-12-11",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11400,
+      "lowerBound": 10800,
+      "upperBound": 12000,
+      "predictedDemandTon": 84.1
+    },
+    {
+      "date": "2026-12-12",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11400,
+      "lowerBound": 10800,
+      "upperBound": 12000,
+      "predictedDemandTon": 82.7
+    },
+    {
+      "date": "2026-12-13",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11450,
+      "lowerBound": 10800,
+      "upperBound": 12100,
+      "predictedDemandTon": 81.6
+    },
+    {
+      "date": "2026-12-14",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11500,
+      "lowerBound": 10800,
+      "upperBound": 12200,
+      "predictedDemandTon": 81.1
+    },
+    {
+      "date": "2026-12-15",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11550,
+      "lowerBound": 10800,
+      "upperBound": 12300,
+      "predictedDemandTon": 81.1
+    },
+    {
+      "date": "2026-12-16",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11600,
+      "lowerBound": 10800,
+      "upperBound": 12400,
+      "predictedDemandTon": 81.7
+    },
+    {
+      "date": "2026-12-17",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11650,
+      "lowerBound": 10850,
+      "upperBound": 12450,
+      "predictedDemandTon": 82.8
+    },
+    {
+      "date": "2026-12-18",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11650,
+      "lowerBound": 10800,
+      "upperBound": 12500,
+      "predictedDemandTon": 84.4
+    },
+    {
+      "date": "2026-12-19",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11700,
+      "lowerBound": 10800,
+      "upperBound": 12600,
+      "predictedDemandTon": 86.3
+    },
+    {
+      "date": "2026-12-20",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11700,
+      "lowerBound": 10800,
+      "upperBound": 12600,
+      "predictedDemandTon": 88.4
+    },
+    {
+      "date": "2026-12-21",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11750,
+      "lowerBound": 10800,
+      "upperBound": 12700,
+      "predictedDemandTon": 90.4
+    },
+    {
+      "date": "2026-12-22",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11800,
+      "lowerBound": 10800,
+      "upperBound": 12800,
+      "predictedDemandTon": 92.1
+    },
+    {
+      "date": "2026-12-23",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11850,
+      "lowerBound": 10800,
+      "upperBound": 12900,
+      "predictedDemandTon": 93.5
+    },
+    {
+      "date": "2026-12-24",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11950,
+      "lowerBound": 10850,
+      "upperBound": 13050,
+      "predictedDemandTon": 94.3
+    },
+    {
+      "date": "2026-12-25",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12050,
+      "lowerBound": 10900,
+      "upperBound": 13200,
+      "predictedDemandTon": 94.6
+    },
+    {
+      "date": "2026-12-26",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12150,
+      "lowerBound": 10950,
+      "upperBound": 13350,
+      "predictedDemandTon": 94.3
+    },
+    {
+      "date": "2026-12-27",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12250,
+      "lowerBound": 11050,
+      "upperBound": 13450,
+      "predictedDemandTon": 93.5
+    },
+    {
+      "date": "2026-12-28",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12300,
+      "lowerBound": 11050,
+      "upperBound": 13550,
+      "predictedDemandTon": 92.2
+    },
+    {
+      "date": "2026-12-29",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12400,
+      "lowerBound": 11100,
+      "upperBound": 13700,
+      "predictedDemandTon": 90.6
+    },
+    {
+      "date": "2026-12-30",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12400,
+      "lowerBound": 11050,
+      "upperBound": 13750,
+      "predictedDemandTon": 88.9
+    },
+    {
+      "date": "2026-12-31",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12350,
+      "lowerBound": 10950,
+      "upperBound": 13750,
+      "predictedDemandTon": 87.2
+    },
+    {
+      "date": "2027-01-01",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12300,
+      "lowerBound": 10900,
+      "upperBound": 13700,
+      "predictedDemandTon": 85.8
+    },
+    {
+      "date": "2027-01-02",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12200,
+      "lowerBound": 10750,
+      "upperBound": 13650,
+      "predictedDemandTon": 84.7
+    },
+    {
+      "date": "2027-01-03",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12100,
+      "lowerBound": 10650,
+      "upperBound": 13550,
+      "predictedDemandTon": 84.2
+    },
+    {
+      "date": "2027-01-04",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 12000,
+      "lowerBound": 10500,
+      "upperBound": 13500,
+      "predictedDemandTon": 84.2
+    },
+    {
+      "date": "2027-01-05",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11900,
+      "lowerBound": 10400,
+      "upperBound": 13400,
+      "predictedDemandTon": 84.8
+    },
+    {
+      "date": "2027-01-06",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11850,
+      "lowerBound": 10300,
+      "upperBound": 13400,
+      "predictedDemandTon": 85.9
+    },
+    {
+      "date": "2027-01-07",
+      "commodityId": "cmd-tomat",
+      "predictedPrice": 11800,
+      "lowerBound": 10250,
+      "upperBound": 13350,
+      "predictedDemandTon": 87.5
+    },
+    {
+      "date": "2026-12-09",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16650,
+      "upperBound": 17350,
+      "predictedDemandTon": 97.3
+    },
+    {
+      "date": "2026-12-10",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16600,
+      "upperBound": 17400,
+      "predictedDemandTon": 98.4
+    },
+    {
+      "date": "2026-12-11",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16600,
+      "upperBound": 17400,
+      "predictedDemandTon": 98.9
+    },
+    {
+      "date": "2026-12-12",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16550,
+      "upperBound": 17450,
+      "predictedDemandTon": 98.8
+    },
+    {
+      "date": "2026-12-13",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16550,
+      "upperBound": 17450,
+      "predictedDemandTon": 98.1
+    },
+    {
+      "date": "2026-12-14",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16500,
+      "upperBound": 17500,
+      "predictedDemandTon": 96.9
+    },
+    {
+      "date": "2026-12-15",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16500,
+      "upperBound": 17500,
+      "predictedDemandTon": 95.3
+    },
+    {
+      "date": "2026-12-16",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16450,
+      "upperBound": 17550,
+      "predictedDemandTon": 93.5
+    },
+    {
+      "date": "2026-12-17",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16450,
+      "upperBound": 17550,
+      "predictedDemandTon": 91.7
+    },
+    {
+      "date": "2026-12-18",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16950,
+      "lowerBound": 16400,
+      "upperBound": 17500,
+      "predictedDemandTon": 90
+    },
+    {
+      "date": "2026-12-19",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16950,
+      "lowerBound": 16350,
+      "upperBound": 17550,
+      "predictedDemandTon": 88.7
+    },
+    {
+      "date": "2026-12-20",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16900,
+      "lowerBound": 16300,
+      "upperBound": 17500,
+      "predictedDemandTon": 87.9
+    },
+    {
+      "date": "2026-12-21",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16850,
+      "lowerBound": 16200,
+      "upperBound": 17500,
+      "predictedDemandTon": 87.7
+    },
+    {
+      "date": "2026-12-22",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16800,
+      "lowerBound": 16150,
+      "upperBound": 17450,
+      "predictedDemandTon": 88.1
+    },
+    {
+      "date": "2026-12-23",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16750,
+      "lowerBound": 16050,
+      "upperBound": 17450,
+      "predictedDemandTon": 89.2
+    },
+    {
+      "date": "2026-12-24",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16750,
+      "lowerBound": 16050,
+      "upperBound": 17450,
+      "predictedDemandTon": 90.7
+    },
+    {
+      "date": "2026-12-25",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16750,
+      "lowerBound": 16000,
+      "upperBound": 17500,
+      "predictedDemandTon": 92.7
+    },
+    {
+      "date": "2026-12-26",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16800,
+      "lowerBound": 16050,
+      "upperBound": 17550,
+      "predictedDemandTon": 94.8
+    },
+    {
+      "date": "2026-12-27",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16850,
+      "lowerBound": 16050,
+      "upperBound": 17650,
+      "predictedDemandTon": 97
+    },
+    {
+      "date": "2026-12-28",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 16950,
+      "lowerBound": 16150,
+      "upperBound": 17750,
+      "predictedDemandTon": 98.9
+    },
+    {
+      "date": "2026-12-29",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17000,
+      "lowerBound": 16150,
+      "upperBound": 17850,
+      "predictedDemandTon": 100.6
+    },
+    {
+      "date": "2026-12-30",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17100,
+      "lowerBound": 16250,
+      "upperBound": 17950,
+      "predictedDemandTon": 101.7
+    },
+    {
+      "date": "2026-12-31",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17200,
+      "lowerBound": 16300,
+      "upperBound": 18100,
+      "predictedDemandTon": 102.2
+    },
+    {
+      "date": "2027-01-01",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17250,
+      "lowerBound": 16350,
+      "upperBound": 18150,
+      "predictedDemandTon": 102.2
+    },
+    {
+      "date": "2027-01-02",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17300,
+      "lowerBound": 16350,
+      "upperBound": 18250,
+      "predictedDemandTon": 101.5
+    },
+    {
+      "date": "2027-01-03",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17350,
+      "lowerBound": 16400,
+      "upperBound": 18300,
+      "predictedDemandTon": 100.2
+    },
+    {
+      "date": "2027-01-04",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17350,
+      "lowerBound": 16350,
+      "upperBound": 18350,
+      "predictedDemandTon": 98.6
+    },
+    {
+      "date": "2027-01-05",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17350,
+      "lowerBound": 16350,
+      "upperBound": 18350,
+      "predictedDemandTon": 96.8
+    },
+    {
+      "date": "2027-01-06",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17300,
+      "lowerBound": 16250,
+      "upperBound": 18350,
+      "predictedDemandTon": 95
+    },
+    {
+      "date": "2027-01-07",
+      "commodityId": "cmd-kentang",
+      "predictedPrice": 17300,
+      "lowerBound": 16250,
+      "upperBound": 18350,
+      "predictedDemandTon": 93.3
+    },
+    {
+      "date": "2026-12-09",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14650,
+      "lowerBound": 14250,
+      "upperBound": 15050,
+      "predictedDemandTon": 71.9
+    },
+    {
+      "date": "2026-12-10",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 14150,
+      "upperBound": 15050,
+      "predictedDemandTon": 71
+    },
+    {
+      "date": "2026-12-11",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 14150,
+      "upperBound": 15050,
+      "predictedDemandTon": 69.8
+    },
+    {
+      "date": "2026-12-12",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14550,
+      "lowerBound": 14050,
+      "upperBound": 15050,
+      "predictedDemandTon": 68.4
+    },
+    {
+      "date": "2026-12-13",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14550,
+      "lowerBound": 14050,
+      "upperBound": 15050,
+      "predictedDemandTon": 67.1
+    },
+    {
+      "date": "2026-12-14",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 14050,
+      "upperBound": 15150,
+      "predictedDemandTon": 65.9
+    },
+    {
+      "date": "2026-12-15",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 14050,
+      "upperBound": 15150,
+      "predictedDemandTon": 65
+    },
+    {
+      "date": "2026-12-16",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 14000,
+      "upperBound": 15200,
+      "predictedDemandTon": 64.4
+    },
+    {
+      "date": "2026-12-17",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 14000,
+      "upperBound": 15200,
+      "predictedDemandTon": 64.3
+    },
+    {
+      "date": "2026-12-18",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 13950,
+      "upperBound": 15250,
+      "predictedDemandTon": 64.7
+    },
+    {
+      "date": "2026-12-19",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 13900,
+      "upperBound": 15300,
+      "predictedDemandTon": 65.5
+    },
+    {
+      "date": "2026-12-20",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 13900,
+      "upperBound": 15300,
+      "predictedDemandTon": 66.7
+    },
+    {
+      "date": "2026-12-21",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14600,
+      "lowerBound": 13850,
+      "upperBound": 15350,
+      "predictedDemandTon": 68.2
+    },
+    {
+      "date": "2026-12-22",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14650,
+      "lowerBound": 13900,
+      "upperBound": 15400,
+      "predictedDemandTon": 69.8
+    },
+    {
+      "date": "2026-12-23",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14650,
+      "lowerBound": 13850,
+      "upperBound": 15450,
+      "predictedDemandTon": 71.4
+    },
+    {
+      "date": "2026-12-24",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14700,
+      "lowerBound": 13900,
+      "upperBound": 15500,
+      "predictedDemandTon": 72.8
+    },
+    {
+      "date": "2026-12-25",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14800,
+      "lowerBound": 13950,
+      "upperBound": 15650,
+      "predictedDemandTon": 74
+    },
+    {
+      "date": "2026-12-26",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14900,
+      "lowerBound": 14000,
+      "upperBound": 15800,
+      "predictedDemandTon": 74.8
+    },
+    {
+      "date": "2026-12-27",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15000,
+      "lowerBound": 14100,
+      "upperBound": 15900,
+      "predictedDemandTon": 75.1
+    },
+    {
+      "date": "2026-12-28",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15100,
+      "lowerBound": 14150,
+      "upperBound": 16050,
+      "predictedDemandTon": 75
+    },
+    {
+      "date": "2026-12-29",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15150,
+      "lowerBound": 14150,
+      "upperBound": 16150,
+      "predictedDemandTon": 74.4
+    },
+    {
+      "date": "2026-12-30",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15200,
+      "lowerBound": 14200,
+      "upperBound": 16200,
+      "predictedDemandTon": 73.4
+    },
+    {
+      "date": "2026-12-31",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15250,
+      "lowerBound": 14200,
+      "upperBound": 16300,
+      "predictedDemandTon": 72.2
+    },
+    {
+      "date": "2027-01-01",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15250,
+      "lowerBound": 14200,
+      "upperBound": 16300,
+      "predictedDemandTon": 70.9
+    },
+    {
+      "date": "2027-01-02",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15200,
+      "lowerBound": 14100,
+      "upperBound": 16300,
+      "predictedDemandTon": 69.5
+    },
+    {
+      "date": "2027-01-03",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15150,
+      "lowerBound": 14050,
+      "upperBound": 16250,
+      "predictedDemandTon": 68.3
+    },
+    {
+      "date": "2027-01-04",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15100,
+      "lowerBound": 13950,
+      "upperBound": 16250,
+      "predictedDemandTon": 67.4
+    },
+    {
+      "date": "2027-01-05",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15050,
+      "lowerBound": 13900,
+      "upperBound": 16200,
+      "predictedDemandTon": 66.9
+    },
+    {
+      "date": "2027-01-06",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 15000,
+      "lowerBound": 13800,
+      "upperBound": 16200,
+      "predictedDemandTon": 66.8
+    },
+    {
+      "date": "2027-01-07",
+      "commodityId": "cmd-jeruk",
+      "predictedPrice": 14950,
+      "lowerBound": 13750,
+      "upperBound": 16150,
+      "predictedDemandTon": 67.2
     }
   ],
   "forecastMetrics": [
@@ -4194,6 +7078,34 @@
       "mae": 640,
       "rmse": 825,
       "baselineImprovementPct": 22.9
+    },
+    {
+      "commodityId": "cmd-bawang-merah",
+      "modelName": "Holt-Winters (Seed Awal)",
+      "mae": 780,
+      "rmse": 1020,
+      "baselineImprovementPct": 26.4
+    },
+    {
+      "commodityId": "cmd-tomat",
+      "modelName": "Holt-Winters (Seed Awal)",
+      "mae": 440,
+      "rmse": 580,
+      "baselineImprovementPct": 28.1
+    },
+    {
+      "commodityId": "cmd-kentang",
+      "modelName": "Holt-Winters (Seed Awal)",
+      "mae": 390,
+      "rmse": 510,
+      "baselineImprovementPct": 23.7
+    },
+    {
+      "commodityId": "cmd-jeruk",
+      "modelName": "Holt-Winters (Seed Awal)",
+      "mae": 410,
+      "rmse": 535,
+      "baselineImprovementPct": 25.2
     }
   ],
   "weatherFeeds": [
@@ -4246,6 +7158,11 @@
       "alertMessage": "Akses bongkar muat gudang distribusi dan pelabuhan Surabaya lancar."
     }
   ],
+  "mockSimulationState": {
+    "extremeWeatherActive": false,
+    "priceSpikeActive": false,
+    "updatedAt": "2026-12-08T08:00:00+07:00"
+  },
   "auditLogs": [
     {
       "id": "aud-01",
@@ -4335,10 +7252,5 @@
       "entityId": "po-07",
       "summary": "Konfirmasi Goods Receipt PO-2026-1182 (27,9 ton Beras Medium Grade A, rating 5,0/5)."
     }
-  ],
-  "mockSimulationState": {
-    "extremeWeatherActive": false,
-    "priceSpikeActive": false,
-    "updatedAt": "2026-12-08T08:00:00+07:00"
-  }
+  ]
 }

@@ -66,6 +66,10 @@ const DEFAULT_TARGET_TON: Record<string, number> = {
   "cmd-kedelai": 60,
   "cmd-cabai": 30,
   "cmd-kopi": 50,
+  "cmd-bawang-merah": 25,
+  "cmd-tomat": 25,
+  "cmd-kentang": 30,
+  "cmd-jeruk": 25,
 };
 
 export default function BuyerProcurementPage() {

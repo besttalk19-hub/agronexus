@@ -63,5 +63,57 @@
     ],
     "referencePricePerKg": 48000,
     "shelfLifeDays": 365
+  },
+  {
+    "id": "cmd-bawang-merah",
+    "code": "BWM",
+    "name": "Bawang Merah",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 28500,
+    "shelfLifeDays": 30
+  },
+  {
+    "id": "cmd-tomat",
+    "code": "TMT",
+    "name": "Tomat Segar",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 12000,
+    "shelfLifeDays": 10
+  },
+  {
+    "id": "cmd-kentang",
+    "code": "KNT",
+    "name": "Kentang Batu",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 16500,
+    "shelfLifeDays": 45
+  },
+  {
+    "id": "cmd-jeruk",
+    "code": "JRK",
+    "name": "Jeruk Manis Malang",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 14500,
+    "shelfLifeDays": 14
   }
 ]

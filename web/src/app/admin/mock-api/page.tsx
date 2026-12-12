@@ -72,7 +72,9 @@ const ACTION_LABELS: Record<string, string> = {
   CREATE_SURPLUS_LISTING: "Publikasi Surplus",
   CLAIM_SURPLUS: "Pembelian Bursa Surplus",
   UPDATE_INVENTORY: "Update Stok Gudang",
+  CREATE_CATALOG: "Tambah Katalog Produk",
   UPDATE_CATALOG: "Update Katalog Pemasok",
+  UPLOAD_HISTORICAL_CSV: "Unggah CSV Data Historis",
   UPDATE_MOCK_SIMULATION: "Ubah Simulasi Mock API",
   RESET_MOCK_SIMULATION: "Reset Mock API Normal",
 };

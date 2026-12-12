@@ -1,13 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import {
   AlertCircle,
   Check,
   CheckCircle2,
+  Download,
+  FileSpreadsheet,
+  FlaskConical,
   Loader2,
   Plus,
   ShieldCheck,
+  Upload,
   X,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
@@ -56,6 +67,59 @@ const VERIFICATION_META: Record<
   },
 };
 
+function countCsvDataRows(csvText: string): number {
+  const lines = csvText
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return Math.max(0, lines.length - 1);
+}
+
+function buildSampleTemplateCsv(referencePricePerKg: number): string {
+  const basePrice = Math.max(500, Math.round(referencePricePerKg || 15000));
+  const step = basePrice < 8000 ? 10 : basePrice < 25000 ? 50 : 100;
+  const rows: string[] = ["date,actual_price,demand_ton,supply_ton"];
+  const anchor = new Date(Date.UTC(2026, 11, 8)); // 2026-12-08
+
+  for (let i = 13; i >= 0; i--) {
+    const dt = new Date(anchor.getTime() - i * 86_400_000);
+    const yyyy = dt.getUTCFullYear();
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const dd = String(dt.getUTCDate()).padStart(2, "0");
+    const wave = Math.sin((14 - i) * 0.65) * 0.032;
+    const price = Math.max(
+      step,
+      Math.round((basePrice * (1 + wave)) / step) * step
+    );
+    const demand = Number((48 + Math.sin((14 - i) * 0.5) * 4.5).toFixed(1));
+    const supply = Number((50 + Math.cos((14 - i) * 0.45) * 4.2).toFixed(1));
+    rows.push(`${yyyy}-${mm}-${dd},${price},${demand},${supply}`);
+  }
+
+  return `${rows.join("\r\n")}\r\n`;
+}
+
+function triggerTemplateCsvDownload(
+  code: string,
+  referencePricePerKg: number
+): void {
+  const safeCode = (code || "komoditas")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "_");
+  const csv = buildSampleTemplateCsv(referencePricePerKg);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `template_historis_${safeCode || "komoditas"}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
 export default function AdminVerificationsPage() {
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [commodities, setCommodities] = useState<Commodity[]>([]);
@@ -71,10 +135,25 @@ export default function AdminVerificationsPage() {
   const [cmdCode, setCmdCode] = useState("");
   const [cmdName, setCmdName] = useState("");
   const [cmdUnit, setCmdUnit] = useState("kg");
-  const [cmdGrades, setCmdGrades] = useState("Grade A, Grade B, Grade C");
+  const [cmdGrades, setCmdGrades] = useState("Grade A, Grade B+, Grade B");
   const [cmdPrice, setCmdPrice] = useState("");
   const [cmdShelfLife, setCmdShelfLife] = useState("30");
+  const [addCsvFileName, setAddCsvFileName] = useState<string | null>(null);
+  const [addCsvText, setAddCsvText] = useState<string>("");
+  const [addCsvRowCount, setAddCsvRowCount] = useState<number>(0);
   const [isCreatingCommodity, setIsCreatingCommodity] = useState(false);
+
+  // Upload CSV Historical Dialog State (per-commodity)
+  const [csvDialogCommodity, setCsvDialogCommodity] =
+    useState<Commodity | null>(null);
+  const [uploadCsvFileName, setUploadCsvFileName] = useState<string | null>(
+    null
+  );
+  const [uploadCsvText, setUploadCsvText] = useState<string>("");
+  const [uploadCsvRowCount, setUploadCsvRowCount] = useState<number>(0);
+  const [csvDialogError, setCsvDialogError] = useState<string | null>(null);
+  const [isUploadingCsv, setIsUploadingCsv] = useState(false);
+  const [isSeedingPrototype, setIsSeedingPrototype] = useState(false);
 
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -161,6 +240,132 @@ export default function AdminVerificationsPage() {
     }
   }
 
+  async function handleAddModalCsvFileChange(
+    event: ChangeEvent<HTMLInputElement>
+  ) {
+    const file = event.target.files?.[0];
+    if (!file) {
+      setAddCsvFileName(null);
+      setAddCsvText("");
+      setAddCsvRowCount(0);
+      return;
+    }
+    const text = await file.text();
+    setAddCsvFileName(file.name);
+    setAddCsvText(text);
+    setAddCsvRowCount(countCsvDataRows(text));
+  }
+
+  function openUploadCsvDialog(cmd: Commodity) {
+    setCsvDialogCommodity(cmd);
+    setUploadCsvFileName(null);
+    setUploadCsvText("");
+    setUploadCsvRowCount(0);
+    setCsvDialogError(null);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+  }
+
+  async function handleDialogCsvFileChange(
+    event: ChangeEvent<HTMLInputElement>
+  ) {
+    setCsvDialogError(null);
+    const file = event.target.files?.[0];
+    if (!file) {
+      setUploadCsvFileName(null);
+      setUploadCsvText("");
+      setUploadCsvRowCount(0);
+      return;
+    }
+    const text = await file.text();
+    setUploadCsvFileName(file.name);
+    setUploadCsvText(text);
+    setUploadCsvRowCount(countCsvDataRows(text));
+  }
+
+  async function handleSubmitCsvUpload(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!csvDialogCommodity) return;
+    setCsvDialogError(null);
+
+    if (!uploadCsvText.trim()) {
+      setCsvDialogError("Pilih file .csv data historis terlebih dahulu.");
+      return;
+    }
+
+    setIsUploadingCsv(true);
+    try {
+      const res = await fetch("/api/admin/commodities/history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          commodityId: csvDialogCommodity.id,
+          mode: "csv",
+          csvText: uploadCsvText,
+        }),
+      });
+      const payload = (await res.json()) as {
+        message?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        setCsvDialogError(
+          payload.error || "Gagal memvalidasi & mengunggah CSV historis."
+        );
+        return;
+      }
+
+      setFeedbackMsg(
+        payload.message ||
+          `Data CSV historis untuk "${csvDialogCommodity.name}" berhasil diunggah dan proyeksi diperbarui.`
+      );
+      setCsvDialogCommodity(null);
+      await loadData();
+    } catch {
+      setCsvDialogError("Gagal terhubung ke server unggah data historis.");
+    } finally {
+      setIsUploadingCsv(false);
+    }
+  }
+
+  async function handlePrototypeSeedForCommodity() {
+    if (!csvDialogCommodity) return;
+    setCsvDialogError(null);
+    setIsSeedingPrototype(true);
+
+    try {
+      const res = await fetch("/api/admin/commodities/history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          commodityId: csvDialogCommodity.id,
+          mode: "prototype_seed",
+        }),
+      });
+      const payload = (await res.json()) as {
+        message?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        setCsvDialogError(
+          payload.error || "Gagal mengisi data simulasi prototipe."
+        );
+        return;
+      }
+
+      setFeedbackMsg(
+        payload.message ||
+          `Data simulasi prototipe berhasil diisi untuk "${csvDialogCommodity.name}".`
+      );
+      setCsvDialogCommodity(null);
+      await loadData();
+    } catch {
+      setCsvDialogError("Gagal terhubung ke server simulasi prototipe.");
+    } finally {
+      setIsSeedingPrototype(false);
+    }
+  }
+
   async function handleAddCommodity(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMsg(null);
@@ -200,15 +405,45 @@ export default function AdminVerificationsPage() {
         return;
       }
 
-      setFeedbackMsg(
+      let finalMessage =
         payload.message ||
-          `Master komoditas "${payload.commodity.name}" (${payload.commodity.code}) berhasil ditambahkan.`
-      );
+        `Master komoditas "${payload.commodity.name}" (${payload.commodity.code}) berhasil ditambahkan dengan status Cold Start (aktif di Katalog & PO).`;
+
+      if (addCsvText.trim()) {
+        const histRes = await fetch("/api/admin/commodities/history", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            commodityId: payload.commodity.id,
+            mode: "csv",
+            csvText: addCsvText,
+          }),
+        });
+        const histPayload = (await histRes.json()) as {
+          message?: string;
+          error?: string;
+        };
+        if (histRes.ok) {
+          finalMessage = `Komoditas "${payload.commodity.name}" berhasil ditambahkan. ${histPayload.message ?? "CSV historis diproses dan proyeksi aktif."}`;
+        } else {
+          setErrorMsg(
+            `Komoditas "${payload.commodity.name}" berhasil dibuat (status Cold Start), namun unggah CSV gagal: ${histPayload.error ?? "format CSV tidak valid."}`
+          );
+          finalMessage = "";
+        }
+      }
+
+      if (finalMessage) {
+        setFeedbackMsg(finalMessage);
+      }
       setAddCommodityOpen(false);
       setCmdCode("");
       setCmdName("");
       setCmdPrice("");
       setCmdShelfLife("30");
+      setAddCsvFileName(null);
+      setAddCsvText("");
+      setAddCsvRowCount(0);
       await loadData();
     } catch {
       setErrorMsg("Gagal terhubung ke server master komoditas.");
@@ -551,88 +786,154 @@ export default function AdminVerificationsPage() {
                     Nama Komoditas
                   </TableHead>
                   <TableHead className="text-xs font-medium text-on-surface-subtle">
-                    Satuan
-                  </TableHead>
-                  <TableHead className="text-xs font-medium text-on-surface-subtle">
                     Daftar Grade
                   </TableHead>
                   <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                    Harga Referensi / kg
+                    Harga Referensi
                   </TableHead>
                   <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
                     Masa Simpan
                   </TableHead>
+                  <TableHead className="text-xs font-medium text-on-surface-subtle">
+                    Status Data Historis
+                  </TableHead>
+                  <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                    Aksi
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {commodities.map((cmd) => (
-                  <TableRow
-                    key={cmd.id}
-                    className="border-border hover:bg-surface-subtle/60"
-                  >
-                    <TableCell className="font-semibold text-foreground tabular-nums">
-                      {cmd.code}
-                    </TableCell>
-                    <TableCell className="font-medium text-foreground">
-                      {cmd.name}
-                    </TableCell>
-                    <TableCell className="text-on-surface-subtle">
-                      {cmd.unit} / ton
-                    </TableCell>
-                    <TableCell className="text-xs text-on-surface-subtle">
-                      {cmd.grades.join(", ")}
-                    </TableCell>
-                    <TableCell className="text-right font-semibold text-foreground tabular-nums">
-                      {formatIdr(cmd.referencePricePerKg)}/{cmd.unit}
-                    </TableCell>
-                    <TableCell className="text-right text-on-surface-subtle tabular-nums">
-                      {cmd.shelfLifeDays} hari
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {commodities.map((cmd) => {
+                  const historyDays = cmd.historyCount ?? 0;
+                  const ready = Boolean(cmd.hasForecast);
+                  return (
+                    <TableRow
+                      key={cmd.id}
+                      className="border-border hover:bg-surface-subtle/60"
+                    >
+                      <TableCell className="font-semibold text-foreground tabular-nums">
+                        {cmd.code}
+                      </TableCell>
+                      <TableCell>
+                        <p className="font-medium text-foreground">
+                          {cmd.name}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          Satuan {cmd.unit} / ton
+                        </p>
+                      </TableCell>
+                      <TableCell className="text-xs text-on-surface-subtle">
+                        {cmd.grades.join(", ")}
+                      </TableCell>
+                      <TableCell className="text-right font-semibold text-foreground tabular-nums">
+                        {formatIdr(cmd.referencePricePerKg)}/{cmd.unit}
+                      </TableCell>
+                      <TableCell className="text-right text-on-surface-subtle tabular-nums">
+                        {cmd.shelfLifeDays} hari
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="secondary"
+                          className={`rounded-full text-[11px] tabular-nums ${
+                            ready
+                              ? "bg-primary-container text-on-primary-container border-0"
+                              : "bg-warning-container text-on-warning-container border-0"
+                          }`}
+                        >
+                          {ready
+                            ? `Siap Prediksi (${historyDays} hari)`
+                            : `Cold Start (${historyDays} hari)`}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openUploadCsvDialog(cmd)}
+                          className="h-8 px-2.5 rounded-sm border-border bg-card text-xs gap-1.5"
+                        >
+                          <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Upload CSV</span>
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </div>
 
           {/* Mobile Stacked Cards (< 768px) */}
           <div className="md:hidden flex flex-col divide-y divide-border">
-            {commodities.map((cmd) => (
-              <div key={cmd.id} className="p-4 flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-foreground">
-                    {cmd.name}
-                  </span>
-                  <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                    {cmd.code}
-                  </span>
+            {commodities.map((cmd) => {
+              const historyDays = cmd.historyCount ?? 0;
+              const ready = Boolean(cmd.hasForecast);
+              return (
+                <div key={cmd.id} className="p-4 flex flex-col gap-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="text-sm font-semibold text-foreground">
+                        {cmd.name}
+                      </span>
+                      <span className="block text-xs text-muted-foreground tabular-nums">
+                        Kode {cmd.code} • Satuan {cmd.unit}/ton
+                      </span>
+                    </div>
+                    <Badge
+                      variant="secondary"
+                      className={`rounded-full text-[11px] tabular-nums shrink-0 ${
+                        ready
+                          ? "bg-primary-container text-on-primary-container border-0"
+                          : "bg-warning-container text-on-warning-container border-0"
+                      }`}
+                    >
+                      {ready
+                        ? `Siap Prediksi (${historyDays} hr)`
+                        : `Cold Start (${historyDays} hr)`}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-on-surface-subtle">
+                    {cmd.grades.join(", ")}
+                  </p>
+                  <div className="flex items-center justify-between text-xs tabular-nums pt-1">
+                    <div>
+                      <span className="font-semibold text-foreground">
+                        Ref: {formatIdr(cmd.referencePricePerKg)}/{cmd.unit}
+                      </span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        Masa simpan {cmd.shelfLifeDays} hari
+                      </span>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => openUploadCsvDialog(cmd)}
+                      className="h-8 px-3 rounded-sm border-border bg-card text-xs gap-1.5"
+                    >
+                      <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Upload CSV</span>
+                    </Button>
+                  </div>
                 </div>
-                <p className="text-xs text-on-surface-subtle">
-                  {cmd.grades.join(", ")} • Satuan {cmd.unit}/ton
-                </p>
-                <div className="flex items-center justify-between text-xs tabular-nums pt-1">
-                  <span className="font-semibold text-foreground">
-                    Ref: {formatIdr(cmd.referencePricePerKg)}/{cmd.unit}
-                  </span>
-                  <span className="text-muted-foreground">
-                    Masa simpan {cmd.shelfLifeDays} hari
-                  </span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>
 
       {/* Add Commodity Dialog */}
       <Dialog open={addCommodityOpen} onOpenChange={setAddCommodityOpen}>
-        <DialogContent className="sm:max-w-[460px] bg-card border-border rounded-lg">
+        <DialogContent className="sm:max-w-[500px] bg-card border-border rounded-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold text-foreground">
               Tambah Master Komoditas Baru
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Komoditas baru akan tersedia di katalog pemasok, Bursa Surplus,
-              dan feed harga referensi.
+              Komoditas baru langsung aktif untuk katalog pemasok, Smart
+              Business Matching, dan PO. Unggah CSV historis bila ingin langsung
+              mengaktifkan proyeksi Time Series.
             </DialogDescription>
           </DialogHeader>
 
@@ -648,7 +949,7 @@ export default function AdminVerificationsPage() {
                   required
                   value={cmdCode}
                   onChange={(e) => setCmdCode(e.target.value)}
-                  placeholder="contoh: BWM-06"
+                  placeholder="contoh: WRT"
                   className="h-9 rounded-sm bg-card border-border text-sm uppercase"
                 />
               </div>
@@ -678,7 +979,7 @@ export default function AdminVerificationsPage() {
                 required
                 value={cmdName}
                 onChange={(e) => setCmdName(e.target.value)}
-                placeholder="contoh: Bawang Merah Brebes"
+                placeholder="contoh: Wortel Brastagi"
                 className="h-9 rounded-sm bg-card border-border text-sm"
               />
             </div>
@@ -710,7 +1011,7 @@ export default function AdminVerificationsPage() {
                   required
                   value={cmdPrice}
                   onChange={(e) => setCmdPrice(e.target.value)}
-                  placeholder="contoh: 28500"
+                  placeholder="contoh: 14500"
                   className="h-9 rounded-sm bg-card border-border text-sm tabular-nums"
                 />
               </div>
@@ -728,6 +1029,71 @@ export default function AdminVerificationsPage() {
                   className="h-9 rounded-sm bg-card border-border text-sm tabular-nums"
                 />
               </div>
+            </div>
+
+            {/* Optional Historical CSV Upload Section */}
+            <div className="border-t border-border pt-3.5 flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label
+                  htmlFor="cmd-optional-csv"
+                  className="text-xs font-semibold text-foreground inline-flex items-center gap-1.5"
+                >
+                  <FileSpreadsheet
+                    className="w-3.5 h-3.5 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>Data Historis Forecasting (CSV — Opsional)</span>
+                </Label>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    triggerTemplateCsvDownload(
+                      cmdCode || "komoditas",
+                      Number(cmdPrice) || 15000
+                    )
+                  }
+                  className="h-7 px-2.5 rounded-sm border-border bg-card text-[11px] gap-1"
+                >
+                  <Download className="w-3 h-3" aria-hidden="true" />
+                  <span>Unduh Template CSV</span>
+                </Button>
+              </div>
+
+              <Input
+                id="cmd-optional-csv"
+                type="file"
+                accept=".csv,text/csv"
+                onChange={handleAddModalCsvFileChange}
+                className="h-9 rounded-sm bg-card border-border text-xs file:mr-3 file:text-xs file:font-medium"
+              />
+
+              {addCsvFileName ? (
+                <div className="flex items-center justify-between gap-2 rounded-sm border border-border bg-background px-3 py-1.5 text-xs">
+                  <span className="truncate text-foreground font-medium">
+                    {addCsvFileName} ({addCsvRowCount} baris data)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddCsvFileName(null);
+                      setAddCsvText("");
+                      setAddCsvRowCount(0);
+                    }}
+                    className="text-muted-foreground hover:text-destructive shrink-0"
+                    aria-label="Hapus lampiran CSV"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  Kosongkan jika belum ada data historis — komoditas tetap aktif
+                  untuk katalog &amp; PO dengan status{" "}
+                  <strong className="text-foreground">Cold Start</strong>.
+                </p>
+              )}
             </div>
 
             <DialogFooter>
@@ -758,6 +1124,169 @@ export default function AdminVerificationsPage() {
               </Button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Upload Historical CSV Dialog (Per Commodity Row) */}
+      <Dialog
+        open={Boolean(csvDialogCommodity)}
+        onOpenChange={(open) => {
+          if (!open) setCsvDialogCommodity(null);
+        }}
+      >
+        <DialogContent className="sm:max-w-[520px] bg-card border-border rounded-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Upload CSV Historis — {csvDialogCommodity?.name} (
+              {csvDialogCommodity?.code})
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Unggah file CSV data harga &amp; volume historis aktual (minimal
+              14 hari, mendukung pemisah koma{" "}
+              <code className="font-mono">,</code> maupun titik koma{" "}
+              <code className="font-mono">;</code> Excel Indonesia) untuk
+              menghitung proyeksi 30 hari Holt-Winters.
+            </DialogDescription>
+          </DialogHeader>
+
+          {csvDialogError && (
+            <div className="rounded-sm border border-destructive/30 bg-error-container px-3 py-2 flex items-start gap-2 text-xs text-on-error-container">
+              <AlertCircle
+                className="w-4 h-4 shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>{csvDialogError}</span>
+            </div>
+          )}
+
+          <form
+            onSubmit={handleSubmitCsvUpload}
+            className="flex flex-col gap-3.5"
+          >
+            <div className="rounded-sm border border-border bg-background p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs">
+                <p className="font-semibold text-foreground">
+                  Format Header Wajib
+                </p>
+                <p className="font-mono text-[11px] text-muted-foreground mt-0.5">
+                  date,actual_price,demand_ton,supply_ton
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  if (csvDialogCommodity) {
+                    triggerTemplateCsvDownload(
+                      csvDialogCommodity.code,
+                      csvDialogCommodity.referencePricePerKg
+                    );
+                  }
+                }}
+                className="h-8 px-3 rounded-sm border-border bg-card text-xs gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Unduh Template CSV</span>
+              </Button>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="row-csv-upload" className="text-xs font-medium">
+                Pilih File CSV Data Historis (.csv)
+              </Label>
+              <Input
+                id="row-csv-upload"
+                type="file"
+                accept=".csv,text/csv"
+                onChange={handleDialogCsvFileChange}
+                className="h-10 rounded-sm bg-card border-border text-xs file:mr-3 file:text-xs file:font-medium"
+              />
+              {uploadCsvFileName && (
+                <div className="flex items-center justify-between gap-2 rounded-sm border border-border bg-background px-3 py-2 text-xs">
+                  <span className="truncate font-medium text-foreground">
+                    {uploadCsvFileName}
+                  </span>
+                  <Badge
+                    variant="secondary"
+                    className={`rounded-full text-[11px] tabular-nums shrink-0 ${
+                      uploadCsvRowCount >= 14
+                        ? "bg-primary-container text-on-primary-container border-0"
+                        : "bg-warning-container text-on-warning-container border-0"
+                    }`}
+                  >
+                    {uploadCsvRowCount} baris terdeteksi
+                  </Badge>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setCsvDialogCommodity(null)}
+                className="rounded-sm border-border"
+              >
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                disabled={isUploadingCsv || !uploadCsvText.trim()}
+                className="rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground gap-1.5"
+              >
+                {isUploadingCsv ? (
+                  <>
+                    <Loader2
+                      className="w-3.5 h-3.5 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Memproses CSV...</span>
+                  </>
+                ) : (
+                  <>
+                    <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Unggah &amp; Hitung Prediksi</span>
+                  </>
+                )}
+              </Button>
+            </div>
+          </form>
+
+          {/* Optional Prototype Demo Seed Trigger */}
+          <div className="border-t border-border pt-3.5 mt-1 flex flex-col gap-2">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
+              <strong className="text-foreground">
+                Opsi Khusus Uji Prototipe / Demo:
+              </strong>{" "}
+              Bila belum memiliki file CSV aktual dan hanya ingin meninjau
+              tampilan grafik, Anda dapat mengisi data sintetis sementara secara
+              eksplisit.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isSeedingPrototype || isUploadingCsv}
+              onClick={handlePrototypeSeedForCommodity}
+              className="h-8 px-3 rounded-sm border-border bg-background text-xs text-on-surface-subtle hover:text-foreground gap-1.5 self-start"
+            >
+              {isSeedingPrototype ? (
+                <>
+                  <Loader2
+                    className="w-3.5 h-3.5 animate-spin"
+                    aria-hidden="true"
+                  />
+                  <span>Mengisi Data Simulasi...</span>
+                </>
+              ) : (
+                <>
+                  <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Isi Data Simulasi Prototipe (Khusus Demo)</span>
+                </>
+              )}
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
     </AppShell>

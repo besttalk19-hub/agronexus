@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowRight,
   CloudRain,
+  Info,
   ShieldAlert,
   TrendingUp,
 } from "lucide-react";
@@ -92,6 +93,7 @@ export default function BuyerAnalyticsPage() {
   const [extremeWeatherActive, setExtremeWeatherActive] = useState(false);
   const [priceSpikeActive, setPriceSpikeActive] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -138,6 +140,13 @@ export default function BuyerAnalyticsPage() {
           setPriceSpikeActive(
             Boolean(priceData.priceSpikeActive || foreData.priceSpikeActive)
           );
+          setLoadError(null);
+        }
+      } catch {
+        if (active) {
+          setLoadError(
+            "Gagal memuat data analitik prediksi & risiko. Silakan muat ulang halaman."
+          );
         }
       } finally {
         if (active) setIsLoading(false);
@@ -149,6 +158,11 @@ export default function BuyerAnalyticsPage() {
     };
   }, []);
 
+  const activeCommodity = useMemo(
+    () => commodities.find((c) => c.id === selectedCommodityId),
+    [commodities, selectedCommodityId]
+  );
+
   const activeMetric = useMemo(
     () => metrics.find((m) => m.commodityId === selectedCommodityId),
     [metrics, selectedCommodityId]
@@ -159,55 +173,59 @@ export default function BuyerAnalyticsPage() {
     [externalPrices, selectedCommodityId]
   );
 
-  const { chartRows, anchorLabel, priceVolatilityPct } = useMemo(() => {
-    const hist = history.filter((h) => h.commodityId === selectedCommodityId);
-    const fore = forecasts.filter((f) => f.commodityId === selectedCommodityId);
+  const { chartRows, anchorLabel, priceVolatilityPct, selectedHistoryCount } =
+    useMemo(() => {
+      const hist = history.filter((h) => h.commodityId === selectedCommodityId);
+      const fore = forecasts.filter((f) => f.commodityId === selectedCommodityId);
 
-    const rows: PriceSeriesRow[] = hist.map((pt, idx) => {
-      const isLast = idx === hist.length - 1;
-      return {
-        date: pt.date,
-        label: formatShortDateId(pt.date),
-        actualPrice: pt.actualPrice,
-        predictedPrice: isLast ? pt.actualPrice : null,
-        confidenceRange: isLast ? [pt.actualPrice, pt.actualPrice] : null,
-        demandTon: pt.demandTon,
-        supplyTon: pt.supplyTon,
-        predictedDemandTon: isLast ? pt.demandTon : null,
-      };
-    });
-
-    for (const fp of fore) {
-      rows.push({
-        date: fp.date,
-        label: formatShortDateId(fp.date),
-        actualPrice: null,
-        predictedPrice: fp.predictedPrice,
-        confidenceRange: [fp.lowerBound, fp.upperBound],
-        demandTon: null,
-        supplyTon: null,
-        predictedDemandTon: fp.predictedDemandTon,
+      const rows: PriceSeriesRow[] = hist.map((pt, idx) => {
+        const isLast = idx === hist.length - 1;
+        return {
+          date: pt.date,
+          label: formatShortDateId(pt.date),
+          actualPrice: pt.actualPrice,
+          predictedPrice: isLast ? pt.actualPrice : null,
+          confidenceRange: isLast ? [pt.actualPrice, pt.actualPrice] : null,
+          demandTon: pt.demandTon,
+          supplyTon: pt.supplyTon,
+          predictedDemandTon: isLast ? pt.demandTon : null,
+        };
       });
-    }
 
-    let volPct = priceSpikeActive ? 24 : 8.5;
-    if (hist.length >= 14) {
-      const recentPrices = hist.slice(-14).map((p) => p.actualPrice);
-      const minP = Math.min(...recentPrices);
-      const maxP = Math.max(...recentPrices);
-      const spread = minP > 0 ? ((maxP - minP) / minP) * 100 : 8;
-      volPct = priceSpikeActive
-        ? Math.min(35, Math.round((spread + 18) * 10) / 10)
-        : Math.round(spread * 10) / 10;
-    }
+      for (const fp of fore) {
+        rows.push({
+          date: fp.date,
+          label: formatShortDateId(fp.date),
+          actualPrice: null,
+          predictedPrice: fp.predictedPrice,
+          confidenceRange: [fp.lowerBound, fp.upperBound],
+          demandTon: null,
+          supplyTon: null,
+          predictedDemandTon: fp.predictedDemandTon,
+        });
+      }
 
-    const lastHist = hist[hist.length - 1];
-    return {
-      chartRows: rows,
-      anchorLabel: lastHist ? formatShortDateId(lastHist.date) : undefined,
-      priceVolatilityPct: volPct,
-    };
-  }, [history, forecasts, selectedCommodityId, priceSpikeActive]);
+      let volPct = priceSpikeActive ? 24 : 8.5;
+      if (hist.length >= 14) {
+        const recentPrices = hist.slice(-14).map((p) => p.actualPrice);
+        const minP = Math.min(...recentPrices);
+        const maxP = Math.max(...recentPrices);
+        const spread = minP > 0 ? ((maxP - minP) / minP) * 100 : 8;
+        volPct = priceSpikeActive
+          ? Math.min(35, Math.round((spread + 18) * 10) / 10)
+          : Math.round(spread * 10) / 10;
+      }
+
+      const lastHist = hist[hist.length - 1];
+      return {
+        chartRows: rows,
+        anchorLabel: lastHist ? formatShortDateId(lastHist.date) : undefined,
+        priceVolatilityPct: volPct,
+        selectedHistoryCount: hist.length,
+      };
+    }, [history, forecasts, selectedCommodityId, priceSpikeActive]);
+
+  const isColdStart = !isLoading && selectedHistoryCount === 0;
 
   // Regional & Supplier Fuzzy Risk Evaluations
   const { aggregateRisk, avgWeatherScore, avgDelayPct, supplierRiskRows } =
@@ -337,6 +355,13 @@ export default function BuyerAnalyticsPage() {
       }
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-4">
+        {loadError && (
+          <div className="rounded-lg border border-destructive/30 bg-error-container px-4 py-2.5 flex items-center gap-2 text-xs font-medium text-on-error-container">
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{loadError}</span>
+          </div>
+        )}
+
         {/* Commodity Pill Selector (Mobile & Quick Switch) */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
           {commodities.map((cmd) => {
@@ -430,52 +455,136 @@ export default function BuyerAnalyticsPage() {
               </p>
             </div>
 
-            {activeMetric && (
-              <div className="flex flex-wrap items-center gap-2 rounded-sm border border-border bg-background px-3 py-2 text-xs tabular-nums">
-                <span className="font-medium text-foreground">
-                  Model: {activeMetric.modelName}
-                </span>
-                <span className="text-border">|</span>
-                <span className="text-on-surface-subtle">
-                  MAE: <strong>{formatIdr(activeMetric.mae)}/kg</strong>
-                </span>
-                <span className="text-border">|</span>
-                <span className="text-on-surface-subtle">
-                  RMSE: <strong>{formatIdr(activeMetric.rmse)}/kg</strong>
-                </span>
-                <span className="text-border">|</span>
-                <span className="text-primary font-semibold">
-                  +{formatNumberId(activeMetric.baselineImprovementPct, 1)}% vs
-                  Baseline
-                </span>
-              </div>
+            {isColdStart ? (
+              <Badge
+                variant="secondary"
+                className="rounded-full bg-warning-container text-on-warning-container border-0 text-xs self-start lg:self-center"
+              >
+                Status: Cold Start (0 hari historis)
+              </Badge>
+            ) : (
+              activeMetric && (
+                <div className="flex flex-wrap items-center gap-2 rounded-sm border border-border bg-background px-3 py-2 text-xs tabular-nums">
+                  <span className="font-medium text-foreground">
+                    Model: {activeMetric.modelName}
+                  </span>
+                  <span className="text-border">|</span>
+                  <span className="text-on-surface-subtle">
+                    MAE: <strong>{formatIdr(activeMetric.mae)}/kg</strong>
+                  </span>
+                  <span className="text-border">|</span>
+                  <span className="text-on-surface-subtle">
+                    RMSE: <strong>{formatIdr(activeMetric.rmse)}/kg</strong>
+                  </span>
+                  <span className="text-border">|</span>
+                  <span className="text-primary font-semibold">
+                    {activeMetric.baselineImprovementPct >= 0 ? "+" : ""}
+                    {formatNumberId(activeMetric.baselineImprovementPct, 1)}% vs
+                    Baseline
+                  </span>
+                </div>
+              )
             )}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            {/* 90-Day Price Forecast Chart */}
-            <div className="lg:col-span-7 flex flex-col gap-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <h3 className="font-semibold text-foreground">
-                  Grafik Harga Aktual &amp; Proyeksi 30 Hari (Rp/kg)
-                </h3>
-                <div className="flex items-center gap-3 text-[11px]">
-                  <span className="inline-flex items-center gap-1.5 text-on-surface-subtle">
-                    <span className="w-3.5 h-0.5 bg-foreground inline-block" />
-                    Historis
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-primary font-medium">
-                    <span className="w-3.5 h-0.5 border-t-2 border-dashed border-primary inline-block" />
-                    Prediksi
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    <span className="w-3 h-3 rounded-xs bg-primary-container inline-block" />
-                    Confidence
-                  </span>
+          {isLoading ? (
+            <div className="h-[250px] flex items-center justify-center text-xs text-muted-foreground">
+              Memuat grafik proyeksi harga dan tren permintaan...
+            </div>
+          ) : isColdStart ? (
+            <div className="rounded-lg border border-border bg-background p-5 sm:p-6 flex flex-col gap-4">
+              <div className="flex items-start gap-3">
+                <span className="w-10 h-10 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <Info className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-semibold text-foreground">
+                      Data Historis Belum Tersedia (Cold Start)
+                    </h3>
+                    {activeCommodity && (
+                      <Badge
+                        variant="outline"
+                        className="rounded-full border-border text-[11px] font-medium text-on-surface-subtle"
+                      >
+                        {activeCommodity.code} • {activeCommodity.name}
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-xs leading-5 text-on-surface-subtle max-w-2xl">
+                    Komoditas ini sudah aktif untuk pencarian mitra (Smart
+                    Business Matching), katalog supplier, dan transaksi PO.
+                    Modul Prediksi Harga (Time Series Forecasting) akan aktif
+                    otomatis setelah Admin mengunggah data historis CSV (minimal
+                    14 hari) atau data transaksi harian terkumpul.
+                  </p>
                 </div>
               </div>
-              <div className="h-[250px] w-full">
-                {!isLoading && chartRows.length > 0 ? (
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-sm border border-border bg-card p-4 text-xs">
+                <div>
+                  <p className="text-muted-foreground">
+                    Harga Referensi Saat Ini
+                  </p>
+                  <p className="text-lg font-semibold text-foreground tabular-nums mt-0.5">
+                    {activePriceFeed
+                      ? `${formatIdr(activePriceFeed.currentReferencePricePerKg)}/${activePriceFeed.unit}`
+                      : activeCommodity
+                        ? `${formatIdr(activeCommodity.referencePricePerKg)}/${activeCommodity.unit}`
+                        : "—"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">
+                    Standar Grade &amp; Masa Simpan
+                  </p>
+                  <p className="font-medium text-foreground mt-1">
+                    {activeCommodity
+                      ? `${activeCommodity.grades.join(", ")} • ${activeCommodity.shelfLifeDays} hari`
+                      : "—"}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center sm:justify-end gap-2">
+                  <Link
+                    href="/buyer/matching"
+                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
+                  >
+                    <span>Cari Mitra</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/buyer/digital-twin"
+                    className="inline-flex items-center justify-center h-9 px-3 rounded-sm border border-border bg-card hover:bg-surface-subtle text-foreground text-xs font-medium"
+                  >
+                    Simulasi Digital Twin
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              {/* 90-Day Price Forecast Chart */}
+              <div className="lg:col-span-7 flex flex-col gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <h3 className="font-semibold text-foreground">
+                    Grafik Harga Aktual &amp; Proyeksi 30 Hari (Rp/kg)
+                  </h3>
+                  <div className="flex items-center gap-3 text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 text-on-surface-subtle">
+                      <span className="w-3.5 h-0.5 bg-foreground inline-block" />
+                      Historis
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-primary font-medium">
+                      <span className="w-3.5 h-0.5 border-t-2 border-dashed border-primary inline-block" />
+                      Prediksi
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <span className="w-3 h-3 rounded-xs bg-primary-container inline-block" />
+                      Confidence
+                    </span>
+                  </div>
+                </div>
+                <div className="h-[250px] w-full">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <ComposedChart
                       data={chartRows}
@@ -561,37 +670,31 @@ export default function BuyerAnalyticsPage() {
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
-                ) : (
-                  <div className="h-full flex items-center justify-center text-xs text-muted-foreground">
-                    Memuat grafik proyeksi harga...
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* 90-Day Demand & Supply Trend Chart */}
-            <div className="lg:col-span-5 flex flex-col gap-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <h3 className="font-semibold text-foreground">
-                  Tren Permintaan &amp; Pasokan (Ton/Hari)
-                </h3>
-                <div className="flex items-center gap-3 text-[11px]">
-                  <span className="inline-flex items-center gap-1.5 text-info">
-                    <span className="w-3.5 h-0.5 bg-info inline-block" />
-                    Permintaan
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    <span className="w-3.5 h-0.5 bg-muted-foreground inline-block" />
-                    Pasokan
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-primary font-medium">
-                    <span className="w-3.5 h-0.5 border-t-2 border-dashed border-primary inline-block" />
-                    Proyeksi
-                  </span>
                 </div>
               </div>
-              <div className="h-[250px] w-full">
-                {!isLoading && chartRows.length > 0 ? (
+
+              {/* 90-Day Demand & Supply Trend Chart */}
+              <div className="lg:col-span-5 flex flex-col gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <h3 className="font-semibold text-foreground">
+                    Tren Permintaan &amp; Pasokan (Ton/Hari)
+                  </h3>
+                  <div className="flex items-center gap-3 text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 text-info">
+                      <span className="w-3.5 h-0.5 bg-info inline-block" />
+                      Permintaan
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <span className="w-3.5 h-0.5 bg-muted-foreground inline-block" />
+                      Pasokan
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-primary font-medium">
+                      <span className="w-3.5 h-0.5 border-t-2 border-dashed border-primary inline-block" />
+                      Proyeksi
+                    </span>
+                  </div>
+                </div>
+                <div className="h-[250px] w-full">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <ComposedChart
                       data={chartRows}
@@ -669,14 +772,10 @@ export default function BuyerAnalyticsPage() {
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
-                ) : (
-                  <div className="h-full flex items-center justify-center text-xs text-muted-foreground">
-                    Memuat grafik tren permintaan...
-                  </div>
-                )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* BOTTOM HALF: Risk Intelligence (Fuzzy Logic + Mock API) */}

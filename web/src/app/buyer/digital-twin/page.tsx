@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BookmarkPlus,
   Cpu,
+  Info,
   Play,
   RotateCcw,
   Trash2,
@@ -62,6 +63,10 @@ const DEFAULT_BASELINES: Record<string, { volumeTon: number; pricePerKg: number 
   "cmd-kedelai": { volumeTon: 35, pricePerKg: 10400 },
   "cmd-cabai": { volumeTon: 12, pricePerKg: 32000 },
   "cmd-kopi": { volumeTon: 10, pricePerKg: 48000 },
+  "cmd-bawang-merah": { volumeTon: 15, pricePerKg: 28500 },
+  "cmd-tomat": { volumeTon: 20, pricePerKg: 12000 },
+  "cmd-kentang": { volumeTon: 25, pricePerKg: 16500 },
+  "cmd-jeruk": { volumeTon: 20, pricePerKg: 14500 },
 };
 
 const WEATHER_LEVELS = [
@@ -147,6 +152,10 @@ export default function BuyerDigitalTwinPage() {
   const activeInventory = useMemo(
     () => inventoryItems.find((i) => i.commodityId === commodityId),
     [inventoryItems, commodityId]
+  );
+
+  const isColdStartCommodity = Boolean(
+    activeCommodity && activeCommodity.hasForecast === false
   );
 
   const weatherMeta = WEATHER_LEVELS[weatherLevel] ?? WEATHER_LEVELS[1];
@@ -392,6 +401,15 @@ export default function BuyerDigitalTwinPage() {
                   {formatIdr(simulationResult.baseline.totalCostIdr)}
                 </strong>
               </p>
+              {isColdStartCommodity && (
+                <Badge
+                  variant="secondary"
+                  className="rounded-full bg-warning-container text-on-warning-container border-0 text-[11px] self-start gap-1 mt-0.5"
+                >
+                  <Info className="w-3 h-3" aria-hidden="true" />
+                  <span>Baseline: Harga Referensi (Cold Start)</span>
+                </Badge>
+              )}
             </div>
 
             {/* Slider 1: Price Change (-20% .. +50%) */}

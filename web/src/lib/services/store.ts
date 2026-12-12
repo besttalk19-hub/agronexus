@@ -13,6 +13,11 @@ import {
   SEED_USERS,
   SEED_WEATHER_FEEDS,
 } from "@/data/seed-data";
+import {
+  buildForecastFromHistory,
+  MIN_HISTORICAL_CSV_ROWS,
+  parseHistoricalCsv,
+} from "@/lib/engines/csv-forecast-engine";
 import { evaluateInventoryItem } from "@/lib/engines/inventory-engine";
 import {
   getSupabaseAdminClient,
@@ -1149,21 +1154,78 @@ export async function getExternalCommodityPrices(
 }
 
 /* ============================================================================
- * Master Commodities Service
+ * Master Commodities Service (with Cold Start Metadata)
  * ========================================================================== */
+
+async function fetchCommodityRowCounts(
+  table: "price_history" | "forecasts"
+): Promise<Map<string, number>> {
+  const sb = getSupabaseAdminClient();
+  const counts = new Map<string, number>();
+  const pageSize = 1000;
+  let from = 0;
+
+  while (true) {
+    const { data, error } = await sb
+      .from(table)
+      .select("commodity_id")
+      .range(from, from + pageSize - 1);
+    throwOnDbError(error, `fetchCommodityRowCounts.${table}`);
+    const rows = (data ?? []) as { commodity_id: string }[];
+    for (const row of rows) {
+      counts.set(row.commodity_id, (counts.get(row.commodity_id) ?? 0) + 1);
+    }
+    if (rows.length < pageSize) break;
+    from += pageSize;
+  }
+
+  return counts;
+}
 
 export async function listCommodities(): Promise<Commodity[]> {
   if (isSupabaseConfigured()) {
     const sb = getSupabaseAdminClient();
-    const { data, error } = await sb
-      .from("commodities")
-      .select("*")
-      .order("code", { ascending: true });
-    throwOnDbError(error, "listCommodities");
-    return ((data ?? []) as DbCommodityRow[]).map(mapCommodity);
+    const [cmdRes, histCounts, foreCounts] = await Promise.all([
+      sb.from("commodities").select("*").order("code", { ascending: true }),
+      fetchCommodityRowCounts("price_history"),
+      fetchCommodityRowCounts("forecasts"),
+    ]);
+    throwOnDbError(cmdRes.error, "listCommodities");
+    return ((cmdRes.data ?? []) as DbCommodityRow[]).map((row) => {
+      const base = mapCommodity(row);
+      const historyCount = histCounts.get(base.id) ?? 0;
+      const forecastCount = foreCounts.get(base.id) ?? 0;
+      return {
+        ...base,
+        historyCount,
+        forecastCount,
+        hasForecast:
+          historyCount >= MIN_HISTORICAL_CSV_ROWS && forecastCount > 0,
+      };
+    });
   }
 
-  return structuredClone(getStore().commodities);
+  const store = getStore();
+  const histCounts = new Map<string, number>();
+  for (const h of store.priceHistory) {
+    histCounts.set(h.commodityId, (histCounts.get(h.commodityId) ?? 0) + 1);
+  }
+  const foreCounts = new Map<string, number>();
+  for (const f of store.forecasts) {
+    foreCounts.set(f.commodityId, (foreCounts.get(f.commodityId) ?? 0) + 1);
+  }
+
+  return store.commodities.map((c) => {
+    const historyCount = histCounts.get(c.id) ?? 0;
+    const forecastCount = foreCounts.get(c.id) ?? 0;
+    return {
+      ...structuredClone(c),
+      historyCount,
+      forecastCount,
+      hasForecast:
+        historyCount >= MIN_HISTORICAL_CSV_ROWS && forecastCount > 0,
+    };
+  });
 }
 
 export interface CreateCommodityPayload {
@@ -1197,6 +1259,9 @@ export async function createCommodity(
     grades: normalizedGrades,
     referencePricePerKg: Math.round(payload.referencePricePerKg),
     shelfLifeDays: Math.max(1, Math.round(payload.shelfLifeDays)),
+    historyCount: 0,
+    forecastCount: 0,
+    hasForecast: false,
   };
 
   if (isSupabaseConfigured()) {
@@ -1226,56 +1291,23 @@ export async function createCommodity(
       .single();
     throwOnDbError(error, "createCommodity.insert");
 
-    const inserted = mapCommodity(data as DbCommodityRow);
-    const timeSeries = generateCommodityTimeSeries(inserted);
-
-    const [histRes, foreRes, metRes] = await Promise.all([
-      sb.from("price_history").upsert(
-        timeSeries.priceHistory.map((h) => ({
-          date: h.date,
-          commodity_id: h.commodityId,
-          actual_price: h.actualPrice,
-          demand_ton: h.demandTon,
-          supply_ton: h.supplyTon,
-        })),
-        { onConflict: "date,commodity_id" }
-      ),
-      sb.from("forecasts").upsert(
-        timeSeries.forecasts.map((f) => ({
-          date: f.date,
-          commodity_id: f.commodityId,
-          predicted_price: f.predictedPrice,
-          lower_bound: f.lowerBound,
-          upper_bound: f.upperBound,
-          predicted_demand_ton: f.predictedDemandTon,
-        })),
-        { onConflict: "date,commodity_id" }
-      ),
-      sb.from("forecast_metrics").upsert(
-        {
-          commodity_id: timeSeries.metrics.commodityId,
-          model_name: timeSeries.metrics.modelName,
-          mae: timeSeries.metrics.mae,
-          rmse: timeSeries.metrics.rmse,
-          baseline_improvement_pct: timeSeries.metrics.baselineImprovementPct,
-        },
-        { onConflict: "commodity_id" }
-      ),
-    ]);
-    throwOnDbError(histRes.error, "createCommodity.seedPriceHistory");
-    throwOnDbError(foreRes.error, "createCommodity.seedForecasts");
-    throwOnDbError(metRes.error, "createCommodity.seedForecastMetrics");
+    const inserted: Commodity = {
+      ...mapCommodity(data as DbCommodityRow),
+      historyCount: 0,
+      forecastCount: 0,
+      hasForecast: false,
+    };
 
     await appendAuditLog({
       actor,
       action: "CREATE_COMMODITY",
       entityType: "commodity",
       entityId: inserted.id,
-      summary: `Menambahkan komoditas master baru "${inserted.name}" (${inserted.code}) dengan harga referensi Rp ${inserted.referencePricePerKg.toLocaleString("id-ID")}/${inserted.unit} + auto-init 60h histori & 30h proyeksi Time Series.`,
+      summary: `Menambahkan komoditas master baru "${inserted.name}" (${inserted.code}) dengan harga referensi Rp ${inserted.referencePricePerKg.toLocaleString("id-ID")}/${inserted.unit} (Status: Cold Start — 0 hari data historis).`,
       metadata: {
         code: inserted.code,
         referencePricePerKg: inserted.referencePricePerKg,
-        autoForecastGenerated: true,
+        coldStart: true,
       },
     });
 
@@ -1287,26 +1319,202 @@ export async function createCommodity(
     throw new Error(`Kode komoditas "${code}" sudah digunakan.`);
   }
 
-  store.commodities.push(commodity);
-  const timeSeries = generateCommodityTimeSeries(commodity);
-  store.priceHistory.push(...timeSeries.priceHistory);
-  store.forecasts.push(...timeSeries.forecasts);
-  store.forecastMetrics.push(timeSeries.metrics);
+  store.commodities.push({
+    id: commodity.id,
+    code: commodity.code,
+    name: commodity.name,
+    unit: commodity.unit,
+    grades: commodity.grades,
+    referencePricePerKg: commodity.referencePricePerKg,
+    shelfLifeDays: commodity.shelfLifeDays,
+  });
 
   await appendAuditLog({
     actor,
     action: "CREATE_COMMODITY",
     entityType: "commodity",
     entityId: commodity.id,
-    summary: `Menambahkan komoditas master baru "${commodity.name}" (${commodity.code}) dengan harga referensi Rp ${commodity.referencePricePerKg.toLocaleString("id-ID")}/${commodity.unit} + auto-init 60h histori & 30h proyeksi Time Series.`,
+    summary: `Menambahkan komoditas master baru "${commodity.name}" (${commodity.code}) dengan harga referensi Rp ${commodity.referencePricePerKg.toLocaleString("id-ID")}/${commodity.unit} (Status: Cold Start — 0 hari data historis).`,
     metadata: {
       code: commodity.code,
       referencePricePerKg: commodity.referencePricePerKg,
-      autoForecastGenerated: true,
+      coldStart: true,
     },
   });
 
   return structuredClone(commodity);
+}
+
+export interface SaveCommodityHistoricalPayload {
+  commodityId: string;
+  mode: "csv" | "prototype_seed";
+  csvText?: string;
+}
+
+export async function saveCommodityHistoricalData(
+  payload: SaveCommodityHistoricalPayload,
+  actor?: ActorContext | null
+): Promise<{
+  commodity: Commodity;
+  mode: "csv" | "prototype_seed";
+  historyCount: number;
+  forecastCount: number;
+  metrics: ForecastMetrics;
+}> {
+  let commodity: Commodity | null = null;
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+    const { data, error } = await sb
+      .from("commodities")
+      .select("*")
+      .eq("id", payload.commodityId)
+      .maybeSingle();
+    throwOnDbError(error, "saveCommodityHistoricalData.findCommodity");
+    if (data) {
+      commodity = mapCommodity(data as DbCommodityRow);
+    }
+  } else {
+    commodity =
+      getStore().commodities.find((c) => c.id === payload.commodityId) ?? null;
+  }
+
+  if (!commodity) {
+    throw new Error(
+      `Komoditas dengan id "${payload.commodityId}" tidak ditemukan.`
+    );
+  }
+
+  let priceHistory: PriceHistoryPoint[];
+  let forecasts: ForecastPoint[];
+  let metrics: ForecastMetrics;
+
+  if (payload.mode === "prototype_seed") {
+    const generated = generateCommodityTimeSeries(commodity);
+    priceHistory = generated.priceHistory;
+    forecasts = generated.forecasts;
+    metrics = {
+      ...generated.metrics,
+      modelName: "Simulasi Prototipe (Data Sintetis)",
+    };
+  } else {
+    const parsedHistory = parseHistoricalCsv(
+      payload.csvText ?? "",
+      commodity.id
+    );
+    const computed = buildForecastFromHistory(
+      parsedHistory,
+      commodity.id,
+      "Holt-Winters (Data CSV Aktual)"
+    );
+    priceHistory = computed.priceHistory;
+    forecasts = computed.forecasts;
+    metrics = computed.metrics;
+  }
+
+  if (isSupabaseConfigured()) {
+    const sb = getSupabaseAdminClient();
+
+    // Bersihkan data lama untuk komoditas ini sebelum menyimpan dataset baru
+    const [delHistRes, delForeRes] = await Promise.all([
+      sb.from("price_history").delete().eq("commodity_id", commodity.id),
+      sb.from("forecasts").delete().eq("commodity_id", commodity.id),
+    ]);
+    throwOnDbError(delHistRes.error, "saveCommodityHistoricalData.clearHistory");
+    throwOnDbError(
+      delForeRes.error,
+      "saveCommodityHistoricalData.clearForecasts"
+    );
+
+    const [insHistRes, insForeRes, upMetRes] = await Promise.all([
+      sb.from("price_history").upsert(
+        priceHistory.map((h) => ({
+          date: h.date,
+          commodity_id: h.commodityId,
+          actual_price: h.actualPrice,
+          demand_ton: h.demandTon,
+          supply_ton: h.supplyTon,
+        })),
+        { onConflict: "date,commodity_id" }
+      ),
+      sb.from("forecasts").upsert(
+        forecasts.map((f) => ({
+          date: f.date,
+          commodity_id: f.commodityId,
+          predicted_price: f.predictedPrice,
+          lower_bound: f.lowerBound,
+          upper_bound: f.upperBound,
+          predicted_demand_ton: f.predictedDemandTon,
+        })),
+        { onConflict: "date,commodity_id" }
+      ),
+      sb.from("forecast_metrics").upsert(
+        {
+          commodity_id: metrics.commodityId,
+          model_name: metrics.modelName,
+          mae: metrics.mae,
+          rmse: metrics.rmse,
+          baseline_improvement_pct: metrics.baselineImprovementPct,
+        },
+        { onConflict: "commodity_id" }
+      ),
+    ]);
+
+    throwOnDbError(insHistRes.error, "saveCommodityHistoricalData.saveHistory");
+    throwOnDbError(
+      insForeRes.error,
+      "saveCommodityHistoricalData.saveForecasts"
+    );
+    throwOnDbError(upMetRes.error, "saveCommodityHistoricalData.saveMetrics");
+  } else {
+    const store = getStore();
+    store.priceHistory = store.priceHistory.filter(
+      (h) => h.commodityId !== commodity!.id
+    );
+    store.forecasts = store.forecasts.filter(
+      (f) => f.commodityId !== commodity!.id
+    );
+    store.forecastMetrics = store.forecastMetrics.filter(
+      (m) => m.commodityId !== commodity!.id
+    );
+
+    store.priceHistory.push(...priceHistory);
+    store.forecasts.push(...forecasts);
+    store.forecastMetrics.push(metrics);
+  }
+
+  await appendAuditLog({
+    actor,
+    action: "UPLOAD_HISTORICAL_CSV",
+    entityType: "commodity",
+    entityId: commodity.id,
+    summary:
+      payload.mode === "prototype_seed"
+        ? `Mengisi data simulasi prototipe (sintetis) untuk "${commodity.name}" (${priceHistory.length} hari historis & ${forecasts.length} hari proyeksi).`
+        : `Mengunggah ${priceHistory.length} baris CSV data historis aktual untuk "${commodity.name}" dan menghitung proyeksi 30 hari (MAE Rp ${metrics.mae.toLocaleString("id-ID")}/kg, RMSE Rp ${metrics.rmse.toLocaleString("id-ID")}/kg).`,
+    metadata: {
+      mode: payload.mode,
+      commodityCode: commodity.code,
+      rowCount: priceHistory.length,
+      forecastDays: forecasts.length,
+      mae: metrics.mae,
+      rmse: metrics.rmse,
+    },
+  });
+
+  return {
+    commodity: {
+      ...commodity,
+      historyCount: priceHistory.length,
+      forecastCount: forecasts.length,
+      hasForecast:
+        priceHistory.length >= MIN_HISTORICAL_CSV_ROWS && forecasts.length > 0,
+    },
+    mode: payload.mode,
+    historyCount: priceHistory.length,
+    forecastCount: forecasts.length,
+    metrics,
+  };
 }
 
 /* ============================================================================
@@ -2625,37 +2833,62 @@ export async function getCommodityForecasts(commodityId?: string): Promise<{
 
   if (isSupabaseConfigured()) {
     const sb = getSupabaseAdminClient();
-    let histQuery = sb
-      .from("price_history")
-      .select("*")
-      .order("date", { ascending: true })
-      .range(0, 2999);
-    let foreQuery = sb
-      .from("forecasts")
-      .select("*")
-      .order("date", { ascending: true })
-      .range(0, 2999);
-    let metQuery = sb.from("forecast_metrics").select("*");
+    const pageSize = 1000;
 
+    async function fetchAllHistory(): Promise<DbPriceHistoryRow[]> {
+      const all: DbPriceHistoryRow[] = [];
+      let from = 0;
+      while (true) {
+        let q = sb
+          .from("price_history")
+          .select("*")
+          .order("date", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (commodityId) q = q.eq("commodity_id", commodityId);
+        const { data, error } = await q;
+        throwOnDbError(error, "getCommodityForecasts.history");
+        const batch = (data ?? []) as DbPriceHistoryRow[];
+        all.push(...batch);
+        if (batch.length < pageSize) break;
+        from += pageSize;
+      }
+      return all;
+    }
+
+    async function fetchAllForecasts(): Promise<DbForecastRow[]> {
+      const all: DbForecastRow[] = [];
+      let from = 0;
+      while (true) {
+        let q = sb
+          .from("forecasts")
+          .select("*")
+          .order("date", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (commodityId) q = q.eq("commodity_id", commodityId);
+        const { data, error } = await q;
+        throwOnDbError(error, "getCommodityForecasts.forecasts");
+        const batch = (data ?? []) as DbForecastRow[];
+        all.push(...batch);
+        if (batch.length < pageSize) break;
+        from += pageSize;
+      }
+      return all;
+    }
+
+    let metQuery = sb.from("forecast_metrics").select("*");
     if (commodityId) {
-      histQuery = histQuery.eq("commodity_id", commodityId);
-      foreQuery = foreQuery.eq("commodity_id", commodityId);
       metQuery = metQuery.eq("commodity_id", commodityId);
     }
 
-    const [histRes, foreRes, metRes] = await Promise.all([
-      histQuery,
-      foreQuery,
+    const [histRows, foreRows, metRes] = await Promise.all([
+      fetchAllHistory(),
+      fetchAllForecasts(),
       metQuery,
     ]);
-    throwOnDbError(histRes.error, "getCommodityForecasts.history");
-    throwOnDbError(foreRes.error, "getCommodityForecasts.forecasts");
     throwOnDbError(metRes.error, "getCommodityForecasts.metrics");
 
-    const history = ((histRes.data ?? []) as DbPriceHistoryRow[]).map(
-      mapPriceHistory
-    );
-    const forecasts = ((foreRes.data ?? []) as DbForecastRow[])
+    const history = histRows.map(mapPriceHistory);
+    const forecasts = foreRows
       .map(mapForecast)
       .map((f) =>
         sim.priceSpikeActive

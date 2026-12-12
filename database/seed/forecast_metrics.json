@@ -33,5 +33,33 @@
     "mae": 640,
     "rmse": 825,
     "baselineImprovementPct": 22.9
+  },
+  {
+    "commodityId": "cmd-bawang-merah",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 780,
+    "rmse": 1020,
+    "baselineImprovementPct": 26.4
+  },
+  {
+    "commodityId": "cmd-tomat",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 440,
+    "rmse": 580,
+    "baselineImprovementPct": 28.1
+  },
+  {
+    "commodityId": "cmd-kentang",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 390,
+    "rmse": 510,
+    "baselineImprovementPct": 23.7
+  },
+  {
+    "commodityId": "cmd-jeruk",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 410,
+    "rmse": 535,
+    "baselineImprovementPct": 25.2
   }
 ]

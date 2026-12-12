@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
   CloudRain,
+  Info,
   Plus,
   Sparkles,
 } from "lucide-react";
@@ -100,89 +101,102 @@ export default function BuyerOverviewPage() {
     useState<string>("all");
   const [chartCommodityId, setChartCommodityId] = useState<string>("cmd-jagung");
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState(0);
   const [createOrderOpen, setCreateOrderOpen] = useState(false);
 
-  const fetchDashboardData = useCallback(async () => {
-    try {
-      const meRes = await fetch("/api/auth/me", { cache: "no-store" });
-      const meData = (await meRes.json()) as {
-        authenticated?: boolean;
-        user?: PublicUserAccount | null;
-      };
-      const buyerOrgId =
-        meData.authenticated && meData.user?.role === "buyer"
-          ? meData.user.orgId
-          : "org-buyer-makmur";
-
-      const [
-        ordersRes,
-        forecastsRes,
-        inventoryRes,
-        weatherRes,
-        surplusRes,
-        catalogsRes,
-        commoditiesRes,
-      ] = await Promise.all([
-        fetch(`/api/orders?buyerOrgId=${encodeURIComponent(buyerOrgId)}`, {
-          cache: "no-store",
-        }),
-        fetch("/api/forecasts", { cache: "no-store" }),
-        fetch(`/api/inventory?orgId=${encodeURIComponent(buyerOrgId)}`, {
-          cache: "no-store",
-        }),
-        fetch("/api/external/weather", { cache: "no-store" }),
-        fetch("/api/surplus", { cache: "no-store" }),
-        fetch("/api/catalogs", { cache: "no-store" }),
-        fetch("/api/admin/commodities", { cache: "no-store" }),
-      ]);
-
-      const [
-        ordersData,
-        forecastsData,
-        inventoryData,
-        weatherData,
-        surplusData,
-        catalogsData,
-        commoditiesData,
-      ] = await Promise.all([
-        ordersRes.json() as Promise<{ orders?: PurchaseOrder[] }>,
-        forecastsRes.json() as Promise<{
-          history?: PriceHistoryPoint[];
-          forecasts?: ForecastPoint[];
-          metrics?: ForecastMetrics[];
-          priceSpikeActive?: boolean;
-        }>,
-        inventoryRes.json() as Promise<{
-          evaluations?: InventoryEvaluationResult[];
-        }>,
-        weatherRes.json() as Promise<{
-          feeds?: WeatherRiskFeed[];
-          extremeWeatherActive?: boolean;
-        }>,
-        surplusRes.json() as Promise<{ listings?: SurplusListing[] }>,
-        catalogsRes.json() as Promise<{ catalogs?: SupplierCatalog[] }>,
-        commoditiesRes.json() as Promise<{ commodities?: Commodity[] }>,
-      ]);
-
-      setOrders(ordersData.orders ?? []);
-      setHistoryPoints(forecastsData.history ?? []);
-      setForecastPoints(forecastsData.forecasts ?? []);
-      setForecastMetrics(forecastsData.metrics ?? []);
-      setPriceSpikeActive(Boolean(forecastsData.priceSpikeActive));
-      setInventoryEvals(inventoryData.evaluations ?? []);
-      setWeatherFeeds(weatherData.feeds ?? []);
-      setExtremeWeatherActive(Boolean(weatherData.extremeWeatherActive));
-      setSurplusListings(surplusData.listings ?? []);
-      setCatalogs(catalogsData.catalogs ?? []);
-      setCommodities(commoditiesData.commodities ?? []);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchDashboardData();
-  }, [fetchDashboardData]);
+    let active = true;
+    async function loadDashboardData() {
+      try {
+        const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+        const meData = (await meRes.json()) as {
+          authenticated?: boolean;
+          user?: PublicUserAccount | null;
+        };
+        const buyerOrgId =
+          meData.authenticated && meData.user?.role === "buyer"
+            ? meData.user.orgId
+            : "org-buyer-makmur";
+
+        const [
+          ordersRes,
+          forecastsRes,
+          inventoryRes,
+          weatherRes,
+          surplusRes,
+          catalogsRes,
+          commoditiesRes,
+        ] = await Promise.all([
+          fetch(`/api/orders?buyerOrgId=${encodeURIComponent(buyerOrgId)}`, {
+            cache: "no-store",
+          }),
+          fetch("/api/forecasts", { cache: "no-store" }),
+          fetch(`/api/inventory?orgId=${encodeURIComponent(buyerOrgId)}`, {
+            cache: "no-store",
+          }),
+          fetch("/api/external/weather", { cache: "no-store" }),
+          fetch("/api/surplus", { cache: "no-store" }),
+          fetch("/api/catalogs", { cache: "no-store" }),
+          fetch("/api/admin/commodities", { cache: "no-store" }),
+        ]);
+
+        const [
+          ordersData,
+          forecastsData,
+          inventoryData,
+          weatherData,
+          surplusData,
+          catalogsData,
+          commoditiesData,
+        ] = await Promise.all([
+          ordersRes.json() as Promise<{ orders?: PurchaseOrder[] }>,
+          forecastsRes.json() as Promise<{
+            history?: PriceHistoryPoint[];
+            forecasts?: ForecastPoint[];
+            metrics?: ForecastMetrics[];
+            priceSpikeActive?: boolean;
+          }>,
+          inventoryRes.json() as Promise<{
+            evaluations?: InventoryEvaluationResult[];
+          }>,
+          weatherRes.json() as Promise<{
+            feeds?: WeatherRiskFeed[];
+            extremeWeatherActive?: boolean;
+          }>,
+          surplusRes.json() as Promise<{ listings?: SurplusListing[] }>,
+          catalogsRes.json() as Promise<{ catalogs?: SupplierCatalog[] }>,
+          commoditiesRes.json() as Promise<{ commodities?: Commodity[] }>,
+        ]);
+
+        if (!active) return;
+        setOrders(ordersData.orders ?? []);
+        setHistoryPoints(forecastsData.history ?? []);
+        setForecastPoints(forecastsData.forecasts ?? []);
+        setForecastMetrics(forecastsData.metrics ?? []);
+        setPriceSpikeActive(Boolean(forecastsData.priceSpikeActive));
+        setInventoryEvals(inventoryData.evaluations ?? []);
+        setWeatherFeeds(weatherData.feeds ?? []);
+        setExtremeWeatherActive(Boolean(weatherData.extremeWeatherActive));
+        setSurplusListings(surplusData.listings ?? []);
+        setCatalogs(catalogsData.catalogs ?? []);
+        setCommodities(commoditiesData.commodities ?? []);
+        setLoadError(null);
+      } catch {
+        if (active) {
+          setLoadError(
+            "Sebagian data dashboard gagal dimuat. Coba muat ulang halaman beberapa saat lagi."
+          );
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    }
+    loadDashboardData();
+    return () => {
+      active = false;
+    };
+  }, [refreshTick]);
 
   // Sync chart tab when top filter selects a specific commodity
   function handleCommodityFilterChange(value: string) {
@@ -250,47 +264,58 @@ export default function BuyerOverviewPage() {
   }, [weatherFeeds, historyPoints, chartCommodityId, avgOnTimeRate, priceSpikeActive]);
 
   // Build Recharts dataset: last 30 historical days + 14 forecast days
-  const { chartData, activeMetric, latestPrice, anchorDateLabel } =
-    useMemo(() => {
-      const hist = historyPoints
-        .filter((h) => h.commodityId === chartCommodityId)
-        .slice(-30);
-      const fore = forecastPoints
-        .filter((f) => f.commodityId === chartCommodityId)
-        .slice(0, 14);
-      const metric = forecastMetrics.find(
-        (m) => m.commodityId === chartCommodityId
-      );
+  const activeChartCommodity = useMemo(
+    () => commodities.find((c) => c.id === chartCommodityId),
+    [commodities, chartCommodityId]
+  );
 
-      const rows: ChartDatum[] = hist.map((pt, idx) => {
-        const isLastHist = idx === hist.length - 1;
-        return {
-          date: pt.date,
-          label: formatShortDateId(pt.date),
-          actualPrice: pt.actualPrice,
-          predictedPrice: isLastHist ? pt.actualPrice : null,
-          confidenceRange: isLastHist ? [pt.actualPrice, pt.actualPrice] : null,
-        };
-      });
+  const {
+    chartData,
+    activeMetric,
+    latestPrice,
+    anchorDateLabel,
+    hasChartHistory,
+  } = useMemo(() => {
+    const hist = historyPoints
+      .filter((h) => h.commodityId === chartCommodityId)
+      .slice(-30);
+    const fore = forecastPoints
+      .filter((f) => f.commodityId === chartCommodityId)
+      .slice(0, 14);
+    const metric = forecastMetrics.find(
+      (m) => m.commodityId === chartCommodityId
+    );
 
-      for (const fp of fore) {
-        rows.push({
-          date: fp.date,
-          label: formatShortDateId(fp.date),
-          actualPrice: null,
-          predictedPrice: fp.predictedPrice,
-          confidenceRange: [fp.lowerBound, fp.upperBound],
-        });
-      }
-
-      const lastHist = hist[hist.length - 1];
+    const rows: ChartDatum[] = hist.map((pt, idx) => {
+      const isLastHist = idx === hist.length - 1;
       return {
-        chartData: rows,
-        activeMetric: metric,
-        latestPrice: lastHist?.actualPrice ?? 0,
-        anchorDateLabel: lastHist ? formatShortDateId(lastHist.date) : undefined,
+        date: pt.date,
+        label: formatShortDateId(pt.date),
+        actualPrice: pt.actualPrice,
+        predictedPrice: isLastHist ? pt.actualPrice : null,
+        confidenceRange: isLastHist ? [pt.actualPrice, pt.actualPrice] : null,
       };
-    }, [historyPoints, forecastPoints, forecastMetrics, chartCommodityId]);
+    });
+
+    for (const fp of fore) {
+      rows.push({
+        date: fp.date,
+        label: formatShortDateId(fp.date),
+        actualPrice: null,
+        predictedPrice: fp.predictedPrice,
+        confidenceRange: [fp.lowerBound, fp.upperBound],
+      });
+    }
+
+    const lastHist = hist[hist.length - 1];
+    return {
+      chartData: rows,
+      activeMetric: metric,
+      latestPrice: lastHist?.actualPrice ?? 0,
+      anchorDateLabel: lastHist ? formatShortDateId(lastHist.date) : undefined,
+      hasChartHistory: hist.length > 0,
+    };
+  }, [historyPoints, forecastPoints, forecastMetrics, chartCommodityId]);
 
   // Dynamic Priority Alerts
   const priorityAlerts = useMemo<PriorityAlertItem[]>(() => {
@@ -432,6 +457,14 @@ export default function BuyerOverviewPage() {
           </Select>
         </div>
 
+        {/* Load Error Banner */}
+        {loadError && (
+          <div className="rounded-lg border border-destructive/30 bg-error-container px-4 py-2.5 flex items-center gap-2 text-xs font-medium text-on-error-container">
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{loadError}</span>
+          </div>
+        )}
+
         {/* Active Mock Simulation Banner */}
         {(extremeWeatherActive || priceSpikeActive) && (
           <div className="rounded-lg border border-destructive/30 bg-error-container px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-on-error-container">
@@ -534,33 +567,50 @@ export default function BuyerOverviewPage() {
                     Tren &amp; Prediksi Harga Komoditas
                   </h2>
                   <div className="flex flex-wrap items-center gap-2 mt-1">
-                    {activeMetric && (
+                    {!isLoading && !hasChartHistory ? (
                       <Badge
-                        variant="outline"
-                        className="rounded-full border-border text-[11px] font-medium text-on-surface-subtle tabular-nums"
+                        variant="secondary"
+                        className="rounded-full bg-warning-container text-on-warning-container border-0 text-[11px]"
                       >
-                        MAE: {formatIdr(activeMetric.mae)}/kg
+                        Cold Start (0 hari historis)
                       </Badge>
-                    )}
-                    <Badge
-                      variant="secondary"
-                      className="rounded-full bg-surface-subtle text-on-surface-subtle border-0 text-[11px]"
-                    >
-                      Data Sintetis
-                    </Badge>
-                    {activeMetric && (
-                      <span className="text-xs text-muted-foreground">
-                        {activeMetric.modelName}
-                      </span>
+                    ) : (
+                      <>
+                        {activeMetric && (
+                          <Badge
+                            variant="outline"
+                            className="rounded-full border-border text-[11px] font-medium text-on-surface-subtle tabular-nums"
+                          >
+                            MAE: {formatIdr(activeMetric.mae)}/kg
+                          </Badge>
+                        )}
+                        <Badge
+                          variant="secondary"
+                          className="rounded-full bg-surface-subtle text-on-surface-subtle border-0 text-[11px]"
+                        >
+                          {activeMetric?.modelName?.includes("CSV")
+                            ? "Data CSV Aktual"
+                            : "Data Sintetis"}
+                        </Badge>
+                        {activeMetric && (
+                          <span className="text-xs text-muted-foreground">
+                            {activeMetric.modelName}
+                          </span>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
                 <div className="text-left sm:text-right">
                   <p className="text-[11px] text-muted-foreground">
-                    Harga Terkini
+                    {hasChartHistory ? "Harga Terkini" : "Harga Referensi"}
                   </p>
                   <p className="text-base font-semibold text-foreground tabular-nums">
-                    {latestPrice > 0 ? `${formatIdr(latestPrice)}/kg` : "—"}
+                    {latestPrice > 0
+                      ? `${formatIdr(latestPrice)}/kg`
+                      : activeChartCommodity
+                        ? `${formatIdr(activeChartCommodity.referencePricePerKg)}/${activeChartCommodity.unit}`
+                        : "—"}
                   </p>
                 </div>
               </div>
@@ -612,108 +662,151 @@ export default function BuyerOverviewPage() {
               </Link>
             </div>
 
-            {/* Recharts ComposedChart */}
-            <div className="h-[260px] w-full">
-              {chartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                  <ComposedChart
-                    data={chartData}
-                    margin={{ top: 24, right: 12, left: 6, bottom: 4 }}
-                  >
-                    <CartesianGrid
-                      stroke="#E2E8F0"
-                      strokeDasharray="0"
-                      vertical={false}
-                    />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fill: "#64748B", fontSize: 11 }}
-                      tickLine={false}
-                      axisLine={{ stroke: "#E2E8F0" }}
-                      minTickGap={24}
-                    />
-                    <YAxis
-                      tick={{ fill: "#64748B", fontSize: 11 }}
-                      tickLine={false}
-                      axisLine={false}
-                      width={58}
-                      domain={["auto", "auto"]}
-                      tickFormatter={(v: number) =>
-                        v >= 1000
-                          ? `${(v / 1000).toFixed(1).replace(".", ",")}k`
-                          : String(v)
-                      }
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#FFFFFF",
-                        borderColor: "#E2E8F0",
-                        borderRadius: "6px",
-                        fontSize: "12px",
-                        boxShadow: "none",
-                      }}
-                      formatter={(value, name) => {
-                        if (Array.isArray(value) && value.length === 2) {
-                          return [
-                            `${formatIdr(Number(value[0]))} – ${formatIdr(Number(value[1]))}/kg`,
-                            "Rentang Prediksi",
-                          ];
+            {/* Recharts ComposedChart or Cold Start Card */}
+            <div className="min-h-[260px] w-full">
+              {isLoading ? (
+                <div className="h-[260px] flex items-center justify-center text-xs text-muted-foreground">
+                  Memuat data grafik harga...
+                </div>
+              ) : hasChartHistory && chartData.length > 0 ? (
+                <div className="h-[260px] w-full">
+                  <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                    <ComposedChart
+                      data={chartData}
+                      margin={{ top: 24, right: 12, left: 6, bottom: 4 }}
+                    >
+                      <CartesianGrid
+                        stroke="#E2E8F0"
+                        strokeDasharray="0"
+                        vertical={false}
+                      />
+                      <XAxis
+                        dataKey="label"
+                        tick={{ fill: "#64748B", fontSize: 11 }}
+                        tickLine={false}
+                        axisLine={{ stroke: "#E2E8F0" }}
+                        minTickGap={24}
+                      />
+                      <YAxis
+                        tick={{ fill: "#64748B", fontSize: 11 }}
+                        tickLine={false}
+                        axisLine={false}
+                        width={58}
+                        domain={["auto", "auto"]}
+                        tickFormatter={(v: number) =>
+                          v >= 1000
+                            ? `${(v / 1000).toFixed(1).replace(".", ",")}k`
+                            : String(v)
                         }
-                        const num =
-                          typeof value === "number" ? value : Number(value);
-                        if (!Number.isFinite(num)) return ["-", String(name)];
-                        const label =
-                          name === "actualPrice"
-                            ? "Harga Aktual"
-                            : "Prediksi Harga";
-                        return [`${formatIdr(num)}/kg`, label];
-                      }}
-                    />
-                    {anchorDateLabel && (
-                      <ReferenceLine
-                        x={anchorDateLabel}
-                        stroke="#CBD5E1"
-                        strokeDasharray="4 4"
-                        label={{
-                          value: "Hari Ini",
-                          position: "top",
-                          fill: "#0F172A",
-                          fontSize: 11,
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "#FFFFFF",
+                          borderColor: "#E2E8F0",
+                          borderRadius: "6px",
+                          fontSize: "12px",
+                          boxShadow: "none",
+                        }}
+                        formatter={(value, name) => {
+                          if (Array.isArray(value) && value.length === 2) {
+                            return [
+                              `${formatIdr(Number(value[0]))} – ${formatIdr(Number(value[1]))}/kg`,
+                              "Rentang Prediksi",
+                            ];
+                          }
+                          const num =
+                            typeof value === "number" ? value : Number(value);
+                          if (!Number.isFinite(num)) return ["-", String(name)];
+                          const label =
+                            name === "actualPrice"
+                              ? "Harga Aktual"
+                              : "Prediksi Harga";
+                          return [`${formatIdr(num)}/kg`, label];
                         }}
                       />
-                    )}
-                    <Area
-                      type="monotone"
-                      dataKey="confidenceRange"
-                      stroke="none"
-                      fill="#DCFCE7"
-                      fillOpacity={0.85}
-                      isAnimationActive={false}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="actualPrice"
-                      stroke="#0F172A"
-                      strokeWidth={2}
-                      dot={false}
-                      connectNulls={false}
-                      isAnimationActive={false}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="predictedPrice"
-                      stroke="#15803D"
-                      strokeWidth={2}
-                      strokeDasharray="6 4"
-                      dot={false}
-                      connectNulls={false}
-                      isAnimationActive={false}
-                    />
-                  </ComposedChart>
-                </ResponsiveContainer>
+                      {anchorDateLabel && (
+                        <ReferenceLine
+                          x={anchorDateLabel}
+                          stroke="#CBD5E1"
+                          strokeDasharray="4 4"
+                          label={{
+                            value: "Hari Ini",
+                            position: "top",
+                            fill: "#0F172A",
+                            fontSize: 11,
+                          }}
+                        />
+                      )}
+                      <Area
+                        type="monotone"
+                        dataKey="confidenceRange"
+                        stroke="none"
+                        fill="#DCFCE7"
+                        fillOpacity={0.85}
+                        isAnimationActive={false}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="actualPrice"
+                        stroke="#0F172A"
+                        strokeWidth={2}
+                        dot={false}
+                        connectNulls={false}
+                        isAnimationActive={false}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="predictedPrice"
+                        stroke="#15803D"
+                        strokeWidth={2}
+                        strokeDasharray="6 4"
+                        dot={false}
+                        connectNulls={false}
+                        isAnimationActive={false}
+                      />
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
               ) : (
-                <div className="h-full flex items-center justify-center text-xs text-muted-foreground">
-                  Memuat data grafik harga...
+                <div className="rounded-lg border border-border bg-background p-5 flex flex-col justify-between gap-4 min-h-[260px]">
+                  <div className="flex items-start gap-3">
+                    <span className="w-9 h-9 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                      <Info className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <div className="flex flex-col gap-1.5">
+                      <h3 className="text-sm font-semibold text-foreground">
+                        Data Historis Belum Tersedia (Cold Start)
+                      </h3>
+                      <p className="text-xs leading-5 text-on-surface-subtle max-w-prose">
+                        Komoditas ini sudah aktif untuk pencarian mitra (Smart
+                        Business Matching), katalog supplier, dan transaksi PO.
+                        Modul Prediksi Harga (Time Series Forecasting) akan
+                        aktif otomatis setelah Admin mengunggah data historis
+                        CSV (minimal 14 hari) atau data transaksi harian
+                        terkumpul.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="rounded-sm border border-border bg-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-xs">
+                      <p className="text-muted-foreground">
+                        Harga Referensi Saat Ini (
+                        {activeChartCommodity?.name ?? "Komoditas"})
+                      </p>
+                      <p className="text-base font-semibold text-foreground tabular-nums mt-0.5">
+                        {activeChartCommodity
+                          ? `${formatIdr(activeChartCommodity.referencePricePerKg)}/${activeChartCommodity.unit}`
+                          : "—"}
+                      </p>
+                    </div>
+                    <Link
+                      href="/buyer/matching"
+                      className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-medium"
+                    >
+                      <span>Cari Mitra Pemasok</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -953,7 +1046,7 @@ export default function BuyerOverviewPage() {
         onOpenChange={setCreateOrderOpen}
         catalogs={catalogs}
         onCreated={() => {
-          fetchDashboardData();
+          setRefreshTick((n) => n + 1);
         }}
       />
     </AppShell>
