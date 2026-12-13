@@ -149,19 +149,24 @@ export function SupplyChainComparisonSlider() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/35" />
 
-            <div className="absolute top-5 left-5 sm:top-7 sm:left-7 max-w-xs pointer-events-none">
-              <p className="text-xs font-mono text-[#E2B981]">
-                Sisi Kiri · Tanpa DSS
-              </p>
-              <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-white">
-                Pengadaan Konvensional
-              </p>
-            </div>
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+            >
+              <div className="absolute top-3.5 left-3.5 sm:top-7 sm:left-7 max-w-[44%] sm:max-w-xs">
+                <p className="text-[11px] sm:text-xs font-mono text-[#E2B981]">
+                  Sisi Kiri · Tanpa DSS
+                </p>
+                <p className="mt-0.5 sm:mt-1 font-display text-sm sm:text-xl font-semibold text-white leading-snug">
+                  Pengadaan Konvensional
+                </p>
+              </div>
 
-            <div className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 max-w-sm pointer-events-none pr-6">
-              <p className="text-xs sm:text-sm text-[#E4E8E5] leading-relaxed">
-                {scenario.conventionalMetrics.headlineNote}
-              </p>
+              <div className="hidden sm:block absolute bottom-7 left-7 max-w-sm pr-6">
+                <p className="text-sm text-[#E4E8E5] leading-relaxed">
+                  {scenario.conventionalMetrics.headlineNote}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -179,17 +184,17 @@ export function SupplyChainComparisonSlider() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#08120C]/90 via-[#08120C]/25 to-[#08120C]/35" />
 
-            <div className="absolute top-5 right-5 sm:top-7 sm:right-7 text-right max-w-xs pointer-events-none">
-              <p className="text-xs font-mono text-[#6EE799]">
-                Sisi Kanan · AgroNexus DSS
+            <div className="absolute top-3.5 right-3.5 sm:top-7 sm:right-7 text-right max-w-[44%] sm:max-w-xs pointer-events-none">
+              <p className="text-[11px] sm:text-xs font-mono text-[#6EE799]">
+                Sisi Kanan · AgroNexus
               </p>
-              <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-white">
+              <p className="mt-0.5 sm:mt-1 font-display text-sm sm:text-xl font-semibold text-white leading-snug">
                 Analitik Prediktif &amp; LP
               </p>
             </div>
 
-            <div className="absolute bottom-5 right-5 sm:bottom-7 sm:right-7 text-right max-w-sm pointer-events-none pl-6">
-              <p className="text-xs sm:text-sm text-[#EAF2EC] leading-relaxed">
+            <div className="hidden sm:block absolute bottom-7 right-7 text-right max-w-sm pointer-events-none pl-6">
+              <p className="text-sm text-[#EAF2EC] leading-relaxed">
                 {scenario.agroNexusMetrics.headlineNote}
               </p>
             </div>
@@ -200,9 +205,29 @@ export function SupplyChainComparisonSlider() {
             className="absolute top-0 bottom-0 w-px bg-white/85 pointer-events-none"
             style={{ left: `${sliderPos}%` }}
           >
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#0C110E] border border-white/80 text-white flex items-center justify-center">
+            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0C110E] border border-white/80 text-white flex items-center justify-center">
               <MoveHorizontal className="w-4 h-4" aria-hidden="true" />
             </div>
+          </div>
+        </div>
+
+        {/* Mobile Comparative Headline Notes */}
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:hidden">
+          <div className="rounded-md border border-white/10 bg-[#0C110E]/70 p-3.5">
+            <p className="text-[11px] font-mono text-[#E2B981]">
+              Tanpa DSS · Pengadaan Konvensional
+            </p>
+            <p className="mt-1 text-xs text-[#D6DDD8] leading-relaxed">
+              {scenario.conventionalMetrics.headlineNote}
+            </p>
+          </div>
+          <div className="rounded-md border border-[#15803D]/40 bg-[#0F1B14] p-3.5">
+            <p className="text-[11px] font-mono text-[#6EE799]">
+              AgroNexus DSS · Analitik Prediktif &amp; LP
+            </p>
+            <p className="mt-1 text-xs text-[#EAF2EC] leading-relaxed">
+              {scenario.agroNexusMetrics.headlineNote}
+            </p>
           </div>
         </div>
 
