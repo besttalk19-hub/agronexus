@@ -23,3 +23,6 @@ pnpm-debug.log*
 # TypeScript & Test artifacts
 *.tsbuildinfo
 coverage/
+
+# Temporary landing prototype source (already migrated to /web)
+_landing_new/

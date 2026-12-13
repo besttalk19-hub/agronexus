@@ -8,7 +8,20 @@
   /* Typography */
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-landing-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Landing Page Isolated Palette Tokens (does not affect dashboard #F8FAFC theme) */
+  --color-obsidian: #0C110E;
+  --color-obsidian-surface: #131B16;
+  --color-obsidian-elevated: #1A241E;
+  --color-limestone: #F6F7F4;
+  --color-limestone-card: #FFFFFF;
+  --color-forest: #15803D;
+  --color-forest-hover: #166534;
+  --color-sage: #74A886;
+  --color-ochre: #C89B4B;
 
   /* Core Surface & Neutral Tokens */
   --color-background: var(--background);
@@ -191,5 +204,70 @@
 
   table {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+ * Scoped Landing Page Typography & Controls (Isolated from Dashboard Portals)
+ * ========================================================================== */
+
+.landing-scope {
+  font-family: var(--font-landing-sans);
+}
+
+.landing-scope h1,
+.landing-scope h2,
+.landing-scope h3,
+.landing-scope h4 {
+  font-family: var(--font-display);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom minimal range input styling for Landing Scenario Configurator */
+input[type="range"].agro-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 18, 0.14);
+  cursor: pointer;
+}
+
+input[type="range"].agro-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #15803d;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(12, 17, 14, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].agro-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].agro-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #15803d;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(12, 17, 14, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-scope *,
+  .landing-scope *::before,
+  .landing-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
