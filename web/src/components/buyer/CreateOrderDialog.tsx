@@ -139,21 +139,21 @@ function CreateOrderForm({
   return (
     <>
       {errorMsg && (
-        <div className="flex items-start gap-2 rounded-sm border border-destructive/30 bg-error-container px-3 py-2 text-xs text-on-error-container">
+        <div className="flex items-start gap-2 min-w-0 w-full rounded-sm border border-destructive/30 bg-error-container px-3 py-2 text-xs text-on-error-container">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{errorMsg}</span>
+          <span className="min-w-0 break-words">{errorMsg}</span>
         </div>
       )}
 
       {successMsg && (
-        <div className="flex items-start gap-2 rounded-sm border border-primary/30 bg-primary-container px-3 py-2 text-xs text-on-primary-container">
+        <div className="flex items-start gap-2 min-w-0 w-full rounded-sm border border-primary/30 bg-primary-container px-3 py-2 text-xs text-on-primary-container">
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{successMsg}</span>
+          <span className="min-w-0 break-words">{successMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
-        <div className="flex flex-col gap-1.5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 min-w-0 w-full">
+        <div className="flex flex-col gap-1.5 min-w-0 w-full">
           <Label htmlFor="po-catalog" className="text-xs font-medium">
             Pemasok &amp; Komoditas
           </Label>
@@ -163,13 +163,20 @@ function CreateOrderForm({
           >
             <SelectTrigger
               id="po-catalog"
-              className="w-full h-10 rounded-sm bg-card border-border text-sm"
+              className="w-full min-w-0 h-10 rounded-sm bg-card border-border text-sm overflow-hidden *:data-[slot=select-value]:block *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:text-left [&>span]:truncate"
             >
               <SelectValue placeholder="Pilih katalog pemasok" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent
+              position="popper"
+              className="w-(--radix-select-trigger-width) max-w-[calc(100vw-3rem)]"
+            >
               {catalogs.map((cat) => (
-                <SelectItem key={cat.id} value={cat.id}>
+                <SelectItem
+                  key={cat.id}
+                  value={cat.id}
+                  className="whitespace-normal leading-snug"
+                >
                   {cat.commodityName} ({cat.grade}) — {cat.supplierName} (
                   {formatIdr(cat.pricePerKg)}/kg)
                 </SelectItem>
@@ -179,30 +186,30 @@ function CreateOrderForm({
         </div>
 
         {activeCatalog && (
-          <div className="rounded-sm border border-border bg-background p-3 grid grid-cols-3 gap-2 text-xs">
-            <div>
+          <div className="rounded-sm border border-border bg-background p-3 grid grid-cols-3 gap-2 min-w-0 w-full text-xs">
+            <div className="min-w-0">
               <p className="text-muted-foreground">Wilayah</p>
-              <p className="font-medium text-foreground mt-0.5">
+              <p className="font-medium text-foreground mt-0.5 truncate">
                 {activeCatalog.region} ({activeCatalog.distanceKm} km)
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-muted-foreground">Tersedia</p>
-              <p className="font-medium text-foreground tabular-nums mt-0.5">
+              <p className="font-medium text-foreground tabular-nums mt-0.5 truncate">
                 {activeCatalog.availableTon} ton
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-muted-foreground">Harga Kontrak</p>
-              <p className="font-medium text-primary tabular-nums mt-0.5">
+              <p className="font-medium text-primary tabular-nums mt-0.5 truncate">
                 {formatIdr(activeCatalog.pricePerKg)}/kg
               </p>
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="flex flex-col gap-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0 w-full">
+          <div className="flex flex-col gap-1.5 min-w-0 w-full">
             <Label htmlFor="po-volume" className="text-xs font-medium">
               Volume Pengadaan (Ton)
             </Label>
@@ -214,11 +221,11 @@ function CreateOrderForm({
               required
               value={volumeTon}
               onChange={(e) => setVolumeTon(e.target.value)}
-              className="h-10 rounded-sm bg-card border-border text-sm tabular-nums"
+              className="w-full min-w-0 h-10 rounded-sm bg-card border-border text-sm tabular-nums"
             />
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 min-w-0 w-full">
             <Label htmlFor="po-target-date" className="text-xs font-medium">
               Target Tanggal Tiba
             </Label>
@@ -228,12 +235,12 @@ function CreateOrderForm({
               required
               value={targetDate}
               onChange={(e) => setTargetDate(e.target.value)}
-              className="h-10 rounded-sm bg-card border-border text-sm tabular-nums"
+              className="w-full min-w-0 h-10 rounded-sm bg-card border-border text-sm tabular-nums"
             />
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 min-w-0 w-full">
           <Label htmlFor="po-delivery-pref" className="text-xs font-medium">
             Preferensi Pengiriman / Kendaraan
           </Label>
@@ -245,11 +252,14 @@ function CreateOrderForm({
           >
             <SelectTrigger
               id="po-delivery-pref"
-              className="w-full h-10 rounded-sm bg-card border-border text-sm"
+              className="w-full min-w-0 h-10 rounded-sm bg-card border-border text-sm overflow-hidden *:data-[slot=select-value]:block *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:text-left [&>span]:truncate"
             >
               <SelectValue placeholder="Pilih preferensi pengiriman" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent
+              position="popper"
+              className="w-(--radix-select-trigger-width) max-w-[calc(100vw-3rem)]"
+            >
               <SelectItem value="Armada Supplier">Armada Supplier</SelectItem>
               <SelectItem value="Diambil Pembeli">Diambil Pembeli</SelectItem>
               <SelectItem value="Ekspedisi Luar">Ekspedisi Luar</SelectItem>
@@ -257,7 +267,7 @@ function CreateOrderForm({
           </Select>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 min-w-0 w-full">
           <Label htmlFor="po-logistics-note" className="text-xs font-medium">
             Catatan Pengiriman &amp; Kontak Koordinasi Pembeli
           </Label>
@@ -267,30 +277,32 @@ function CreateOrderForm({
             value={buyerLogisticsNote}
             onChange={(e) => setBuyerLogisticsNote(e.target.value)}
             placeholder="Alamat gudang tujuan, jadwal bongkar muat, atau no. WA PIC"
-            className="h-10 rounded-sm bg-card border-border text-sm"
+            className="w-full min-w-0 h-10 rounded-sm bg-card border-border text-sm"
           />
         </div>
 
-        <div className="rounded-sm border border-border bg-surface-subtle px-3.5 py-3 flex flex-col gap-1.5 text-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-on-surface-subtle">Subtotal Komoditas</span>
-            <span className="font-medium text-foreground tabular-nums">
+        <div className="rounded-sm border border-border bg-surface-subtle px-3.5 py-3 flex flex-col gap-1.5 min-w-0 w-full text-xs">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <span className="text-on-surface-subtle min-w-0">
+              Subtotal Komoditas
+            </span>
+            <span className="font-medium text-foreground tabular-nums shrink-0">
               {formatIdr(estimatedTotal)}
             </span>
           </div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-on-surface-subtle">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <span className="text-on-surface-subtle min-w-0">
               Biaya Admin Platform (Flat / PO)
             </span>
-            <span className="font-medium text-foreground tabular-nums">
+            <span className="font-medium text-foreground tabular-nums shrink-0">
               {formatIdr(adminFee)}
             </span>
           </div>
-          <div className="border-t border-border pt-2 mt-0.5 flex items-center justify-between gap-2">
-            <span className="font-semibold text-foreground">
+          <div className="border-t border-border pt-2 mt-0.5 flex items-center justify-between gap-2 min-w-0">
+            <span className="font-semibold text-foreground min-w-0">
               Total Tagihan PO
             </span>
-            <span className="text-base font-semibold text-primary tabular-nums">
+            <span className="text-base font-semibold text-primary tabular-nums shrink-0">
               {formatIdr(estimatedGrandTotal)}
             </span>
           </div>
@@ -335,8 +347,8 @@ export function CreateOrderDialog({
 }: CreateOrderDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[520px] bg-card border-border rounded-lg max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
+      <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-[560px] max-h-[90vh] overflow-y-auto overflow-x-hidden bg-card border-border rounded-lg">
+        <DialogHeader className="min-w-0 pr-6">
           <DialogTitle className="text-base font-semibold text-foreground">
             Buat Permintaan Penawaran (RFQ) / Purchase Order
           </DialogTitle>
