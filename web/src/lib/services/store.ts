@@ -27,33 +27,36 @@ import {
   generateCommodityTimeSeries,
   normalizeGradeLabel,
 } from "@/lib/services/time-series-generator";
-import type {
-  AuditEntityType,
-  AuditLogEntry,
-  BuyerDeliveryPreference,
-  Commodity,
-  ExternalCommodityPriceFeed,
-  ForecastMetrics,
-  ForecastPoint,
-  InventoryEvaluationResult,
-  InventoryItem,
-  InventoryStatus,
-  MockSimulationState,
-  Organization,
-  OrganizationType,
-  PriceHistoryPoint,
-  PublicUserAccount,
-  PurchaseOrder,
-  PurchaseOrderGoodsReceipt,
-  PurchaseOrderShipment,
-  PurchaseOrderStatus,
-  SupplierCatalog,
-  SurplusListing,
-  SurplusStatus,
-  UserAccount,
-  UserRole,
-  VerificationStatus,
-  WeatherRiskFeed,
+import {
+  PLATFORM_ADMIN_FEE_IDR,
+  type AdminRevenueOrderItem,
+  type AdminRevenueSummary,
+  type AuditEntityType,
+  type AuditLogEntry,
+  type BuyerDeliveryPreference,
+  type Commodity,
+  type ExternalCommodityPriceFeed,
+  type ForecastMetrics,
+  type ForecastPoint,
+  type InventoryEvaluationResult,
+  type InventoryItem,
+  type InventoryStatus,
+  type MockSimulationState,
+  type Organization,
+  type OrganizationType,
+  type PriceHistoryPoint,
+  type PublicUserAccount,
+  type PurchaseOrder,
+  type PurchaseOrderGoodsReceipt,
+  type PurchaseOrderShipment,
+  type PurchaseOrderStatus,
+  type SupplierCatalog,
+  type SurplusListing,
+  type SurplusStatus,
+  type UserAccount,
+  type UserRole,
+  type VerificationStatus,
+  type WeatherRiskFeed,
 } from "@/types/agronexus";
 
 export interface ActorContext {
@@ -238,6 +241,7 @@ interface DbPurchaseOrderRow {
   volume_ton: number;
   price_per_kg: number;
   total_value: number | string;
+  admin_fee?: number | null;
   status: PurchaseOrderStatus;
   created_at: string;
   target_date: string;
@@ -397,6 +401,19 @@ function mapSupplierCatalog(row: DbSupplierCatalogRow): SupplierCatalog {
 }
 
 function mapPurchaseOrder(row: DbPurchaseOrderRow): PurchaseOrder {
+  const totalValue = Number(row.total_value);
+  const rawAdminFee =
+    row.admin_fee !== undefined && row.admin_fee !== null
+      ? Number(row.admin_fee)
+      : row.shipment?.adminFee !== undefined && row.shipment?.adminFee !== null
+        ? Number(row.shipment.adminFee)
+        : PLATFORM_ADMIN_FEE_IDR;
+  const adminFee =
+    Number.isFinite(rawAdminFee) && rawAdminFee >= 0
+      ? rawAdminFee
+      : PLATFORM_ADMIN_FEE_IDR;
+  const grandTotal = totalValue + adminFee;
+
   return {
     id: row.id,
     poNumber: row.po_number,
@@ -409,7 +426,9 @@ function mapPurchaseOrder(row: DbPurchaseOrderRow): PurchaseOrder {
     grade: row.grade,
     volumeTon: Number(row.volume_ton),
     pricePerKg: Number(row.price_per_kg),
-    totalValue: Number(row.total_value),
+    totalValue,
+    adminFee,
+    grandTotal,
     status: row.status,
     createdAt: row.created_at,
     targetDate: String(row.target_date).slice(0, 10),
@@ -1562,7 +1581,17 @@ export async function listPurchaseOrders(filters?: {
   if (filters?.commodityId) {
     rows = rows.filter((o) => o.commodityId === filters.commodityId);
   }
-  return structuredClone(rows);
+  return structuredClone(rows).map((po) => {
+    const adminFee =
+      typeof po.adminFee === "number" && Number.isFinite(po.adminFee)
+        ? po.adminFee
+        : po.shipment?.adminFee ?? PLATFORM_ADMIN_FEE_IDR;
+    return {
+      ...po,
+      adminFee,
+      grandTotal: po.totalValue + adminFee,
+    };
+  });
 }
 
 export interface CreatePurchaseOrderPayload {
@@ -1587,15 +1616,17 @@ export async function createPurchaseOrder(
   const volumeTon = Math.max(0.1, Number(payload.volumeTon));
   const pricePerKg = Math.max(100, Math.round(Number(payload.pricePerKg)));
   const totalValue = Math.round(volumeTon * 1000 * pricePerKg);
+  const adminFee = PLATFORM_ADMIN_FEE_IDR;
+  const grandTotal = totalValue + adminFee;
   const normalizedGrade = normalizeGradeLabel(payload.grade || "Grade A");
   const trimmedLogisticsNote = payload.buyerLogisticsNote?.trim();
-  const initialShipment: PurchaseOrderShipment | undefined =
-    payload.requestedMethod || trimmedLogisticsNote
-      ? {
-          requestedMethod: payload.requestedMethod,
-          buyerLogisticsNote: trimmedLogisticsNote || undefined,
-        }
-      : undefined;
+  const initialShipment: PurchaseOrderShipment = {
+    adminFee,
+    ...(payload.requestedMethod
+      ? { requestedMethod: payload.requestedMethod }
+      : {}),
+    ...(trimmedLogisticsNote ? { buyerLogisticsNote: trimmedLogisticsNote } : {}),
+  };
 
   if (isSupabaseConfigured()) {
     const sb = getSupabaseAdminClient();
@@ -1636,35 +1667,50 @@ export async function createPurchaseOrder(
       volumeTon,
       pricePerKg,
       totalValue,
+      adminFee,
+      grandTotal,
       status: "diajukan",
       createdAt: nowIso(),
       targetDate: payload.targetDate,
       shipment: initialShipment,
     };
 
-    const { data, error } = await sb
+    const baseInsert = {
+      id: order.id,
+      po_number: order.poNumber,
+      buyer_org_id: order.buyerOrgId,
+      buyer_name: order.buyerName,
+      supplier_org_id: order.supplierOrgId,
+      supplier_name: order.supplierName,
+      commodity_id: order.commodityId,
+      commodity_name: order.commodityName,
+      grade: order.grade,
+      volume_ton: order.volumeTon,
+      price_per_kg: order.pricePerKg,
+      total_value: order.totalValue,
+      status: order.status,
+      created_at: order.createdAt,
+      target_date: order.targetDate,
+      shipment: initialShipment,
+      goods_receipt: null,
+    };
+
+    let { data, error } = await sb
       .from("purchase_orders")
-      .insert({
-        id: order.id,
-        po_number: order.poNumber,
-        buyer_org_id: order.buyerOrgId,
-        buyer_name: order.buyerName,
-        supplier_org_id: order.supplierOrgId,
-        supplier_name: order.supplierName,
-        commodity_id: order.commodityId,
-        commodity_name: order.commodityName,
-        grade: order.grade,
-        volume_ton: order.volumeTon,
-        price_per_kg: order.pricePerKg,
-        total_value: order.totalValue,
-        status: order.status,
-        created_at: order.createdAt,
-        target_date: order.targetDate,
-        shipment: initialShipment ?? null,
-        goods_receipt: null,
-      })
+      .insert({ ...baseInsert, admin_fee: adminFee })
       .select("*")
       .single();
+
+    if (error && error.message.toLowerCase().includes("admin_fee")) {
+      const retry = await sb
+        .from("purchase_orders")
+        .insert(baseInsert)
+        .select("*")
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
+
     throwOnDbError(error, "createPurchaseOrder.insert");
 
     const inserted = mapPurchaseOrder(data as DbPurchaseOrderRow);
@@ -1677,6 +1723,8 @@ export async function createPurchaseOrder(
       metadata: {
         poNumber: inserted.poNumber,
         totalValue: inserted.totalValue,
+        adminFee: inserted.adminFee,
+        grandTotal: inserted.grandTotal,
         requestedMethod: inserted.shipment?.requestedMethod ?? null,
       },
     });
@@ -1705,6 +1753,8 @@ export async function createPurchaseOrder(
     volumeTon,
     pricePerKg,
     totalValue,
+    adminFee,
+    grandTotal,
     status: "diajukan",
     createdAt: nowIso(),
     targetDate: payload.targetDate,
@@ -1722,6 +1772,8 @@ export async function createPurchaseOrder(
     metadata: {
       poNumber: order.poNumber,
       totalValue: order.totalValue,
+      adminFee: order.adminFee,
+      grandTotal: order.grandTotal,
       requestedMethod: order.shipment?.requestedMethod ?? null,
     },
   });
@@ -1771,6 +1823,8 @@ export async function updatePurchaseOrder(
     ) {
       const incoming = payload.shipment;
       order.shipment = {
+        adminFee:
+          order.shipment?.adminFee ?? order.adminFee ?? PLATFORM_ADMIN_FEE_IDR,
         requestedMethod:
           incoming?.requestedMethod ?? order.shipment?.requestedMethod,
         buyerLogisticsNote:
@@ -1924,6 +1978,8 @@ export async function updatePurchaseOrder(
   ) {
     const incoming = payload.shipment;
     order.shipment = {
+      adminFee:
+        order.shipment?.adminFee ?? order.adminFee ?? PLATFORM_ADMIN_FEE_IDR,
       requestedMethod:
         incoming?.requestedMethod ?? order.shipment?.requestedMethod,
       buyerLogisticsNote:
@@ -2022,6 +2078,66 @@ export async function updatePurchaseOrder(
   });
 
   return structuredClone(order);
+}
+
+const REALIZED_REVENUE_STATUSES = new Set<PurchaseOrderStatus>([
+  "dikonfirmasi",
+  "dikirim",
+  "diterima",
+  "dievaluasi",
+]);
+
+export async function getAdminRevenueSummary(): Promise<AdminRevenueSummary> {
+  const allOrders = await listPurchaseOrders();
+
+  let realizedCount = 0;
+  let pendingCount = 0;
+  let realizedRevenue = 0;
+  let pendingRevenue = 0;
+  let totalGmv = 0;
+  let totalBilledValue = 0;
+
+  const orders: AdminRevenueOrderItem[] = allOrders.map((po) => {
+    const isRealized = REALIZED_REVENUE_STATUSES.has(po.status);
+    if (isRealized) {
+      realizedCount += 1;
+      realizedRevenue += po.adminFee;
+    } else {
+      pendingCount += 1;
+      pendingRevenue += po.adminFee;
+    }
+    totalGmv += po.totalValue;
+    totalBilledValue += po.grandTotal;
+
+    return {
+      id: po.id,
+      poNumber: po.poNumber,
+      buyerName: po.buyerName,
+      supplierName: po.supplierName,
+      commodityName: po.commodityName,
+      grade: po.grade,
+      volumeTon: po.volumeTon,
+      totalValue: po.totalValue,
+      adminFee: po.adminFee,
+      grandTotal: po.grandTotal,
+      status: po.status,
+      createdAt: po.createdAt,
+      revenueStatus: isRealized ? "terealisasi" : "potensi",
+    };
+  });
+
+  return {
+    feePerPo: PLATFORM_ADMIN_FEE_IDR,
+    totalPoCount: allOrders.length,
+    realizedCount,
+    pendingCount,
+    realizedRevenue,
+    pendingRevenue,
+    totalPotentialRevenue: realizedRevenue + pendingRevenue,
+    totalGmv,
+    totalBilledValue,
+    orders,
+  };
 }
 
 /* ============================================================================

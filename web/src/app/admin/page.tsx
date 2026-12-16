@@ -17,6 +17,7 @@ import {
   FlaskConical,
   Loader2,
   Plus,
+  Receipt,
   ShieldCheck,
   Upload,
   X,
@@ -42,11 +43,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatDateId, formatIdr } from "@/lib/format";
-import type {
-  Commodity,
-  Organization,
-  VerificationStatus,
+import {
+  formatDateId,
+  formatIdr,
+  formatNumberId,
+  PO_STATUS_META,
+} from "@/lib/format";
+import {
+  PLATFORM_ADMIN_FEE_IDR,
+  type AdminRevenueSummary,
+  type Commodity,
+  type Organization,
+  type VerificationStatus,
 } from "@/types/agronexus";
 
 const VERIFICATION_META: Record<
@@ -123,6 +131,7 @@ function triggerTemplateCsvDownload(
 export default function AdminVerificationsPage() {
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [commodities, setCommodities] = useState<Commodity[]>([]);
+  const [revenue, setRevenue] = useState<AdminRevenueSummary | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const [orgFilterTab, setOrgFilterTab] = useState<"pending" | "all">(
@@ -160,16 +169,21 @@ export default function AdminVerificationsPage() {
 
   const loadData = useCallback(async () => {
     try {
-      const [orgRes, cmdRes] = await Promise.all([
+      const [orgRes, cmdRes, revRes] = await Promise.all([
         fetch("/api/admin/verifications", { cache: "no-store" }),
         fetch("/api/admin/commodities", { cache: "no-store" }),
+        fetch("/api/admin/revenue", { cache: "no-store" }),
       ]);
-      const [orgData, cmdData] = await Promise.all([
+      const [orgData, cmdData, revData] = await Promise.all([
         orgRes.json() as Promise<{ organizations?: Organization[] }>,
         cmdRes.json() as Promise<{ commodities?: Commodity[] }>,
+        revRes.ok
+          ? (revRes.json() as Promise<AdminRevenueSummary>)
+          : Promise.resolve(null),
       ]);
       setOrganizations(orgData.organizations ?? []);
       setCommodities(cmdData.commodities ?? []);
+      if (revData) setRevenue(revData);
     } finally {
       setIsLoading(false);
     }
@@ -483,8 +497,8 @@ export default function AdminVerificationsPage() {
           </div>
         )}
 
-        {/* 3 KPI Cards */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+        {/* 4 KPI Cards */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           <article className="bg-card border border-border rounded-lg p-5 flex flex-col justify-between gap-2">
             <span className="text-xs font-medium text-muted-foreground">
               Organisasi Terverifikasi
@@ -531,6 +545,22 @@ export default function AdminVerificationsPage() {
               <span className="text-xs text-muted-foreground">
                 Standar harga &amp; grade
               </span>
+            </div>
+          </article>
+
+          <article className="bg-card border border-border rounded-lg p-5 flex flex-col justify-between gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
+              Pendapatan Biaya Admin
+            </span>
+            <div>
+              <p className="text-xl lg:text-2xl font-semibold tracking-tight text-primary tabular-nums">
+                {isLoading || !revenue ? "—" : formatIdr(revenue.realizedRevenue)}
+              </p>
+              <p className="text-[11px] text-muted-foreground mt-1 tabular-nums">
+                Potensi PO diajukan:{" "}
+                {formatIdr(revenue?.pendingRevenue ?? 0)} • Tarif{" "}
+                {formatIdr(revenue?.feePerPo ?? PLATFORM_ADMIN_FEE_IDR)} / PO
+              </p>
             </div>
           </article>
         </section>
@@ -920,6 +950,228 @@ export default function AdminVerificationsPage() {
               );
             })}
           </div>
+        </section>
+
+        {/* SECTION 3: Pendapatan Biaya Admin PO (Rp 150.000 / Transaksi) */}
+        <section className="bg-card border border-border rounded-lg overflow-hidden">
+          <div className="p-5 border-b border-border flex flex-col gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Receipt
+                  className="w-4 h-4 text-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h2 className="text-base font-semibold text-foreground">
+                    Pendapatan Biaya Admin PO (Rp 150.000 / Transaksi)
+                  </h2>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Rekap biaya administrasi flat per Purchase Order lintas
+                    mitra — tidak memotong nilai penjualan pemasok.
+                  </p>
+                </div>
+              </div>
+              <Badge
+                variant="secondary"
+                className="rounded-full bg-primary-container text-on-primary-container border-0 text-[11px] tabular-nums"
+              >
+                {revenue ? `${revenue.totalPoCount} Total PO` : "Memuat..."}
+              </Badge>
+            </div>
+
+            {revenue && (
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs tabular-nums">
+                <div className="rounded-sm border border-border bg-background p-3">
+                  <p className="text-muted-foreground">
+                    Pendapatan Terealisasi ({revenue.realizedCount} PO)
+                  </p>
+                  <p className="text-sm font-semibold text-primary mt-0.5">
+                    {formatIdr(revenue.realizedRevenue)}
+                  </p>
+                </div>
+                <div className="rounded-sm border border-border bg-background p-3">
+                  <p className="text-muted-foreground">
+                    Potensi PO Diajukan ({revenue.pendingCount} PO)
+                  </p>
+                  <p className="text-sm font-semibold text-foreground mt-0.5">
+                    {formatIdr(revenue.pendingRevenue)}
+                  </p>
+                </div>
+                <div className="rounded-sm border border-border bg-background p-3">
+                  <p className="text-muted-foreground">
+                    Total Potensi Pendapatan
+                  </p>
+                  <p className="text-sm font-semibold text-foreground mt-0.5">
+                    {formatIdr(revenue.totalPotentialRevenue)}
+                  </p>
+                </div>
+                <div className="rounded-sm border border-border bg-background p-3">
+                  <p className="text-muted-foreground">
+                    Total GMV Komoditas
+                  </p>
+                  <p className="text-sm font-semibold text-foreground mt-0.5">
+                    {formatIdr(revenue.totalGmv)}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {!revenue || revenue.orders.length === 0 ? (
+            <div className="p-8 text-center text-xs text-muted-foreground">
+              {isLoading
+                ? "Memuat rekap pendapatan biaya admin PO..."
+                : "Belum ada transaksi Purchase Order yang tercatat."}
+            </div>
+          ) : (
+            <>
+              {/* Desktop Table (>= 768px) */}
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader className="bg-surface-subtle">
+                    <TableRow className="border-border hover:bg-surface-subtle">
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Nomor PO
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Pembeli &amp; Pemasok
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Komoditas
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                        Subtotal Komoditas
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                        Biaya Admin
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle">
+                        Status PO
+                      </TableHead>
+                      <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
+                        Status Pendapatan
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {revenue.orders.map((po) => {
+                      const poMeta = PO_STATUS_META[po.status];
+                      const isRealized = po.revenueStatus === "terealisasi";
+                      return (
+                        <TableRow
+                          key={po.id}
+                          className="border-border hover:bg-surface-subtle/60"
+                        >
+                          <TableCell className="align-top font-semibold text-foreground tabular-nums">
+                            <p>{po.poNumber}</p>
+                            <p className="text-[11px] font-normal text-muted-foreground">
+                              {formatDateId(po.createdAt)}
+                            </p>
+                          </TableCell>
+                          <TableCell className="align-top text-xs">
+                            <p className="font-medium text-foreground">
+                              {po.buyerName}
+                            </p>
+                            <p className="text-muted-foreground">
+                              &rarr; {po.supplierName}
+                            </p>
+                          </TableCell>
+                          <TableCell className="align-top text-xs text-on-surface-subtle tabular-nums">
+                            {po.commodityName} ({po.grade}) •{" "}
+                            {formatNumberId(po.volumeTon, 1)} ton
+                          </TableCell>
+                          <TableCell className="align-top text-right text-xs text-on-surface-subtle tabular-nums">
+                            {formatIdr(po.totalValue)}
+                          </TableCell>
+                          <TableCell className="align-top text-right font-semibold text-primary tabular-nums">
+                            {formatIdr(po.adminFee)}
+                          </TableCell>
+                          <TableCell className="align-top">
+                            <Badge
+                              variant="secondary"
+                              className={`rounded-full text-[11px] ${poMeta.badgeClass}`}
+                            >
+                              {poMeta.label}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="align-top text-right">
+                            <Badge
+                              variant="secondary"
+                              className={`rounded-full text-[11px] ${
+                                isRealized
+                                  ? "bg-primary-container text-on-primary-container border-0"
+                                  : "bg-warning-container text-on-warning-container border-0"
+                              }`}
+                            >
+                              {isRealized ? "Terealisasi" : "Potensi"}
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Mobile Stacked Cards (< 768px) */}
+              <div className="md:hidden flex flex-col divide-y divide-border">
+                {revenue.orders.map((po) => {
+                  const poMeta = PO_STATUS_META[po.status];
+                  const isRealized = po.revenueStatus === "terealisasi";
+                  return (
+                    <div key={po.id} className="p-4 flex flex-col gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="text-sm font-semibold text-foreground tabular-nums">
+                            {po.poNumber}
+                          </span>
+                          <span className="block text-[11px] text-muted-foreground tabular-nums">
+                            {formatDateId(po.createdAt)}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <Badge
+                            variant="secondary"
+                            className={`rounded-full text-[10px] ${poMeta.badgeClass}`}
+                          >
+                            {poMeta.label}
+                          </Badge>
+                          <Badge
+                            variant="secondary"
+                            className={`rounded-full text-[10px] ${
+                              isRealized
+                                ? "bg-primary-container text-on-primary-container border-0"
+                                : "bg-warning-container text-on-warning-container border-0"
+                            }`}
+                          >
+                            {isRealized ? "Terealisasi" : "Potensi"}
+                          </Badge>
+                        </div>
+                      </div>
+                      <p className="text-xs text-foreground">
+                        {po.buyerName}{" "}
+                        <span className="text-muted-foreground">
+                          &rarr; {po.supplierName}
+                        </span>
+                      </p>
+                      <p className="text-xs text-on-surface-subtle tabular-nums">
+                        {po.commodityName} ({po.grade}) •{" "}
+                        {formatNumberId(po.volumeTon, 1)} ton
+                      </p>
+                      <div className="flex items-center justify-between text-xs pt-1 border-t border-border/70 tabular-nums">
+                        <span className="text-muted-foreground">
+                          Subtotal: {formatIdr(po.totalValue)}
+                        </span>
+                        <span className="font-semibold text-primary">
+                          Admin: {formatIdr(po.adminFee)}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </section>
       </div>
 

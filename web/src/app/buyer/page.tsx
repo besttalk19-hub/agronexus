@@ -933,7 +933,7 @@ export default function BuyerOverviewPage() {
                         Volume
                       </TableHead>
                       <TableHead className="text-xs font-medium text-on-surface-subtle text-right">
-                        Nilai PO
+                        Total Tagihan PO
                       </TableHead>
                       <TableHead className="text-xs font-medium text-on-surface-subtle">
                         Target Tiba
@@ -967,7 +967,11 @@ export default function BuyerOverviewPage() {
                             {formatNumberId(po.volumeTon, 1)} ton
                           </TableCell>
                           <TableCell className="text-right font-medium text-foreground tabular-nums">
-                            {formatIdr(po.totalValue)}
+                            <span>{formatIdr(po.grandTotal)}</span>
+                            <span className="block text-[11px] font-normal text-muted-foreground">
+                              Subtotal {formatIdr(po.totalValue)} + Admin{" "}
+                              {formatIdr(po.adminFee)}
+                            </span>
                           </TableCell>
                           <TableCell className="text-on-surface-subtle tabular-nums">
                             {formatDateId(po.targetDate)}
@@ -1021,9 +1025,15 @@ export default function BuyerOverviewPage() {
                         {formatDateId(po.targetDate)}
                       </p>
                       <div className="flex items-center justify-between pt-1">
-                        <span className="text-sm font-semibold text-foreground tabular-nums">
-                          {formatIdr(po.totalValue)}
-                        </span>
+                        <div className="tabular-nums">
+                          <span className="text-sm font-semibold text-foreground block">
+                            {formatIdr(po.grandTotal)}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            Subtotal {formatIdr(po.totalValue)} + Admin{" "}
+                            {formatIdr(po.adminFee)}
+                          </span>
+                        </div>
                         <Link
                           href={`/buyer/procurement?poId=${po.id}`}
                           className="text-xs font-medium text-primary hover:text-primary-hover inline-flex items-center gap-1"

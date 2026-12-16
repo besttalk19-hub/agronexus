@@ -98,6 +98,8 @@ writeDataset("purchase_orders", seed.SEED_PURCHASE_ORDERS, [
   "volumeTon",
   "pricePerKg",
   "totalValue",
+  "adminFee",
+  "grandTotal",
   "status",
   "createdAt",
   "targetDate",

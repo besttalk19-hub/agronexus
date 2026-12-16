@@ -43,13 +43,14 @@ import {
   formatPercentId,
   PO_STATUS_META,
 } from "@/lib/format";
-import type {
-  BuyerDeliveryPreference,
-  Commodity,
-  ProcurementOptimizationResult,
-  PublicUserAccount,
-  PurchaseOrder,
-  SupplierCatalog,
+import {
+  PLATFORM_ADMIN_FEE_IDR,
+  type BuyerDeliveryPreference,
+  type Commodity,
+  type ProcurementOptimizationResult,
+  type PublicUserAccount,
+  type PurchaseOrder,
+  type SupplierCatalog,
 } from "@/types/agronexus";
 
 const PO_STEPS = [
@@ -615,6 +616,32 @@ export default function BuyerProcurementPage() {
                 </div>
               </div>
 
+              {/* Platform Admin Fee Info Strip for Smart Procurement Draft POs */}
+              {optResult.allocations.length > 0 && (
+                <div className="rounded-sm border border-border bg-card px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
+                  <span className="text-on-surface-subtle">
+                    Biaya Admin Platform:{" "}
+                    <strong className="text-foreground">
+                      {formatIdr(PLATFORM_ADMIN_FEE_IDR)} / PO
+                    </strong>{" "}
+                    ({optResult.allocations.length} Draft PO ={" "}
+                    {formatIdr(
+                      optResult.allocations.length * PLATFORM_ADMIN_FEE_IDR
+                    )}
+                    )
+                  </span>
+                  <span className="text-on-surface-subtle">
+                    Total Tagihan Estimasi:{" "}
+                    <strong className="text-primary">
+                      {formatIdr(
+                        optResult.totalOptimalCostIdr +
+                          optResult.allocations.length * PLATFORM_ADMIN_FEE_IDR
+                      )}
+                    </strong>
+                  </span>
+                </div>
+              )}
+
               {/* Split Allocation Breakdown: Desktop Table + Mobile Cards */}
               {optResult.allocations.length > 0 && (
                 <>
@@ -780,9 +807,13 @@ export default function BuyerProcurementPage() {
                           ton)
                         </span>
                         <span className="font-semibold text-foreground">
-                          {formatIdr(po.totalValue)}
+                          {formatIdr(po.grandTotal)}
                         </span>
                       </div>
+                      <p className="text-[11px] text-muted-foreground tabular-nums text-right">
+                        Subtotal {formatIdr(po.totalValue)} + Admin{" "}
+                        {formatIdr(po.adminFee)}
+                      </p>
                     </button>
                   );
                 })}
@@ -805,9 +836,9 @@ export default function BuyerProcurementPage() {
                     <p className="text-xs text-on-surface-subtle mt-0.5 tabular-nums">
                       {selectedPo.commodityName} ({selectedPo.grade}) •{" "}
                       {formatNumberId(selectedPo.volumeTon, 1)} ton @{" "}
-                      {formatIdr(selectedPo.pricePerKg)}/kg • Total{" "}
+                      {formatIdr(selectedPo.pricePerKg)}/kg • Total Tagihan{" "}
                       <strong className="text-foreground">
-                        {formatIdr(selectedPo.totalValue)}
+                        {formatIdr(selectedPo.grandTotal)}
                       </strong>
                     </p>
                   </div>
@@ -870,6 +901,30 @@ export default function BuyerProcurementPage() {
                     <p className="text-muted-foreground">Pembeli</p>
                     <p className="font-medium text-foreground mt-0.5">
                       {selectedPo.buyerName}
+                    </p>
+                  </div>
+                </div>
+
+                {/* PO Financial Breakdown (Subtotal + Platform Admin Fee = Grand Total) */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-sm border border-border bg-surface-subtle p-3.5 text-xs tabular-nums">
+                  <div>
+                    <p className="text-muted-foreground">Subtotal Komoditas</p>
+                    <p className="font-medium text-foreground mt-0.5">
+                      {formatIdr(selectedPo.totalValue)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground">
+                      Biaya Admin Platform (Flat / PO)
+                    </p>
+                    <p className="font-medium text-foreground mt-0.5">
+                      {formatIdr(selectedPo.adminFee)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground">Total Tagihan PO</p>
+                    <p className="font-semibold text-primary mt-0.5">
+                      {formatIdr(selectedPo.grandTotal)}
                     </p>
                   </div>
                 </div>

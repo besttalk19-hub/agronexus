@@ -451,6 +451,12 @@ export default function SupplierOrdersPage() {
                     (@ {formatIdr(selectedPo.pricePerKg)}/kg) • Tenggat Tiba:{" "}
                     {formatDateId(selectedPo.targetDate)}
                   </p>
+                  <p className="text-[11px] text-primary mt-1 tabular-nums">
+                    Pendapatan pemasok diterima 100% utuh sebesar Subtotal
+                    Komoditas ({formatIdr(selectedPo.totalValue)}) — biaya admin
+                    platform {formatIdr(selectedPo.adminFee)} dibebankan pada
+                    transaksi PO, tidak memotong harga pemasok.
+                  </p>
                 </div>
                 <Badge
                   variant="secondary"

@@ -21,10 +21,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatIdr } from "@/lib/format";
-import type {
-  BuyerDeliveryPreference,
-  PurchaseOrder,
-  SupplierCatalog,
+import {
+  PLATFORM_ADMIN_FEE_IDR,
+  type BuyerDeliveryPreference,
+  type PurchaseOrder,
+  type SupplierCatalog,
 } from "@/types/agronexus";
 
 export interface CreateOrderDialogProps {
@@ -78,6 +79,8 @@ function CreateOrderForm({
   const estimatedTotal = activeCatalog
     ? Math.round(numericVolume * 1000 * activeCatalog.pricePerKg)
     : 0;
+  const adminFee = PLATFORM_ADMIN_FEE_IDR;
+  const estimatedGrandTotal = estimatedTotal + adminFee;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -268,13 +271,29 @@ function CreateOrderForm({
           />
         </div>
 
-        <div className="rounded-sm border border-border bg-surface-subtle px-3.5 py-2.5 flex items-center justify-between">
-          <span className="text-xs font-medium text-on-surface-subtle">
-            Estimasi Nilai PO
-          </span>
-          <span className="text-base font-semibold text-foreground tabular-nums">
-            {formatIdr(estimatedTotal)}
-          </span>
+        <div className="rounded-sm border border-border bg-surface-subtle px-3.5 py-3 flex flex-col gap-1.5 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-on-surface-subtle">Subtotal Komoditas</span>
+            <span className="font-medium text-foreground tabular-nums">
+              {formatIdr(estimatedTotal)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-on-surface-subtle">
+              Biaya Admin Platform (Flat / PO)
+            </span>
+            <span className="font-medium text-foreground tabular-nums">
+              {formatIdr(adminFee)}
+            </span>
+          </div>
+          <div className="border-t border-border pt-2 mt-0.5 flex items-center justify-between gap-2">
+            <span className="font-semibold text-foreground">
+              Total Tagihan PO
+            </span>
+            <span className="text-base font-semibold text-primary tabular-nums">
+              {formatIdr(estimatedGrandTotal)}
+            </span>
+          </div>
         </div>
 
         <DialogFooter className="pt-1">

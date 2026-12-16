@@ -110,12 +110,14 @@ CREATE TABLE IF NOT EXISTS public.purchase_orders (
   volume_ton double precision NOT NULL,
   price_per_kg integer NOT NULL,
   total_value bigint NOT NULL,
+  admin_fee integer NOT NULL DEFAULT 150000,
   status text NOT NULL DEFAULT 'diajukan' CHECK (status IN ('diajukan', 'dikonfirmasi', 'dikirim', 'diterima', 'dievaluasi')),
   created_at timestamptz NOT NULL DEFAULT now(),
   target_date date NOT NULL,
   shipment jsonb,
   goods_receipt jsonb
 );
+ALTER TABLE public.purchase_orders ADD COLUMN IF NOT EXISTS admin_fee integer NOT NULL DEFAULT 150000;
 
 -- 6. Inventori Gudang (Inventory Intelligence)
 CREATE TABLE IF NOT EXISTS public.inventory_items (
@@ -389,6 +391,7 @@ seedBlocks.push(
       "volume_ton",
       "price_per_kg",
       "total_value",
+      "admin_fee",
       "status",
       "created_at",
       "target_date",
@@ -408,6 +411,7 @@ seedBlocks.push(
       sqlNum(po.volumeTon),
       sqlNum(po.pricePerKg),
       sqlNum(po.totalValue),
+      sqlNum(po.adminFee ?? 150000),
       sqlStr(po.status),
       sqlStr(po.createdAt),
       sqlStr(po.targetDate),

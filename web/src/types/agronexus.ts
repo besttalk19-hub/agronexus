@@ -84,6 +84,8 @@ export type BuyerDeliveryPreference =
   | "Diambil Pembeli"
   | "Ekspedisi Luar";
 
+export const PLATFORM_ADMIN_FEE_IDR = 150000;
+
 export interface PurchaseOrderShipment {
   method?: ShipmentMethod;
   carrierNote?: string;
@@ -92,6 +94,7 @@ export interface PurchaseOrderShipment {
   actualArrival?: string;
   requestedMethod?: BuyerDeliveryPreference;
   buyerLogisticsNote?: string;
+  adminFee?: number;
 }
 
 export interface PurchaseOrderGoodsReceipt {
@@ -115,6 +118,8 @@ export interface PurchaseOrder {
   volumeTon: number;
   pricePerKg: number;
   totalValue: number;
+  adminFee: number;
+  grandTotal: number;
   status: PurchaseOrderStatus;
   createdAt: string;
   targetDate: string;
@@ -386,4 +391,33 @@ export interface ExternalCommodityPriceFeed {
   changePct: number;
   spikeActive: boolean;
   updatedAt: string;
+}
+
+export interface AdminRevenueOrderItem {
+  id: string;
+  poNumber: string;
+  buyerName: string;
+  supplierName: string;
+  commodityName: string;
+  grade: string;
+  volumeTon: number;
+  totalValue: number;
+  adminFee: number;
+  grandTotal: number;
+  status: PurchaseOrderStatus;
+  createdAt: string;
+  revenueStatus: "terealisasi" | "potensi";
+}
+
+export interface AdminRevenueSummary {
+  feePerPo: number;
+  totalPoCount: number;
+  realizedCount: number;
+  pendingCount: number;
+  realizedRevenue: number;
+  pendingRevenue: number;
+  totalPotentialRevenue: number;
+  totalGmv: number;
+  totalBilledValue: number;
+  orders: AdminRevenueOrderItem[];
 }
