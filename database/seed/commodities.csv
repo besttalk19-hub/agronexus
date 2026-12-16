@@ -8,3 +8,20 @@ cmd-bawang-merah,BWM,Bawang Merah,kg,Grade A|Grade B+|Grade B,28500,30
 cmd-tomat,TMT,Tomat Segar,kg,Grade A|Grade B+|Grade B,12000,10
 cmd-kentang,KNT,Kentang Batu,kg,Grade A|Grade B+|Grade B,16500,45
 cmd-jeruk,JRK,Jeruk Manis Malang,kg,Grade A|Grade B+|Grade B,14500,14
+cmd-bawang-putih,BWP,Bawang Putih,kg,Grade A|Grade B+|Grade B,38000,60
+cmd-wortel,WRT,Wortel,kg,Grade A|Grade B+|Grade B,13500,21
+cmd-terong-ungu,TRG,Terong Ungu,kg,Grade A|Grade B+|Grade B,11000,10
+cmd-labu-kuning,LBK,Labu Kuning,kg,Grade A|Grade B+|Grade B,9500,45
+cmd-ubi-ungu,UBI,Ubi Ungu,kg,Grade A|Grade B+|Grade B,12500,30
+cmd-bit-merah,BIT,Bit Merah,kg,Grade A|Grade B+|Grade B,26000,21
+cmd-lobak-putih,LBK-P,Lobak Putih,kg,Grade A|Grade B+|Grade B,14000,14
+cmd-jagung-manis,JGM,Jagung Manis,kg,Grade A|Grade B+|Grade B,9000,7
+cmd-mangga,MGG,Mangga,kg,Grade A|Grade B+|Grade B,19500,12
+cmd-nanas,NNS,Nanas,kg,Grade A|Grade B+|Grade B,11500,14
+cmd-manggis,MGS,Manggis,kg,Grade A|Grade B+|Grade B,32000,10
+cmd-stroberi,STR,Stroberi,kg,Grade A|Grade B+|Grade B,58000,5
+cmd-buah-naga,BNG,Buah Naga Merah,kg,Grade A|Grade B+|Grade B,18500,14
+cmd-semangka,SMK,Semangka Merah,kg,Grade A|Grade B+|Grade B,8500,14
+cmd-anggur-ungu,AGR,Anggur Ungu,kg,Grade A|Grade B+|Grade B,54000,10
+cmd-salak,SLK,Salak,kg,Grade A|Grade B+|Grade B,16000,14
+cmd-melon-jingga,MLN,Melon Jingga,kg,Grade A|Grade B+|Grade B,17500,14

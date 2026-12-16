@@ -29,3 +29,54 @@ cat-27,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-kentang,Kentang 
 cat-28,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-jeruk,Jeruk Manis Malang,Grade A,14200,40,24,96.6,96,4.9
 cat-29,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-jeruk,Jeruk Manis Malang,Grade B+,13850,30,16,93.5,91,4.6
 cat-30,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-jeruk,Jeruk Manis Malang,Grade A,14700,20,10,94.4,92,4.7
+cat-31,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-bawang-putih,Bawang Putih,Grade A,37400,32,16,96.4,95,4.9
+cat-32,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-bawang-putih,Bawang Putih,Grade A,38500,26,13,94.5,93,4.7
+cat-33,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-bawang-putih,Bawang Putih,Grade B+,36200,22,11,95.6,91,4.7
+cat-34,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-wortel,Wortel,Grade A,13200,38,19,96.8,96,4.9
+cat-35,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-wortel,Wortel,Grade B+,12800,28,14,95.1,91,4.7
+cat-36,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-wortel,Wortel,Grade A,13750,24,12,93.8,93,4.6
+cat-37,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-terong-ungu,Terong Ungu,Grade A,10800,30,15,94.6,93,4.7
+cat-38,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-terong-ungu,Terong Ungu,Grade B+,10350,26,13,93.5,90,4.6
+cat-39,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-terong-ungu,Terong Ungu,Grade A,11200,22,11,96,94,4.8
+cat-40,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-labu-kuning,Labu Kuning,Grade A,9300,36,18,96.1,94,4.8
+cat-41,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-labu-kuning,Labu Kuning,Grade A,9650,30,15,96.3,95,4.8
+cat-42,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-labu-kuning,Labu Kuning,Grade B+,8950,28,14,93.2,89,4.6
+cat-43,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-ubi-ungu,Ubi Ungu,Grade A,12250,34,17,96.5,95,4.9
+cat-44,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-ubi-ungu,Ubi Ungu,Grade B+,11850,25,12,94.3,91,4.7
+cat-45,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-ubi-ungu,Ubi Ungu,Grade A,12700,28,14,94,93,4.7
+cat-46,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-bit-merah,Bit Merah,Grade A,25500,18,9,96.7,96,4.9
+cat-47,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-bit-merah,Bit Merah,Grade B+,24700,14,7,95.3,91,4.7
+cat-48,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-bit-merah,Bit Merah,Grade A,26400,15,8,93.9,93,4.7
+cat-49,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-lobak-putih,Lobak Putih,Grade A,13700,26,13,96.2,95,4.8
+cat-50,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-lobak-putih,Lobak Putih,Grade B+,13200,20,10,94.1,90,4.6
+cat-51,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-lobak-putih,Lobak Putih,Grade A,14250,18,9,95.5,93,4.7
+cat-52,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-jagung-manis,Jagung Manis,Grade A,8800,40,20,96.4,95,4.8
+cat-53,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-jagung-manis,Jagung Manis,Grade A,9150,35,18,94.7,93,4.7
+cat-54,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-jagung-manis,Jagung Manis,Grade B+,8500,32,16,93.6,90,4.6
+cat-55,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-mangga,Mangga,Grade A,19100,38,19,94.8,95,4.8
+cat-56,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-mangga,Mangga,Grade A,19800,30,15,95,94,4.8
+cat-57,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-mangga,Mangga,Grade B+,18400,26,13,93.4,90,4.6
+cat-58,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-nanas,Nanas,Grade A,11250,40,20,95.4,95,4.8
+cat-59,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-nanas,Nanas,Grade A,11650,34,17,96.3,94,4.8
+cat-60,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-nanas,Nanas,Grade B+,10900,28,14,93.8,91,4.6
+cat-61,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-manggis,Manggis,Grade A,31400,22,11,94.9,95,4.8
+cat-62,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-manggis,Manggis,Grade A,32500,18,9,96,94,4.8
+cat-63,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-manggis,Manggis,Grade B+,30400,16,8,95.8,91,4.7
+cat-64,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-stroberi,Stroberi,Grade A,57200,14,7,97.1,96,4.9
+cat-65,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-stroberi,Stroberi,Grade B+,54800,10,5,95.5,91,4.7
+cat-66,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-stroberi,Stroberi,Grade A,58900,12,6,94.2,94,4.8
+cat-67,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-buah-naga,Buah Naga Merah,Grade A,18100,36,18,95.1,95,4.8
+cat-68,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-buah-naga,Buah Naga Merah,Grade A,18800,28,14,96.6,95,4.9
+cat-69,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-buah-naga,Buah Naga Merah,Grade B+,17500,24,12,95.2,91,4.7
+cat-70,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-semangka,Semangka Merah,Grade A,8300,40,20,94.4,93,4.7
+cat-71,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-semangka,Semangka Merah,Grade A,8650,34,17,94,94,4.7
+cat-72,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-semangka,Semangka Merah,Grade B+,8050,30,15,93.9,90,4.6
+cat-73,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-anggur-ungu,Anggur Ungu,Grade A,53200,16,8,96.8,96,4.9
+cat-74,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-anggur-ungu,Anggur Ungu,Grade A,54800,14,7,94.5,94,4.8
+cat-75,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-anggur-ungu,Anggur Ungu,Grade B+,51500,12,6,94.1,91,4.6
+cat-76,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-salak,Salak,Grade A,15700,32,16,96.5,95,4.9
+cat-77,org-sup-blitar,Koperasi Agribisnis Blitar,Blitar,158,cmd-salak,Salak,Grade A,16250,26,13,95.9,94,4.8
+cat-78,org-sup-jember,PT Agro Perkebunan Jember,Jember,198,cmd-salak,Salak,Grade B+,15200,22,11,93.7,90,4.6
+cat-79,org-sup-lamongan,KUD Mitra Panen Lamongan,Lamongan,48,cmd-melon-jingga,Melon Jingga,Grade A,17150,34,17,94.8,94,4.8
+cat-80,org-sup-kediri,UD Sumber Tani Kediri,Kediri,124,cmd-melon-jingga,Melon Jingga,Grade A,17800,28,14,94.6,93,4.7
+cat-81,org-sup-malang,Gapoktan Sejahtera Malang,Malang,92,cmd-melon-jingga,Melon Jingga,Grade B+,16650,24,12,96.1,91,4.7

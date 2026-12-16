@@ -1188,6 +1188,8 @@ async function fetchCommodityRowCounts(
     const { data, error } = await sb
       .from(table)
       .select("commodity_id")
+      .order("commodity_id", { ascending: true })
+      .order("date", { ascending: true })
       .range(from, from + pageSize - 1);
     throwOnDbError(error, `fetchCommodityRowCounts.${table}`);
     const rows = (data ?? []) as { commodity_id: string }[];
@@ -2959,6 +2961,7 @@ export async function getCommodityForecasts(commodityId?: string): Promise<{
           .from("price_history")
           .select("*")
           .order("date", { ascending: true })
+          .order("commodity_id", { ascending: true })
           .range(from, from + pageSize - 1);
         if (commodityId) q = q.eq("commodity_id", commodityId);
         const { data, error } = await q;
@@ -2979,6 +2982,7 @@ export async function getCommodityForecasts(commodityId?: string): Promise<{
           .from("forecasts")
           .select("*")
           .order("date", { ascending: true })
+          .order("commodity_id", { ascending: true })
           .range(from, from + pageSize - 1);
         if (commodityId) q = q.eq("commodity_id", commodityId);
         const { data, error } = await q;

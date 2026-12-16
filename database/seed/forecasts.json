@@ -2158,5 +2158,4085 @@
     "lowerBound": 13750,
     "upperBound": 16150,
     "predictedDemandTon": 67.2
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38900,
+    "lowerBound": 37900,
+    "upperBound": 39900,
+    "predictedDemandTon": 66
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38900,
+    "lowerBound": 37900,
+    "upperBound": 39900,
+    "predictedDemandTon": 66.5
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37700,
+    "upperBound": 39900,
+    "predictedDemandTon": 66.6
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37600,
+    "upperBound": 40000,
+    "predictedDemandTon": 66.3
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37600,
+    "upperBound": 40000,
+    "predictedDemandTon": 65.6
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37500,
+    "upperBound": 40100,
+    "predictedDemandTon": 64.6
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37400,
+    "upperBound": 40200,
+    "predictedDemandTon": 63.4
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37400,
+    "upperBound": 40200,
+    "predictedDemandTon": 62.2
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 37300,
+    "upperBound": 40300,
+    "predictedDemandTon": 61
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38700,
+    "lowerBound": 37200,
+    "upperBound": 40200,
+    "predictedDemandTon": 60
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38600,
+    "lowerBound": 37000,
+    "upperBound": 40200,
+    "predictedDemandTon": 59.3
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38500,
+    "lowerBound": 36800,
+    "upperBound": 40200,
+    "predictedDemandTon": 59
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38400,
+    "lowerBound": 36700,
+    "upperBound": 40100,
+    "predictedDemandTon": 59.2
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38300,
+    "lowerBound": 36500,
+    "upperBound": 40100,
+    "predictedDemandTon": 59.7
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38300,
+    "lowerBound": 36500,
+    "upperBound": 40100,
+    "predictedDemandTon": 60.7
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38200,
+    "lowerBound": 36300,
+    "upperBound": 40100,
+    "predictedDemandTon": 61.9
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38300,
+    "lowerBound": 36300,
+    "upperBound": 40300,
+    "predictedDemandTon": 63.3
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38400,
+    "lowerBound": 36400,
+    "upperBound": 40400,
+    "predictedDemandTon": 64.8
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38600,
+    "lowerBound": 36500,
+    "upperBound": 40700,
+    "predictedDemandTon": 66.1
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 38800,
+    "lowerBound": 36600,
+    "upperBound": 41000,
+    "predictedDemandTon": 67.3
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39100,
+    "lowerBound": 36800,
+    "upperBound": 41400,
+    "predictedDemandTon": 68.2
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39300,
+    "lowerBound": 37000,
+    "upperBound": 41600,
+    "predictedDemandTon": 68.8
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39600,
+    "lowerBound": 37200,
+    "upperBound": 42000,
+    "predictedDemandTon": 68.8
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39700,
+    "lowerBound": 37200,
+    "upperBound": 42200,
+    "predictedDemandTon": 68.5
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39800,
+    "lowerBound": 37200,
+    "upperBound": 42400,
+    "predictedDemandTon": 67.8
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39900,
+    "lowerBound": 37300,
+    "upperBound": 42500,
+    "predictedDemandTon": 66.8
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39900,
+    "lowerBound": 37200,
+    "upperBound": 42600,
+    "predictedDemandTon": 65.6
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39800,
+    "lowerBound": 37000,
+    "upperBound": 42600,
+    "predictedDemandTon": 64.4
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39700,
+    "lowerBound": 36900,
+    "upperBound": 42500,
+    "predictedDemandTon": 63.2
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-bawang-putih",
+    "predictedPrice": 39700,
+    "lowerBound": 36800,
+    "upperBound": 42600,
+    "predictedDemandTon": 62.2
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13700,
+    "lowerBound": 13350,
+    "upperBound": 14050,
+    "predictedDemandTon": 81.3
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13650,
+    "lowerBound": 13250,
+    "upperBound": 14050,
+    "predictedDemandTon": 80.8
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13200,
+    "upperBound": 14000,
+    "predictedDemandTon": 79.8
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13150,
+    "upperBound": 14050,
+    "predictedDemandTon": 78.5
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13150,
+    "upperBound": 14050,
+    "predictedDemandTon": 77.1
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13100,
+    "upperBound": 14100,
+    "predictedDemandTon": 75.5
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13100,
+    "upperBound": 14100,
+    "predictedDemandTon": 74.1
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13050,
+    "upperBound": 14150,
+    "predictedDemandTon": 73
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13050,
+    "upperBound": 14150,
+    "predictedDemandTon": 72.3
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 13000,
+    "upperBound": 14200,
+    "predictedDemandTon": 72.1
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13550,
+    "lowerBound": 12950,
+    "upperBound": 14150,
+    "predictedDemandTon": 72.3
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13550,
+    "lowerBound": 12900,
+    "upperBound": 14200,
+    "predictedDemandTon": 73.1
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13500,
+    "lowerBound": 12850,
+    "upperBound": 14150,
+    "predictedDemandTon": 74.4
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13500,
+    "lowerBound": 12800,
+    "upperBound": 14200,
+    "predictedDemandTon": 75.9
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13550,
+    "lowerBound": 12850,
+    "upperBound": 14250,
+    "predictedDemandTon": 77.7
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13550,
+    "lowerBound": 12800,
+    "upperBound": 14300,
+    "predictedDemandTon": 79.5
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13600,
+    "lowerBound": 12850,
+    "upperBound": 14350,
+    "predictedDemandTon": 81.1
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13700,
+    "lowerBound": 12900,
+    "upperBound": 14500,
+    "predictedDemandTon": 82.5
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13800,
+    "lowerBound": 13000,
+    "upperBound": 14600,
+    "predictedDemandTon": 83.5
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13850,
+    "lowerBound": 13000,
+    "upperBound": 14700,
+    "predictedDemandTon": 84
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13950,
+    "lowerBound": 13100,
+    "upperBound": 14800,
+    "predictedDemandTon": 84
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14050,
+    "lowerBound": 13150,
+    "upperBound": 14950,
+    "predictedDemandTon": 83.5
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14100,
+    "lowerBound": 13150,
+    "upperBound": 15050,
+    "predictedDemandTon": 82.6
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14100,
+    "lowerBound": 13150,
+    "upperBound": 15050,
+    "predictedDemandTon": 81.3
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14100,
+    "lowerBound": 13100,
+    "upperBound": 15100,
+    "predictedDemandTon": 79.8
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14100,
+    "lowerBound": 13100,
+    "upperBound": 15100,
+    "predictedDemandTon": 78.3
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14050,
+    "lowerBound": 13000,
+    "upperBound": 15100,
+    "predictedDemandTon": 76.9
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 14000,
+    "lowerBound": 12950,
+    "upperBound": 15050,
+    "predictedDemandTon": 75.8
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13950,
+    "lowerBound": 12900,
+    "upperBound": 15000,
+    "predictedDemandTon": 75
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-wortel",
+    "predictedPrice": 13900,
+    "lowerBound": 12800,
+    "upperBound": 15000,
+    "predictedDemandTon": 74.8
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10800,
+    "lowerBound": 10400,
+    "upperBound": 11200,
+    "predictedDemandTon": 56
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10750,
+    "lowerBound": 10350,
+    "upperBound": 11150,
+    "predictedDemandTon": 55
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10750,
+    "lowerBound": 10300,
+    "upperBound": 11200,
+    "predictedDemandTon": 53.9
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10750,
+    "lowerBound": 10300,
+    "upperBound": 11200,
+    "predictedDemandTon": 52.9
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10750,
+    "lowerBound": 10250,
+    "upperBound": 11250,
+    "predictedDemandTon": 52
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10800,
+    "lowerBound": 10300,
+    "upperBound": 11300,
+    "predictedDemandTon": 51.3
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10850,
+    "lowerBound": 10300,
+    "upperBound": 11400,
+    "predictedDemandTon": 51
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10850,
+    "lowerBound": 10300,
+    "upperBound": 11400,
+    "predictedDemandTon": 51
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10850,
+    "lowerBound": 10250,
+    "upperBound": 11450,
+    "predictedDemandTon": 51.4
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10900,
+    "lowerBound": 10300,
+    "upperBound": 11500,
+    "predictedDemandTon": 52.2
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10900,
+    "lowerBound": 10250,
+    "upperBound": 11550,
+    "predictedDemandTon": 53.2
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10900,
+    "lowerBound": 10250,
+    "upperBound": 11550,
+    "predictedDemandTon": 54.4
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10900,
+    "lowerBound": 10200,
+    "upperBound": 11600,
+    "predictedDemandTon": 55.6
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10950,
+    "lowerBound": 10250,
+    "upperBound": 11650,
+    "predictedDemandTon": 56.9
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 10950,
+    "lowerBound": 10200,
+    "upperBound": 11700,
+    "predictedDemandTon": 58
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11050,
+    "lowerBound": 10250,
+    "upperBound": 11850,
+    "predictedDemandTon": 58.8
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11100,
+    "lowerBound": 10300,
+    "upperBound": 11900,
+    "predictedDemandTon": 59.3
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11200,
+    "lowerBound": 10350,
+    "upperBound": 12050,
+    "predictedDemandTon": 59.5
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11250,
+    "lowerBound": 10350,
+    "upperBound": 12150,
+    "predictedDemandTon": 59.3
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11350,
+    "lowerBound": 10450,
+    "upperBound": 12250,
+    "predictedDemandTon": 58.8
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11400,
+    "lowerBound": 10450,
+    "upperBound": 12350,
+    "predictedDemandTon": 57.9
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11450,
+    "lowerBound": 10500,
+    "upperBound": 12400,
+    "predictedDemandTon": 56.9
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11450,
+    "lowerBound": 10450,
+    "upperBound": 12450,
+    "predictedDemandTon": 55.9
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11400,
+    "lowerBound": 10400,
+    "upperBound": 12400,
+    "predictedDemandTon": 54.8
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11350,
+    "lowerBound": 10300,
+    "upperBound": 12400,
+    "predictedDemandTon": 53.9
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11300,
+    "lowerBound": 10250,
+    "upperBound": 12350,
+    "predictedDemandTon": 53.3
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11200,
+    "lowerBound": 10100,
+    "upperBound": 12300,
+    "predictedDemandTon": 52.9
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11150,
+    "lowerBound": 10050,
+    "upperBound": 12250,
+    "predictedDemandTon": 53
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11100,
+    "lowerBound": 10000,
+    "upperBound": 12200,
+    "predictedDemandTon": 53.4
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-terong-ungu",
+    "predictedPrice": 11050,
+    "lowerBound": 9900,
+    "upperBound": 12200,
+    "predictedDemandTon": 54.1
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9150,
+    "lowerBound": 8950,
+    "upperBound": 9350,
+    "predictedDemandTon": 59
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9150,
+    "lowerBound": 8950,
+    "upperBound": 9350,
+    "predictedDemandTon": 57.9
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9150,
+    "lowerBound": 8950,
+    "upperBound": 9350,
+    "predictedDemandTon": 57
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9150,
+    "lowerBound": 8950,
+    "upperBound": 9350,
+    "predictedDemandTon": 56.5
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9200,
+    "lowerBound": 8950,
+    "upperBound": 9450,
+    "predictedDemandTon": 56.3
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9200,
+    "lowerBound": 8950,
+    "upperBound": 9450,
+    "predictedDemandTon": 56.6
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9250,
+    "lowerBound": 9000,
+    "upperBound": 9500,
+    "predictedDemandTon": 57.3
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9250,
+    "lowerBound": 9000,
+    "upperBound": 9500,
+    "predictedDemandTon": 58.3
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 9000,
+    "upperBound": 9600,
+    "predictedDemandTon": 59.5
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 9000,
+    "upperBound": 9600,
+    "predictedDemandTon": 60.9
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 9000,
+    "upperBound": 9600,
+    "predictedDemandTon": 62.3
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 9000,
+    "upperBound": 9600,
+    "predictedDemandTon": 63.6
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 8950,
+    "upperBound": 9650,
+    "predictedDemandTon": 64.7
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9350,
+    "lowerBound": 9000,
+    "upperBound": 9700,
+    "predictedDemandTon": 65.4
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9350,
+    "lowerBound": 9000,
+    "upperBound": 9700,
+    "predictedDemandTon": 65.8
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9400,
+    "lowerBound": 9000,
+    "upperBound": 9800,
+    "predictedDemandTon": 65.8
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9400,
+    "lowerBound": 9000,
+    "upperBound": 9800,
+    "predictedDemandTon": 65.3
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9450,
+    "lowerBound": 9050,
+    "upperBound": 9850,
+    "predictedDemandTon": 64.6
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9450,
+    "lowerBound": 9050,
+    "upperBound": 9850,
+    "predictedDemandTon": 63.5
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9500,
+    "lowerBound": 9050,
+    "upperBound": 9950,
+    "predictedDemandTon": 62.3
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9500,
+    "lowerBound": 9050,
+    "upperBound": 9950,
+    "predictedDemandTon": 61.1
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9450,
+    "lowerBound": 9000,
+    "upperBound": 9900,
+    "predictedDemandTon": 60.1
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9450,
+    "lowerBound": 9000,
+    "upperBound": 9900,
+    "predictedDemandTon": 59.2
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9400,
+    "lowerBound": 8900,
+    "upperBound": 9900,
+    "predictedDemandTon": 58.7
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9400,
+    "lowerBound": 8900,
+    "upperBound": 9900,
+    "predictedDemandTon": 58.5
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9350,
+    "lowerBound": 8850,
+    "upperBound": 9850,
+    "predictedDemandTon": 58.8
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 8800,
+    "upperBound": 9800,
+    "predictedDemandTon": 59.4
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9300,
+    "lowerBound": 8800,
+    "upperBound": 9800,
+    "predictedDemandTon": 60.4
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9250,
+    "lowerBound": 8700,
+    "upperBound": 9800,
+    "predictedDemandTon": 61.7
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-labu-kuning",
+    "predictedPrice": 9250,
+    "lowerBound": 8700,
+    "upperBound": 9800,
+    "predictedDemandTon": 63.1
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12650,
+    "upperBound": 13250,
+    "predictedDemandTon": 60.4
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12650,
+    "upperBound": 13250,
+    "predictedDemandTon": 61.5
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12900,
+    "lowerBound": 12550,
+    "upperBound": 13250,
+    "predictedDemandTon": 62.2
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12900,
+    "lowerBound": 12550,
+    "upperBound": 13250,
+    "predictedDemandTon": 62.5
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12550,
+    "upperBound": 13350,
+    "predictedDemandTon": 62.4
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12550,
+    "upperBound": 13350,
+    "predictedDemandTon": 61.9
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12550,
+    "upperBound": 13350,
+    "predictedDemandTon": 61.2
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12500,
+    "upperBound": 13400,
+    "predictedDemandTon": 60.1
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12500,
+    "upperBound": 13400,
+    "predictedDemandTon": 59
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12450,
+    "upperBound": 13450,
+    "predictedDemandTon": 57.8
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12900,
+    "lowerBound": 12400,
+    "upperBound": 13400,
+    "predictedDemandTon": 56.8
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12850,
+    "lowerBound": 12350,
+    "upperBound": 13350,
+    "predictedDemandTon": 56
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12850,
+    "lowerBound": 12300,
+    "upperBound": 13400,
+    "predictedDemandTon": 55.5
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12800,
+    "lowerBound": 12250,
+    "upperBound": 13350,
+    "predictedDemandTon": 55.4
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12750,
+    "lowerBound": 12200,
+    "upperBound": 13300,
+    "predictedDemandTon": 55.7
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12700,
+    "lowerBound": 12100,
+    "upperBound": 13300,
+    "predictedDemandTon": 56.4
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12700,
+    "lowerBound": 12100,
+    "upperBound": 13300,
+    "predictedDemandTon": 57.3
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12700,
+    "lowerBound": 12100,
+    "upperBound": 13300,
+    "predictedDemandTon": 58.6
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12750,
+    "lowerBound": 12100,
+    "upperBound": 13400,
+    "predictedDemandTon": 59.9
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12800,
+    "lowerBound": 12150,
+    "upperBound": 13450,
+    "predictedDemandTon": 61.3
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12850,
+    "lowerBound": 12150,
+    "upperBound": 13550,
+    "predictedDemandTon": 62.5
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 12950,
+    "lowerBound": 12250,
+    "upperBound": 13650,
+    "predictedDemandTon": 63.5
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13000,
+    "lowerBound": 12250,
+    "upperBound": 13750,
+    "predictedDemandTon": 64.2
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13050,
+    "lowerBound": 12300,
+    "upperBound": 13800,
+    "predictedDemandTon": 64.6
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13100,
+    "lowerBound": 12300,
+    "upperBound": 13900,
+    "predictedDemandTon": 64.5
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13150,
+    "lowerBound": 12350,
+    "upperBound": 13950,
+    "predictedDemandTon": 64
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13150,
+    "lowerBound": 12350,
+    "upperBound": 13950,
+    "predictedDemandTon": 63.3
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13150,
+    "lowerBound": 12300,
+    "upperBound": 14000,
+    "predictedDemandTon": 62.2
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13150,
+    "lowerBound": 12300,
+    "upperBound": 14000,
+    "predictedDemandTon": 61.1
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-ubi-ungu",
+    "predictedPrice": 13150,
+    "lowerBound": 12250,
+    "upperBound": 14050,
+    "predictedDemandTon": 59.9
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26900,
+    "lowerBound": 26100,
+    "upperBound": 27700,
+    "predictedDemandTon": 34.3
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26800,
+    "lowerBound": 25900,
+    "upperBound": 27700,
+    "predictedDemandTon": 34.3
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26800,
+    "lowerBound": 25900,
+    "upperBound": 27700,
+    "predictedDemandTon": 34.2
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25700,
+    "upperBound": 27700,
+    "predictedDemandTon": 33.8
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25700,
+    "upperBound": 27700,
+    "predictedDemandTon": 33.3
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25600,
+    "upperBound": 27800,
+    "predictedDemandTon": 32.7
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25600,
+    "upperBound": 27800,
+    "predictedDemandTon": 32.1
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25500,
+    "upperBound": 27900,
+    "predictedDemandTon": 31.4
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25500,
+    "upperBound": 27900,
+    "predictedDemandTon": 30.9
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26700,
+    "lowerBound": 25400,
+    "upperBound": 28000,
+    "predictedDemandTon": 30.6
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26600,
+    "lowerBound": 25300,
+    "upperBound": 27900,
+    "predictedDemandTon": 30.4
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26500,
+    "lowerBound": 25100,
+    "upperBound": 27900,
+    "predictedDemandTon": 30.5
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26500,
+    "lowerBound": 25100,
+    "upperBound": 27900,
+    "predictedDemandTon": 30.8
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26400,
+    "lowerBound": 24900,
+    "upperBound": 27900,
+    "predictedDemandTon": 31.2
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26400,
+    "lowerBound": 24900,
+    "upperBound": 27900,
+    "predictedDemandTon": 31.8
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26400,
+    "lowerBound": 24800,
+    "upperBound": 28000,
+    "predictedDemandTon": 32.6
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26500,
+    "lowerBound": 24900,
+    "upperBound": 28100,
+    "predictedDemandTon": 33.3
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26600,
+    "lowerBound": 24900,
+    "upperBound": 28300,
+    "predictedDemandTon": 34.1
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 26800,
+    "lowerBound": 25100,
+    "upperBound": 28500,
+    "predictedDemandTon": 34.7
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27000,
+    "lowerBound": 25200,
+    "upperBound": 28800,
+    "predictedDemandTon": 35.1
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27200,
+    "lowerBound": 25300,
+    "upperBound": 29100,
+    "predictedDemandTon": 35.4
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27400,
+    "lowerBound": 25500,
+    "upperBound": 29300,
+    "predictedDemandTon": 35.5
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27600,
+    "lowerBound": 25600,
+    "upperBound": 29600,
+    "predictedDemandTon": 35.3
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27700,
+    "lowerBound": 25600,
+    "upperBound": 29800,
+    "predictedDemandTon": 35
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27700,
+    "lowerBound": 25600,
+    "upperBound": 29800,
+    "predictedDemandTon": 34.5
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27700,
+    "lowerBound": 25500,
+    "upperBound": 29900,
+    "predictedDemandTon": 33.8
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27700,
+    "lowerBound": 25500,
+    "upperBound": 29900,
+    "predictedDemandTon": 33.2
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27600,
+    "lowerBound": 25300,
+    "upperBound": 29900,
+    "predictedDemandTon": 32.6
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27500,
+    "lowerBound": 25200,
+    "upperBound": 29800,
+    "predictedDemandTon": 32.1
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-bit-merah",
+    "predictedPrice": 27500,
+    "lowerBound": 25100,
+    "upperBound": 29900,
+    "predictedDemandTon": 31.7
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13450,
+    "lowerBound": 13050,
+    "upperBound": 13850,
+    "predictedDemandTon": 46.2
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13400,
+    "lowerBound": 12950,
+    "upperBound": 13850,
+    "predictedDemandTon": 45.3
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13450,
+    "lowerBound": 13000,
+    "upperBound": 13900,
+    "predictedDemandTon": 44.4
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13450,
+    "lowerBound": 12950,
+    "upperBound": 13950,
+    "predictedDemandTon": 43.8
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13500,
+    "lowerBound": 12950,
+    "upperBound": 14050,
+    "predictedDemandTon": 43.4
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13550,
+    "lowerBound": 13000,
+    "upperBound": 14100,
+    "predictedDemandTon": 43.3
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13600,
+    "lowerBound": 13000,
+    "upperBound": 14200,
+    "predictedDemandTon": 43.5
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13650,
+    "lowerBound": 13050,
+    "upperBound": 14250,
+    "predictedDemandTon": 44
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13650,
+    "lowerBound": 13000,
+    "upperBound": 14300,
+    "predictedDemandTon": 44.8
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13700,
+    "lowerBound": 13050,
+    "upperBound": 14350,
+    "predictedDemandTon": 45.7
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13700,
+    "lowerBound": 13000,
+    "upperBound": 14400,
+    "predictedDemandTon": 46.8
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13750,
+    "lowerBound": 13000,
+    "upperBound": 14500,
+    "predictedDemandTon": 47.9
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13750,
+    "lowerBound": 13000,
+    "upperBound": 14500,
+    "predictedDemandTon": 48.9
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13800,
+    "lowerBound": 13000,
+    "upperBound": 14600,
+    "predictedDemandTon": 49.7
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13850,
+    "lowerBound": 13050,
+    "upperBound": 14650,
+    "predictedDemandTon": 50.3
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13900,
+    "lowerBound": 13050,
+    "upperBound": 14750,
+    "predictedDemandTon": 50.5
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14000,
+    "lowerBound": 13100,
+    "upperBound": 14900,
+    "predictedDemandTon": 50.5
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14050,
+    "lowerBound": 13150,
+    "upperBound": 14950,
+    "predictedDemandTon": 50.1
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14100,
+    "lowerBound": 13150,
+    "upperBound": 15050,
+    "predictedDemandTon": 49.5
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14150,
+    "lowerBound": 13150,
+    "upperBound": 15150,
+    "predictedDemandTon": 48.7
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14200,
+    "lowerBound": 13200,
+    "upperBound": 15200,
+    "predictedDemandTon": 47.8
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14200,
+    "lowerBound": 13150,
+    "upperBound": 15250,
+    "predictedDemandTon": 46.9
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14150,
+    "lowerBound": 13100,
+    "upperBound": 15200,
+    "predictedDemandTon": 46.1
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14100,
+    "lowerBound": 13000,
+    "upperBound": 15200,
+    "predictedDemandTon": 45.4
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 14000,
+    "lowerBound": 12900,
+    "upperBound": 15100,
+    "predictedDemandTon": 45
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13950,
+    "lowerBound": 12800,
+    "upperBound": 15100,
+    "predictedDemandTon": 44.9
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13850,
+    "lowerBound": 12700,
+    "upperBound": 15000,
+    "predictedDemandTon": 45.1
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13800,
+    "lowerBound": 12600,
+    "upperBound": 15000,
+    "predictedDemandTon": 45.7
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13750,
+    "lowerBound": 12550,
+    "upperBound": 14950,
+    "predictedDemandTon": 46.4
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-lobak-putih",
+    "predictedPrice": 13700,
+    "lowerBound": 12450,
+    "upperBound": 14950,
+    "predictedDemandTon": 47.4
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9150,
+    "upperBound": 9850,
+    "predictedDemandTon": 86.3
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9100,
+    "upperBound": 9900,
+    "predictedDemandTon": 87.5
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9100,
+    "upperBound": 9900,
+    "predictedDemandTon": 88.1
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9050,
+    "upperBound": 9950,
+    "predictedDemandTon": 88.2
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9050,
+    "upperBound": 9950,
+    "predictedDemandTon": 87.8
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9050,
+    "upperBound": 9950,
+    "predictedDemandTon": 86.8
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9000,
+    "upperBound": 10000,
+    "predictedDemandTon": 85.5
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 9000,
+    "upperBound": 10000,
+    "predictedDemandTon": 83.9
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9500,
+    "lowerBound": 8950,
+    "upperBound": 10050,
+    "predictedDemandTon": 82.3
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9450,
+    "lowerBound": 8900,
+    "upperBound": 10000,
+    "predictedDemandTon": 80.7
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9450,
+    "lowerBound": 8850,
+    "upperBound": 10050,
+    "predictedDemandTon": 79.4
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9400,
+    "lowerBound": 8800,
+    "upperBound": 10000,
+    "predictedDemandTon": 78.6
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9350,
+    "lowerBound": 8700,
+    "upperBound": 10000,
+    "predictedDemandTon": 78.2
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9300,
+    "lowerBound": 8650,
+    "upperBound": 9950,
+    "predictedDemandTon": 78.4
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9250,
+    "lowerBound": 8600,
+    "upperBound": 9900,
+    "predictedDemandTon": 79.2
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9250,
+    "lowerBound": 8550,
+    "upperBound": 9950,
+    "predictedDemandTon": 80.4
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9250,
+    "lowerBound": 8550,
+    "upperBound": 9950,
+    "predictedDemandTon": 82.1
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9250,
+    "lowerBound": 8500,
+    "upperBound": 10000,
+    "predictedDemandTon": 83.9
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9300,
+    "lowerBound": 8550,
+    "upperBound": 10050,
+    "predictedDemandTon": 85.9
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9400,
+    "lowerBound": 8600,
+    "upperBound": 10200,
+    "predictedDemandTon": 87.7
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9450,
+    "lowerBound": 8650,
+    "upperBound": 10250,
+    "predictedDemandTon": 89.3
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9550,
+    "lowerBound": 8700,
+    "upperBound": 10400,
+    "predictedDemandTon": 90.4
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9650,
+    "lowerBound": 8750,
+    "upperBound": 10550,
+    "predictedDemandTon": 91.1
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9700,
+    "lowerBound": 8800,
+    "upperBound": 10600,
+    "predictedDemandTon": 91.2
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9750,
+    "lowerBound": 8800,
+    "upperBound": 10700,
+    "predictedDemandTon": 90.7
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9800,
+    "lowerBound": 8850,
+    "upperBound": 10750,
+    "predictedDemandTon": 89.8
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9800,
+    "lowerBound": 8800,
+    "upperBound": 10800,
+    "predictedDemandTon": 88.4
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9800,
+    "lowerBound": 8800,
+    "upperBound": 10800,
+    "predictedDemandTon": 86.9
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9800,
+    "lowerBound": 8750,
+    "upperBound": 10850,
+    "predictedDemandTon": 85.2
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-jagung-manis",
+    "predictedPrice": 9750,
+    "lowerBound": 8700,
+    "upperBound": 10800,
+    "predictedDemandTon": 83.7
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19600,
+    "lowerBound": 18950,
+    "upperBound": 20250,
+    "predictedDemandTon": 73.7
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19550,
+    "lowerBound": 18850,
+    "upperBound": 20250,
+    "predictedDemandTon": 72.7
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19500,
+    "lowerBound": 18800,
+    "upperBound": 20200,
+    "predictedDemandTon": 71.3
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19500,
+    "lowerBound": 18750,
+    "upperBound": 20250,
+    "predictedDemandTon": 69.9
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19500,
+    "lowerBound": 18700,
+    "upperBound": 20300,
+    "predictedDemandTon": 68.6
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19550,
+    "lowerBound": 18700,
+    "upperBound": 20400,
+    "predictedDemandTon": 67.4
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19550,
+    "lowerBound": 18650,
+    "upperBound": 20450,
+    "predictedDemandTon": 66.6
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19600,
+    "lowerBound": 18650,
+    "upperBound": 20550,
+    "predictedDemandTon": 66.2
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19600,
+    "lowerBound": 18600,
+    "upperBound": 20600,
+    "predictedDemandTon": 66.3
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19650,
+    "lowerBound": 18650,
+    "upperBound": 20650,
+    "predictedDemandTon": 66.8
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19600,
+    "lowerBound": 18550,
+    "upperBound": 20650,
+    "predictedDemandTon": 67.8
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19600,
+    "lowerBound": 18500,
+    "upperBound": 20700,
+    "predictedDemandTon": 69.1
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19650,
+    "lowerBound": 18500,
+    "upperBound": 20800,
+    "predictedDemandTon": 70.7
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19650,
+    "lowerBound": 18450,
+    "upperBound": 20850,
+    "predictedDemandTon": 72.3
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19700,
+    "lowerBound": 18450,
+    "upperBound": 20950,
+    "predictedDemandTon": 73.9
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19800,
+    "lowerBound": 18500,
+    "upperBound": 21100,
+    "predictedDemandTon": 75.3
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 19950,
+    "lowerBound": 18600,
+    "upperBound": 21300,
+    "predictedDemandTon": 76.4
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20100,
+    "lowerBound": 18700,
+    "upperBound": 21500,
+    "predictedDemandTon": 77.1
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20250,
+    "lowerBound": 18800,
+    "upperBound": 21700,
+    "predictedDemandTon": 77.3
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20400,
+    "lowerBound": 18900,
+    "upperBound": 21900,
+    "predictedDemandTon": 77
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20500,
+    "lowerBound": 18950,
+    "upperBound": 22050,
+    "predictedDemandTon": 76.3
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20600,
+    "lowerBound": 19000,
+    "upperBound": 22200,
+    "predictedDemandTon": 75.2
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20650,
+    "lowerBound": 19000,
+    "upperBound": 22300,
+    "predictedDemandTon": 73.9
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20650,
+    "lowerBound": 18950,
+    "upperBound": 22350,
+    "predictedDemandTon": 72.5
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20600,
+    "lowerBound": 18850,
+    "upperBound": 22350,
+    "predictedDemandTon": 71.1
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20500,
+    "lowerBound": 18700,
+    "upperBound": 22300,
+    "predictedDemandTon": 70
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20400,
+    "lowerBound": 18600,
+    "upperBound": 22200,
+    "predictedDemandTon": 69.1
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20300,
+    "lowerBound": 18450,
+    "upperBound": 22150,
+    "predictedDemandTon": 68.7
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20200,
+    "lowerBound": 18300,
+    "upperBound": 22100,
+    "predictedDemandTon": 68.8
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-mangga",
+    "predictedPrice": 20100,
+    "lowerBound": 18200,
+    "upperBound": 22000,
+    "predictedDemandTon": 69.3
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11650,
+    "lowerBound": 11400,
+    "upperBound": 11900,
+    "predictedDemandTon": 83.5
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11650,
+    "lowerBound": 11350,
+    "upperBound": 11950,
+    "predictedDemandTon": 83.2
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11300,
+    "upperBound": 11900,
+    "predictedDemandTon": 82.3
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11250,
+    "upperBound": 11950,
+    "predictedDemandTon": 81.1
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11250,
+    "upperBound": 11950,
+    "predictedDemandTon": 79.6
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11250,
+    "upperBound": 11950,
+    "predictedDemandTon": 78.1
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11200,
+    "upperBound": 12000,
+    "predictedDemandTon": 76.6
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11200,
+    "upperBound": 12000,
+    "predictedDemandTon": 75.3
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11200,
+    "upperBound": 12000,
+    "predictedDemandTon": 74.4
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11150,
+    "upperBound": 12050,
+    "predictedDemandTon": 74
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11150,
+    "upperBound": 12050,
+    "predictedDemandTon": 74.1
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11550,
+    "lowerBound": 11100,
+    "upperBound": 12000,
+    "predictedDemandTon": 74.8
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11550,
+    "lowerBound": 11050,
+    "upperBound": 12050,
+    "predictedDemandTon": 75.9
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11550,
+    "lowerBound": 11050,
+    "upperBound": 12050,
+    "predictedDemandTon": 77.4
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11550,
+    "lowerBound": 11050,
+    "upperBound": 12050,
+    "predictedDemandTon": 79.2
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11550,
+    "lowerBound": 11000,
+    "upperBound": 12100,
+    "predictedDemandTon": 81
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11600,
+    "lowerBound": 11050,
+    "upperBound": 12150,
+    "predictedDemandTon": 82.8
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11650,
+    "lowerBound": 11050,
+    "upperBound": 12250,
+    "predictedDemandTon": 84.3
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11700,
+    "lowerBound": 11100,
+    "upperBound": 12300,
+    "predictedDemandTon": 85.5
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11800,
+    "lowerBound": 11150,
+    "upperBound": 12450,
+    "predictedDemandTon": 86.2
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11850,
+    "lowerBound": 11200,
+    "upperBound": 12500,
+    "predictedDemandTon": 86.4
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11900,
+    "lowerBound": 11250,
+    "upperBound": 12550,
+    "predictedDemandTon": 86
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11950,
+    "lowerBound": 11250,
+    "upperBound": 12650,
+    "predictedDemandTon": 85.1
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 12000,
+    "lowerBound": 11300,
+    "upperBound": 12700,
+    "predictedDemandTon": 83.9
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 12000,
+    "lowerBound": 11250,
+    "upperBound": 12750,
+    "predictedDemandTon": 82.4
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11950,
+    "lowerBound": 11200,
+    "upperBound": 12700,
+    "predictedDemandTon": 80.9
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11950,
+    "lowerBound": 11200,
+    "upperBound": 12700,
+    "predictedDemandTon": 79.4
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11900,
+    "lowerBound": 11100,
+    "upperBound": 12700,
+    "predictedDemandTon": 78.1
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11900,
+    "lowerBound": 11100,
+    "upperBound": 12700,
+    "predictedDemandTon": 77.2
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-nanas",
+    "predictedPrice": 11850,
+    "lowerBound": 11050,
+    "upperBound": 12650,
+    "predictedDemandTon": 76.8
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 30900,
+    "lowerBound": 29600,
+    "upperBound": 32200,
+    "predictedDemandTon": 36.9
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 30800,
+    "lowerBound": 29500,
+    "upperBound": 32100,
+    "predictedDemandTon": 36.2
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 30700,
+    "lowerBound": 29300,
+    "upperBound": 32100,
+    "predictedDemandTon": 35.4
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 30800,
+    "lowerBound": 29300,
+    "upperBound": 32300,
+    "predictedDemandTon": 34.8
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 30900,
+    "lowerBound": 29300,
+    "upperBound": 32500,
+    "predictedDemandTon": 34.3
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31000,
+    "lowerBound": 29300,
+    "upperBound": 32700,
+    "predictedDemandTon": 34
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31100,
+    "lowerBound": 29300,
+    "upperBound": 32900,
+    "predictedDemandTon": 33.9
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31200,
+    "lowerBound": 29400,
+    "upperBound": 33000,
+    "predictedDemandTon": 34.1
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31300,
+    "lowerBound": 29400,
+    "upperBound": 33200,
+    "predictedDemandTon": 34.5
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31300,
+    "lowerBound": 29300,
+    "upperBound": 33300,
+    "predictedDemandTon": 35.1
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31400,
+    "lowerBound": 29300,
+    "upperBound": 33500,
+    "predictedDemandTon": 35.9
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31400,
+    "lowerBound": 29200,
+    "upperBound": 33600,
+    "predictedDemandTon": 36.7
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31500,
+    "lowerBound": 29200,
+    "upperBound": 33800,
+    "predictedDemandTon": 37.6
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31600,
+    "lowerBound": 29200,
+    "upperBound": 34000,
+    "predictedDemandTon": 38.4
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31800,
+    "lowerBound": 29300,
+    "upperBound": 34300,
+    "predictedDemandTon": 39
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32000,
+    "lowerBound": 29400,
+    "upperBound": 34600,
+    "predictedDemandTon": 39.4
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32200,
+    "lowerBound": 29500,
+    "upperBound": 34900,
+    "predictedDemandTon": 39.6
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32500,
+    "lowerBound": 29700,
+    "upperBound": 35300,
+    "predictedDemandTon": 39.6
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32700,
+    "lowerBound": 29800,
+    "upperBound": 35600,
+    "predictedDemandTon": 39.3
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32900,
+    "lowerBound": 29900,
+    "upperBound": 35900,
+    "predictedDemandTon": 38.8
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 33100,
+    "lowerBound": 30000,
+    "upperBound": 36200,
+    "predictedDemandTon": 38.2
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 33100,
+    "lowerBound": 29900,
+    "upperBound": 36300,
+    "predictedDemandTon": 37.5
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 33100,
+    "lowerBound": 29800,
+    "upperBound": 36400,
+    "predictedDemandTon": 36.7
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 33000,
+    "lowerBound": 29600,
+    "upperBound": 36400,
+    "predictedDemandTon": 36.1
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32800,
+    "lowerBound": 29400,
+    "upperBound": 36200,
+    "predictedDemandTon": 35.6
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32500,
+    "lowerBound": 29000,
+    "upperBound": 36000,
+    "predictedDemandTon": 35.3
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32300,
+    "lowerBound": 28800,
+    "upperBound": 35800,
+    "predictedDemandTon": 35.2
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 32100,
+    "lowerBound": 28500,
+    "upperBound": 35700,
+    "predictedDemandTon": 35.4
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31900,
+    "lowerBound": 28200,
+    "upperBound": 35600,
+    "predictedDemandTon": 35.8
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-manggis",
+    "predictedPrice": 31800,
+    "lowerBound": 28100,
+    "upperBound": 35500,
+    "predictedDemandTon": 36.4
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60900,
+    "lowerBound": 58200,
+    "upperBound": 63600,
+    "predictedDemandTon": 25.5
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60800,
+    "lowerBound": 57900,
+    "upperBound": 63700,
+    "predictedDemandTon": 25.7
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60700,
+    "lowerBound": 57700,
+    "upperBound": 63700,
+    "predictedDemandTon": 25.8
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60600,
+    "lowerBound": 57400,
+    "upperBound": 63800,
+    "predictedDemandTon": 25.7
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60600,
+    "lowerBound": 57200,
+    "upperBound": 64000,
+    "predictedDemandTon": 25.5
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60600,
+    "lowerBound": 57000,
+    "upperBound": 64200,
+    "predictedDemandTon": 25.1
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60600,
+    "lowerBound": 56900,
+    "upperBound": 64300,
+    "predictedDemandTon": 24.7
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60700,
+    "lowerBound": 56800,
+    "upperBound": 64600,
+    "predictedDemandTon": 24.2
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60600,
+    "lowerBound": 56500,
+    "upperBound": 64700,
+    "predictedDemandTon": 23.8
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60500,
+    "lowerBound": 56200,
+    "upperBound": 64800,
+    "predictedDemandTon": 23.3
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60200,
+    "lowerBound": 55800,
+    "upperBound": 64600,
+    "predictedDemandTon": 23
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59900,
+    "lowerBound": 55300,
+    "upperBound": 64500,
+    "predictedDemandTon": 22.9
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59600,
+    "lowerBound": 54900,
+    "upperBound": 64300,
+    "predictedDemandTon": 22.9
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59300,
+    "lowerBound": 54400,
+    "upperBound": 64200,
+    "predictedDemandTon": 23
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59100,
+    "lowerBound": 54100,
+    "upperBound": 64100,
+    "predictedDemandTon": 23.4
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59000,
+    "lowerBound": 53800,
+    "upperBound": 64200,
+    "predictedDemandTon": 23.8
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59100,
+    "lowerBound": 53700,
+    "upperBound": 64500,
+    "predictedDemandTon": 24.3
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59400,
+    "lowerBound": 53800,
+    "upperBound": 65000,
+    "predictedDemandTon": 24.9
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 59900,
+    "lowerBound": 54100,
+    "upperBound": 65700,
+    "predictedDemandTon": 25.5
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 60500,
+    "lowerBound": 54500,
+    "upperBound": 66500,
+    "predictedDemandTon": 25.9
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 61200,
+    "lowerBound": 54900,
+    "upperBound": 67500,
+    "predictedDemandTon": 26.3
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 61900,
+    "lowerBound": 55400,
+    "upperBound": 68400,
+    "predictedDemandTon": 26.6
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 62500,
+    "lowerBound": 55700,
+    "upperBound": 69300,
+    "predictedDemandTon": 26.7
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63000,
+    "lowerBound": 56000,
+    "upperBound": 70000,
+    "predictedDemandTon": 26.6
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63300,
+    "lowerBound": 56100,
+    "upperBound": 70500,
+    "predictedDemandTon": 26.4
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63500,
+    "lowerBound": 56100,
+    "upperBound": 70900,
+    "predictedDemandTon": 26
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63500,
+    "lowerBound": 55900,
+    "upperBound": 71100,
+    "predictedDemandTon": 25.6
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63400,
+    "lowerBound": 55600,
+    "upperBound": 71200,
+    "predictedDemandTon": 25.1
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63300,
+    "lowerBound": 55300,
+    "upperBound": 71300,
+    "predictedDemandTon": 24.6
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-stroberi",
+    "predictedPrice": 63100,
+    "lowerBound": 55000,
+    "upperBound": 71200,
+    "predictedDemandTon": 24.2
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18750,
+    "lowerBound": 18150,
+    "upperBound": 19350,
+    "predictedDemandTon": 70.1
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 18000,
+    "upperBound": 19300,
+    "predictedDemandTon": 69.3
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18600,
+    "lowerBound": 17950,
+    "upperBound": 19250,
+    "predictedDemandTon": 68.2
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18600,
+    "lowerBound": 17900,
+    "upperBound": 19300,
+    "predictedDemandTon": 66.9
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18600,
+    "lowerBound": 17850,
+    "upperBound": 19350,
+    "predictedDemandTon": 65.5
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18600,
+    "lowerBound": 17800,
+    "upperBound": 19400,
+    "predictedDemandTon": 64.3
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17800,
+    "upperBound": 19500,
+    "predictedDemandTon": 63.3
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17800,
+    "upperBound": 19500,
+    "predictedDemandTon": 62.7
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17750,
+    "upperBound": 19550,
+    "predictedDemandTon": 62.5
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17700,
+    "upperBound": 19600,
+    "predictedDemandTon": 62.7
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17650,
+    "upperBound": 19650,
+    "predictedDemandTon": 63.4
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17650,
+    "upperBound": 19650,
+    "predictedDemandTon": 64.4
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17600,
+    "upperBound": 19700,
+    "predictedDemandTon": 65.7
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18650,
+    "lowerBound": 17550,
+    "upperBound": 19750,
+    "predictedDemandTon": 67.3
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18700,
+    "lowerBound": 17550,
+    "upperBound": 19850,
+    "predictedDemandTon": 68.8
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18750,
+    "lowerBound": 17550,
+    "upperBound": 19950,
+    "predictedDemandTon": 70.3
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 18850,
+    "lowerBound": 17600,
+    "upperBound": 20100,
+    "predictedDemandTon": 71.5
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19000,
+    "lowerBound": 17700,
+    "upperBound": 20300,
+    "predictedDemandTon": 72.4
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19150,
+    "lowerBound": 17800,
+    "upperBound": 20500,
+    "predictedDemandTon": 72.9
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19300,
+    "lowerBound": 17900,
+    "upperBound": 20700,
+    "predictedDemandTon": 72.9
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19400,
+    "lowerBound": 17950,
+    "upperBound": 20850,
+    "predictedDemandTon": 72.4
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19500,
+    "lowerBound": 18000,
+    "upperBound": 21000,
+    "predictedDemandTon": 71.6
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19550,
+    "lowerBound": 18050,
+    "upperBound": 21050,
+    "predictedDemandTon": 70.5
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19600,
+    "lowerBound": 18050,
+    "upperBound": 21150,
+    "predictedDemandTon": 69.2
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19550,
+    "lowerBound": 17950,
+    "upperBound": 21150,
+    "predictedDemandTon": 67.9
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19500,
+    "lowerBound": 17850,
+    "upperBound": 21150,
+    "predictedDemandTon": 66.7
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19400,
+    "lowerBound": 17750,
+    "upperBound": 21050,
+    "predictedDemandTon": 65.7
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19300,
+    "lowerBound": 17600,
+    "upperBound": 21000,
+    "predictedDemandTon": 65.1
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19200,
+    "lowerBound": 17450,
+    "upperBound": 20950,
+    "predictedDemandTon": 64.8
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-buah-naga",
+    "predictedPrice": 19150,
+    "lowerBound": 17400,
+    "upperBound": 20900,
+    "predictedDemandTon": 65.1
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8100,
+    "lowerBound": 7850,
+    "upperBound": 8350,
+    "predictedDemandTon": 90.6
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8100,
+    "lowerBound": 7850,
+    "upperBound": 8350,
+    "predictedDemandTon": 89.2
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8100,
+    "lowerBound": 7850,
+    "upperBound": 8350,
+    "predictedDemandTon": 88.4
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8150,
+    "lowerBound": 7850,
+    "upperBound": 8450,
+    "predictedDemandTon": 88.1
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8200,
+    "lowerBound": 7900,
+    "upperBound": 8500,
+    "predictedDemandTon": 88.5
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8250,
+    "lowerBound": 7950,
+    "upperBound": 8550,
+    "predictedDemandTon": 89.5
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8250,
+    "lowerBound": 7900,
+    "upperBound": 8600,
+    "predictedDemandTon": 91
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8300,
+    "lowerBound": 7950,
+    "upperBound": 8650,
+    "predictedDemandTon": 93
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8300,
+    "lowerBound": 7950,
+    "upperBound": 8650,
+    "predictedDemandTon": 95.2
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8350,
+    "lowerBound": 7950,
+    "upperBound": 8750,
+    "predictedDemandTon": 97.4
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8350,
+    "lowerBound": 7950,
+    "upperBound": 8750,
+    "predictedDemandTon": 99.4
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8350,
+    "lowerBound": 7950,
+    "upperBound": 8750,
+    "predictedDemandTon": 101.1
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8350,
+    "lowerBound": 7900,
+    "upperBound": 8800,
+    "predictedDemandTon": 102.3
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8400,
+    "lowerBound": 7950,
+    "upperBound": 8850,
+    "predictedDemandTon": 102.9
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8400,
+    "lowerBound": 7950,
+    "upperBound": 8850,
+    "predictedDemandTon": 102.9
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8450,
+    "lowerBound": 7950,
+    "upperBound": 8950,
+    "predictedDemandTon": 102.2
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8450,
+    "lowerBound": 7950,
+    "upperBound": 8950,
+    "predictedDemandTon": 101
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8500,
+    "lowerBound": 7950,
+    "upperBound": 9050,
+    "predictedDemandTon": 99.4
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8500,
+    "lowerBound": 7950,
+    "upperBound": 9050,
+    "predictedDemandTon": 97.6
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8500,
+    "lowerBound": 7950,
+    "upperBound": 9050,
+    "predictedDemandTon": 95.7
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8500,
+    "lowerBound": 7900,
+    "upperBound": 9100,
+    "predictedDemandTon": 94
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8500,
+    "lowerBound": 7900,
+    "upperBound": 9100,
+    "predictedDemandTon": 92.6
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8450,
+    "lowerBound": 7850,
+    "upperBound": 9050,
+    "predictedDemandTon": 91.8
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8400,
+    "lowerBound": 7800,
+    "upperBound": 9000,
+    "predictedDemandTon": 91.5
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8350,
+    "lowerBound": 7700,
+    "upperBound": 9000,
+    "predictedDemandTon": 91.9
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8300,
+    "lowerBound": 7650,
+    "upperBound": 8950,
+    "predictedDemandTon": 92.9
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8250,
+    "lowerBound": 7600,
+    "upperBound": 8900,
+    "predictedDemandTon": 94.4
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8250,
+    "lowerBound": 7600,
+    "upperBound": 8900,
+    "predictedDemandTon": 96.4
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8250,
+    "lowerBound": 7550,
+    "upperBound": 8950,
+    "predictedDemandTon": 98.5
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-semangka",
+    "predictedPrice": 8250,
+    "lowerBound": 7550,
+    "upperBound": 8950,
+    "predictedDemandTon": 100.8
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52800,
+    "lowerBound": 51000,
+    "upperBound": 54600,
+    "predictedDemandTon": 29.2
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52600,
+    "lowerBound": 50700,
+    "upperBound": 54500,
+    "predictedDemandTon": 28.7
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52500,
+    "lowerBound": 50400,
+    "upperBound": 54600,
+    "predictedDemandTon": 28.1
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52500,
+    "lowerBound": 50300,
+    "upperBound": 54700,
+    "predictedDemandTon": 27.6
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52600,
+    "lowerBound": 50300,
+    "upperBound": 54900,
+    "predictedDemandTon": 27.1
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52700,
+    "lowerBound": 50300,
+    "upperBound": 55100,
+    "predictedDemandTon": 26.7
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52800,
+    "lowerBound": 50200,
+    "upperBound": 55400,
+    "predictedDemandTon": 26.5
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 52900,
+    "lowerBound": 50200,
+    "upperBound": 55600,
+    "predictedDemandTon": 26.4
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53000,
+    "lowerBound": 50200,
+    "upperBound": 55800,
+    "predictedDemandTon": 26.6
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53100,
+    "lowerBound": 50200,
+    "upperBound": 56000,
+    "predictedDemandTon": 26.9
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53100,
+    "lowerBound": 50000,
+    "upperBound": 56200,
+    "predictedDemandTon": 27.4
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53100,
+    "lowerBound": 49900,
+    "upperBound": 56300,
+    "predictedDemandTon": 28
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53200,
+    "lowerBound": 49900,
+    "upperBound": 56500,
+    "predictedDemandTon": 28.7
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53300,
+    "lowerBound": 49900,
+    "upperBound": 56700,
+    "predictedDemandTon": 29.3
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53500,
+    "lowerBound": 49900,
+    "upperBound": 57100,
+    "predictedDemandTon": 29.9
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 53800,
+    "lowerBound": 50100,
+    "upperBound": 57500,
+    "predictedDemandTon": 30.4
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 54200,
+    "lowerBound": 50300,
+    "upperBound": 58100,
+    "predictedDemandTon": 30.7
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 54600,
+    "lowerBound": 50600,
+    "upperBound": 58600,
+    "predictedDemandTon": 30.9
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55000,
+    "lowerBound": 50800,
+    "upperBound": 59200,
+    "predictedDemandTon": 30.8
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55400,
+    "lowerBound": 51100,
+    "upperBound": 59700,
+    "predictedDemandTon": 30.6
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55700,
+    "lowerBound": 51200,
+    "upperBound": 60200,
+    "predictedDemandTon": 30.2
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55900,
+    "lowerBound": 51300,
+    "upperBound": 60500,
+    "predictedDemandTon": 29.7
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55900,
+    "lowerBound": 51200,
+    "upperBound": 60600,
+    "predictedDemandTon": 29.2
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55800,
+    "lowerBound": 50900,
+    "upperBound": 60700,
+    "predictedDemandTon": 28.6
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55600,
+    "lowerBound": 50600,
+    "upperBound": 60600,
+    "predictedDemandTon": 28.1
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55300,
+    "lowerBound": 50200,
+    "upperBound": 60400,
+    "predictedDemandTon": 27.7
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 55000,
+    "lowerBound": 49800,
+    "upperBound": 60200,
+    "predictedDemandTon": 27.5
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 54700,
+    "lowerBound": 49400,
+    "upperBound": 60000,
+    "predictedDemandTon": 27.5
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 54400,
+    "lowerBound": 49000,
+    "upperBound": 59800,
+    "predictedDemandTon": 27.6
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-anggur-ungu",
+    "predictedPrice": 54200,
+    "lowerBound": 48700,
+    "upperBound": 59700,
+    "predictedDemandTon": 27.9
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16550,
+    "lowerBound": 16100,
+    "upperBound": 17000,
+    "predictedDemandTon": 66.3
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16500,
+    "lowerBound": 16050,
+    "upperBound": 16950,
+    "predictedDemandTon": 66.6
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15950,
+    "upperBound": 16950,
+    "predictedDemandTon": 66.4
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15950,
+    "upperBound": 16950,
+    "predictedDemandTon": 65.8
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15900,
+    "upperBound": 17000,
+    "predictedDemandTon": 64.9
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15850,
+    "upperBound": 17050,
+    "predictedDemandTon": 63.8
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15850,
+    "upperBound": 17050,
+    "predictedDemandTon": 62.5
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15800,
+    "upperBound": 17100,
+    "predictedDemandTon": 61.3
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15800,
+    "upperBound": 17100,
+    "predictedDemandTon": 60.3
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16400,
+    "lowerBound": 15700,
+    "upperBound": 17100,
+    "predictedDemandTon": 59.5
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16350,
+    "lowerBound": 15650,
+    "upperBound": 17050,
+    "predictedDemandTon": 59
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16350,
+    "lowerBound": 15600,
+    "upperBound": 17100,
+    "predictedDemandTon": 59
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16300,
+    "lowerBound": 15550,
+    "upperBound": 17050,
+    "predictedDemandTon": 59.4
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16250,
+    "lowerBound": 15450,
+    "upperBound": 17050,
+    "predictedDemandTon": 60.2
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16250,
+    "lowerBound": 15400,
+    "upperBound": 17100,
+    "predictedDemandTon": 61.3
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16250,
+    "lowerBound": 15400,
+    "upperBound": 17100,
+    "predictedDemandTon": 62.7
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16300,
+    "lowerBound": 15400,
+    "upperBound": 17200,
+    "predictedDemandTon": 64.1
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16350,
+    "lowerBound": 15450,
+    "upperBound": 17250,
+    "predictedDemandTon": 65.6
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16450,
+    "lowerBound": 15500,
+    "upperBound": 17400,
+    "predictedDemandTon": 66.9
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16550,
+    "lowerBound": 15550,
+    "upperBound": 17550,
+    "predictedDemandTon": 67.9
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16650,
+    "lowerBound": 15650,
+    "upperBound": 17650,
+    "predictedDemandTon": 68.5
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16750,
+    "lowerBound": 15700,
+    "upperBound": 17800,
+    "predictedDemandTon": 68.8
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16850,
+    "lowerBound": 15750,
+    "upperBound": 17950,
+    "predictedDemandTon": 68.6
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16900,
+    "lowerBound": 15800,
+    "upperBound": 18000,
+    "predictedDemandTon": 68
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16950,
+    "lowerBound": 15800,
+    "upperBound": 18100,
+    "predictedDemandTon": 67.1
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16950,
+    "lowerBound": 15750,
+    "upperBound": 18150,
+    "predictedDemandTon": 66
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16950,
+    "lowerBound": 15750,
+    "upperBound": 18150,
+    "predictedDemandTon": 64.8
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16900,
+    "lowerBound": 15650,
+    "upperBound": 18150,
+    "predictedDemandTon": 63.5
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16850,
+    "lowerBound": 15600,
+    "upperBound": 18100,
+    "predictedDemandTon": 62.5
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-salak",
+    "predictedPrice": 16850,
+    "lowerBound": 15550,
+    "upperBound": 18150,
+    "predictedDemandTon": 61.7
+  },
+  {
+    "date": "2026-12-09",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 16750,
+    "lowerBound": 16200,
+    "upperBound": 17300,
+    "predictedDemandTon": 57.8
+  },
+  {
+    "date": "2026-12-10",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 16750,
+    "lowerBound": 16150,
+    "upperBound": 17350,
+    "predictedDemandTon": 56.7
+  },
+  {
+    "date": "2026-12-11",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 16750,
+    "lowerBound": 16100,
+    "upperBound": 17400,
+    "predictedDemandTon": 55.7
+  },
+  {
+    "date": "2026-12-12",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 16800,
+    "lowerBound": 16150,
+    "upperBound": 17450,
+    "predictedDemandTon": 55
+  },
+  {
+    "date": "2026-12-13",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 16850,
+    "lowerBound": 16150,
+    "upperBound": 17550,
+    "predictedDemandTon": 54.6
+  },
+  {
+    "date": "2026-12-14",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 16950,
+    "lowerBound": 16200,
+    "upperBound": 17700,
+    "predictedDemandTon": 54.6
+  },
+  {
+    "date": "2026-12-15",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17000,
+    "lowerBound": 16200,
+    "upperBound": 17800,
+    "predictedDemandTon": 55
+  },
+  {
+    "date": "2026-12-16",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17050,
+    "lowerBound": 16200,
+    "upperBound": 17900,
+    "predictedDemandTon": 55.7
+  },
+  {
+    "date": "2026-12-17",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17100,
+    "lowerBound": 16250,
+    "upperBound": 17950,
+    "predictedDemandTon": 56.8
+  },
+  {
+    "date": "2026-12-18",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17150,
+    "lowerBound": 16250,
+    "upperBound": 18050,
+    "predictedDemandTon": 58.1
+  },
+  {
+    "date": "2026-12-19",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17150,
+    "lowerBound": 16200,
+    "upperBound": 18100,
+    "predictedDemandTon": 59.4
+  },
+  {
+    "date": "2026-12-20",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17200,
+    "lowerBound": 16200,
+    "upperBound": 18200,
+    "predictedDemandTon": 60.8
+  },
+  {
+    "date": "2026-12-21",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17250,
+    "lowerBound": 16200,
+    "upperBound": 18300,
+    "predictedDemandTon": 62
+  },
+  {
+    "date": "2026-12-22",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17300,
+    "lowerBound": 16250,
+    "upperBound": 18350,
+    "predictedDemandTon": 62.9
+  },
+  {
+    "date": "2026-12-23",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17350,
+    "lowerBound": 16250,
+    "upperBound": 18450,
+    "predictedDemandTon": 63.5
+  },
+  {
+    "date": "2026-12-24",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17450,
+    "lowerBound": 16300,
+    "upperBound": 18600,
+    "predictedDemandTon": 63.7
+  },
+  {
+    "date": "2026-12-25",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17550,
+    "lowerBound": 16350,
+    "upperBound": 18750,
+    "predictedDemandTon": 63.5
+  },
+  {
+    "date": "2026-12-26",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17650,
+    "lowerBound": 16400,
+    "upperBound": 18900,
+    "predictedDemandTon": 63
+  },
+  {
+    "date": "2026-12-27",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17750,
+    "lowerBound": 16450,
+    "upperBound": 19050,
+    "predictedDemandTon": 62.1
+  },
+  {
+    "date": "2026-12-28",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17800,
+    "lowerBound": 16450,
+    "upperBound": 19150,
+    "predictedDemandTon": 61.1
+  },
+  {
+    "date": "2026-12-29",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17800,
+    "lowerBound": 16450,
+    "upperBound": 19150,
+    "predictedDemandTon": 59.9
+  },
+  {
+    "date": "2026-12-30",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17800,
+    "lowerBound": 16400,
+    "upperBound": 19200,
+    "predictedDemandTon": 58.8
+  },
+  {
+    "date": "2026-12-31",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17750,
+    "lowerBound": 16300,
+    "upperBound": 19200,
+    "predictedDemandTon": 57.8
+  },
+  {
+    "date": "2027-01-01",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17650,
+    "lowerBound": 16200,
+    "upperBound": 19100,
+    "predictedDemandTon": 57.1
+  },
+  {
+    "date": "2027-01-02",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17550,
+    "lowerBound": 16050,
+    "upperBound": 19050,
+    "predictedDemandTon": 56.7
+  },
+  {
+    "date": "2027-01-03",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17450,
+    "lowerBound": 15900,
+    "upperBound": 19000,
+    "predictedDemandTon": 56.7
+  },
+  {
+    "date": "2027-01-04",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17350,
+    "lowerBound": 15800,
+    "upperBound": 18900,
+    "predictedDemandTon": 57.1
+  },
+  {
+    "date": "2027-01-05",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17250,
+    "lowerBound": 15650,
+    "upperBound": 18850,
+    "predictedDemandTon": 57.8
+  },
+  {
+    "date": "2027-01-06",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17200,
+    "lowerBound": 15600,
+    "upperBound": 18800,
+    "predictedDemandTon": 58.9
+  },
+  {
+    "date": "2027-01-07",
+    "commodityId": "cmd-melon-jingga",
+    "predictedPrice": 17200,
+    "lowerBound": 15550,
+    "upperBound": 18850,
+    "predictedDemandTon": 60.2
   }
 ]

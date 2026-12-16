@@ -115,5 +115,226 @@
     ],
     "referencePricePerKg": 14500,
     "shelfLifeDays": 14
+  },
+  {
+    "id": "cmd-bawang-putih",
+    "code": "BWP",
+    "name": "Bawang Putih",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 38000,
+    "shelfLifeDays": 60
+  },
+  {
+    "id": "cmd-wortel",
+    "code": "WRT",
+    "name": "Wortel",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 13500,
+    "shelfLifeDays": 21
+  },
+  {
+    "id": "cmd-terong-ungu",
+    "code": "TRG",
+    "name": "Terong Ungu",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 11000,
+    "shelfLifeDays": 10
+  },
+  {
+    "id": "cmd-labu-kuning",
+    "code": "LBK",
+    "name": "Labu Kuning",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 9500,
+    "shelfLifeDays": 45
+  },
+  {
+    "id": "cmd-ubi-ungu",
+    "code": "UBI",
+    "name": "Ubi Ungu",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 12500,
+    "shelfLifeDays": 30
+  },
+  {
+    "id": "cmd-bit-merah",
+    "code": "BIT",
+    "name": "Bit Merah",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 26000,
+    "shelfLifeDays": 21
+  },
+  {
+    "id": "cmd-lobak-putih",
+    "code": "LBK-P",
+    "name": "Lobak Putih",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 14000,
+    "shelfLifeDays": 14
+  },
+  {
+    "id": "cmd-jagung-manis",
+    "code": "JGM",
+    "name": "Jagung Manis",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 9000,
+    "shelfLifeDays": 7
+  },
+  {
+    "id": "cmd-mangga",
+    "code": "MGG",
+    "name": "Mangga",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 19500,
+    "shelfLifeDays": 12
+  },
+  {
+    "id": "cmd-nanas",
+    "code": "NNS",
+    "name": "Nanas",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 11500,
+    "shelfLifeDays": 14
+  },
+  {
+    "id": "cmd-manggis",
+    "code": "MGS",
+    "name": "Manggis",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 32000,
+    "shelfLifeDays": 10
+  },
+  {
+    "id": "cmd-stroberi",
+    "code": "STR",
+    "name": "Stroberi",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 58000,
+    "shelfLifeDays": 5
+  },
+  {
+    "id": "cmd-buah-naga",
+    "code": "BNG",
+    "name": "Buah Naga Merah",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 18500,
+    "shelfLifeDays": 14
+  },
+  {
+    "id": "cmd-semangka",
+    "code": "SMK",
+    "name": "Semangka Merah",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 8500,
+    "shelfLifeDays": 14
+  },
+  {
+    "id": "cmd-anggur-ungu",
+    "code": "AGR",
+    "name": "Anggur Ungu",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 54000,
+    "shelfLifeDays": 10
+  },
+  {
+    "id": "cmd-salak",
+    "code": "SLK",
+    "name": "Salak",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 16000,
+    "shelfLifeDays": 14
+  },
+  {
+    "id": "cmd-melon-jingga",
+    "code": "MLN",
+    "name": "Melon Jingga",
+    "unit": "kg",
+    "grades": [
+      "Grade A",
+      "Grade B+",
+      "Grade B"
+    ],
+    "referencePricePerKg": 17500,
+    "shelfLifeDays": 14
   }
 ]

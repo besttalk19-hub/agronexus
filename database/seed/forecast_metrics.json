@@ -61,5 +61,124 @@
     "mae": 410,
     "rmse": 535,
     "baselineImprovementPct": 25.2
+  },
+  {
+    "commodityId": "cmd-bawang-putih",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 860,
+    "rmse": 1120,
+    "baselineImprovementPct": 24.8
+  },
+  {
+    "commodityId": "cmd-wortel",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 360,
+    "rmse": 470,
+    "baselineImprovementPct": 25.6
+  },
+  {
+    "commodityId": "cmd-terong-ungu",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 350,
+    "rmse": 465,
+    "baselineImprovementPct": 27.2
+  },
+  {
+    "commodityId": "cmd-labu-kuning",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 220,
+    "rmse": 285,
+    "baselineImprovementPct": 22.4
+  },
+  {
+    "commodityId": "cmd-ubi-ungu",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 310,
+    "rmse": 405,
+    "baselineImprovementPct": 23.9
+  },
+  {
+    "commodityId": "cmd-bit-merah",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 670,
+    "rmse": 880,
+    "baselineImprovementPct": 26.1
+  },
+  {
+    "commodityId": "cmd-lobak-putih",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 390,
+    "rmse": 515,
+    "baselineImprovementPct": 25
+  },
+  {
+    "commodityId": "cmd-jagung-manis",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 295,
+    "rmse": 390,
+    "baselineImprovementPct": 27.8
+  },
+  {
+    "commodityId": "cmd-mangga",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 540,
+    "rmse": 710,
+    "baselineImprovementPct": 26.5
+  },
+  {
+    "commodityId": "cmd-nanas",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 290,
+    "rmse": 380,
+    "baselineImprovementPct": 23.1
+  },
+  {
+    "commodityId": "cmd-manggis",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 920,
+    "rmse": 1210,
+    "baselineImprovementPct": 28.4
+  },
+  {
+    "commodityId": "cmd-stroberi",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 1780,
+    "rmse": 2340,
+    "baselineImprovementPct": 30.2
+  },
+  {
+    "commodityId": "cmd-buah-naga",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 510,
+    "rmse": 665,
+    "baselineImprovementPct": 25.9
+  },
+  {
+    "commodityId": "cmd-semangka",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 245,
+    "rmse": 320,
+    "baselineImprovementPct": 24.3
+  },
+  {
+    "commodityId": "cmd-anggur-ungu",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 1490,
+    "rmse": 1940,
+    "baselineImprovementPct": 27.6
+  },
+  {
+    "commodityId": "cmd-salak",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 420,
+    "rmse": 550,
+    "baselineImprovementPct": 24.7
+  },
+  {
+    "commodityId": "cmd-melon-jingga",
+    "modelName": "Holt-Winters (Seed Awal)",
+    "mae": 480,
+    "rmse": 625,
+    "baselineImprovementPct": 26.3
   }
 ]
